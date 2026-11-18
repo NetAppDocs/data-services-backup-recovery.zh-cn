@@ -4,7 +4,7 @@ permalink: br-start-discover-hyperv.html
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Hyper-V, workloads, protect 
 summary: NetApp Backup and Recovery必须先发现 Hyper-V 虚拟机，然后您才能保护它们。 
 ---
-= 在NetApp Backup and Recovery中发现 Hyper-V 工作负载
+= 在 NetApp Backup and Recovery 中发现和管理 Hyper-V 工作负载
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -62,6 +62,24 @@ TIP: 此过程可能需要几分钟。
 
 .结果
 NetApp Backup and Recovery发现资源后，“清单”页面会在工作负载列表中显示 Hyper-V 工作负载。
+
+
+
+[[refresh-a-hyper-v-host]]
+== 刷新 Hyper-V 主机
+
+刷新 Hyper-V 主机以更新主机上的虚拟机列表并映射连接的存储。您可能需要在 MetroCluster 切换或回切之后执行此操作，或者如果您最近在主机上添加或删除了虚拟机。
+
+
+IMPORTANT: 如果 Hyper-V 主机受 NetApp MetroCluster 配置保护，请在每次 MetroCluster 切换或切回之后，以及下一次计划或手动备份或快照之前刷新主机。在刷新主机之前为其运行的任何备份或快照均会失败。如果您未手动刷新主机，Backup and Recovery 会在 12 小时内自动将其刷新。
+
+.步骤
+. 在 NetApp Console 菜单中，选择*保护* > *备份和恢复*。
+. 选择 Hyper-V 工作负载磁贴。
+. 从NetApp Backup and Recovery菜单中，选择 *Inventory*。
+. 选择 Hyper-V 工作负载类型的*查看*链接。
+. 选择要刷新的 Hyper-V 主机，然后选择操作图标 image:../media/icon-action.png["操作选项"] > *刷新*。
+
 
 
 
