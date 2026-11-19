@@ -4,7 +4,7 @@ permalink: br-use-manage-kubernetes-access-control.html
 keywords: backup, back up, restore, recovery, kubernetes, k8s, access control, rbac, iam, folder, project 
 summary: 通过使用 NetApp Console 文件夹、项目和角色，管理对 NetApp Backup and Recovery 中 Kubernetes 资源的访问。 
 ---
-= 管理 Kubernetes 资源访问
+= 在 NetApp Backup and Recovery 中管理对 Kubernetes 资源的访问
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

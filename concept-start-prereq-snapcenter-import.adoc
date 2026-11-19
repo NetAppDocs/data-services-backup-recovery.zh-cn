@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-start-prereq-snapcenter-import.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, backup and recovery, snapcenter, import, migration, migrate 
-summary: 通过验证操作环境、控制台代理和控制台帐户的准备情况来开始使用NetApp Backup and Recovery 。要使用NetApp Backup and Recovery，您需要满足这些先决条件。 
+summary: 通过添加系统、检查主机要求和禁用 UAC 远程限制，准备将 SnapCenter Microsoft SQL Server 资源导入 NetApp Backup and Recovery。 
 ---
 = SnapCenter 导入 NetApp Backup and Recovery 的先决条件
 :hardbreaks:
@@ -14,14 +14,14 @@ summary: 通过验证操作环境、控制台代理和控制台帐户的准备�
 
 
 [role="lead"]
-在将资源从 SnapCenter Plug-in for Microsoft SQL Server 导入 NetApp Backup and Recovery 之前，请确保您的环境满足这些附加要求。
+通过将系统添加到控制台、确认主机要求并禁用用户帐户控制远程限制，准备将资源从 SnapCenter Plug-in for Microsoft SQL Server 导入到 NetApp Backup and Recovery。
 
 
 
 [[create-systems-in-netapp-console-first]]
 == 首先在NetApp Console中创建系统
 
-如果要从SnapCenter导入资源，则应先将所有本地SnapCenter群集存储添加到控制台 *系统* 页面，然后再从SnapCenter导入。这确保主机资源能够被正确发现和导入。
+在从 SnapCenter 导入资源之前，请将所有本地 SnapCenter 集群存储添加到控制台 *系统* 页面，以便控制台可以正确发现和导入主机资源。
 
 
 
@@ -132,7 +132,7 @@ CAUTION: 以提升的权限运行 PowerShell 命令可能会影响系统设置�
 .. 右键单击该选项并选择*以管理员身份运行*。
 
 
-. 确保您的系统上安装了 PowerShell。安装后，它应该出现在*开始*菜单中。
+. 确认 PowerShell 已在您的系统上安装。安装后，它应出现在*开始*菜单中。
 +
 
 TIP: Windows 7 及更高版本默认包含 PowerShell。

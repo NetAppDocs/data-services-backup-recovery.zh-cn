@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-kvm-protect-overview.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: 您可以保护从本地ONTAP系统到 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和StorageGRID 的KVM 虚拟机，确保您的数据受到保护。 
+summary: 使用 NetApp Backup and Recovery 将 KVM 虚拟机从本地 ONTAP 系统保护到 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和 StorageGRID。 
 ---
 = 使用 NetApp Backup and Recovery 的 KVM 保护工作流
 :hardbreaks:
@@ -18,7 +18,7 @@ summary: 您可以保护从本地ONTAP系统到 Amazon Web Services、Microsoft 
 
 您的 KVM 主机和虚拟机必须由 Apache CloudStack 等平台进行管理，然后才能通过 NetApp Backup and Recovery 对其进行保护。
 
-使用NetApp Backup and Recovery实施 3-2-1 保护策略，其中您在 2 个不同的存储系统上拥有 3 个源数据副本，并在云中拥有 1 个副本。3-2-1 方法的优点包括：
+使用 NetApp Backup and Recovery 实施 3-2-1 保护策略，即在两个不同的存储系统上保留三个源数据副本，并在云中保留一个副本。3-2-1 方法的优势包括：
 
 * 多个数据副本可防止内部和外部网络安全威胁。
 * 使用不同的介质类型有助于在某种类型发生故障时进行恢复。

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-kubernetes-protect-overview.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: 您可以保护从本地ONTAP系统到 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和StorageGRID 的Kubernetes 应用程序和应用程序数据，确保您的数据受到保护。 
+summary: 将 Kubernetes 应用程序和应用程序数据从本地 ONTAP 系统保护至 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和 StorageGRID。 
 ---
 = 使用 NetApp Backup and Recovery 的 Kubernetes 保护工作流
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 您可以保护从本地ONTAP系统到 Amazon Web Services、Microsoft 
 [role="lead"]
 使用 NetApp Backup and Recovery 从单一界面发现、管理和保护 Kubernetes 集群和应用程序。
 
-下图显示了 Kubernetes 备份和恢复的组件和基本架构，以及如何将数据副本存储在不同位置：
+该图显示了 Kubernetes 备份和恢复的组件和基本架构，以及如何将数据副本存储在不同位置：
 
 image:../media/backup-recovery-architecture-diagram.png["Kubernetes 工作负载备份与恢复架构图"]
 

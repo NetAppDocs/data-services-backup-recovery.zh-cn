@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-backup-onprem-aws.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 使用 NetApp Backup and Recovery 将卷数据从本地 ONTAP 系统备份到 Amazon S3，包括环境准备和备份激活。 
 ---
 = 使用NetApp Backup and Recovery将本地ONTAP数据备份到 Amazon S3
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 
 
 [role="lead"]
-在 NetApp Backup and Recovery 中，可以将卷数据从本地 ONTAP 系统备份到二级存储系统和 Amazon S3。使用此页面可准备您的环境并激活备份。
+使用 NetApp Backup and Recovery 将卷数据从本地 ONTAP 系统备份到辅助存储系统和 Amazon S3。准备好您的环境，然后激活备份。
 
 
 NOTE: “本地ONTAP系统”包括FAS、 AFF和ONTAP Select系统。
@@ -58,7 +58,7 @@ NOTE: 如果使用专用 VPC 端点进行备份或还原数据传输，则会优
 [[create-or-switch-console-agents]]
 === 创建或切换控制台代理
 
-如果您已经在 AWS VPC 或您的场所部署了控制台代理，那么一切就绪了。
+如果您已经在 AWS VPC 或本地部署了控制台代理，则可以继续。
 
 如果没有，那么您需要在其中一个位置创建一个控制台代理，以将ONTAP数据备份到 AWS S3 存储。您不能使用部署在其他云提供商的控制台代理。
 
@@ -76,9 +76,9 @@ NOTE: 如果使用专用 VPC 端点进行备份或还原数据传输，则会优
 [[prepare-console-agent-networking-requirements]]
 === 准备控制台代理网络要求
 
-确保满足以下网络要求：
+确认满足以下网络要求：
 
-* 确保安装控制台代理的网络启用以下连接：
+* 确认安装 Console 代理的网络启用了以下连接：
 +
 ** 通过端口 443 建立到NetApp Backup and Recovery以及 S3 对象存储的 HTTPS 连接(https://docs.netapp.com/us-en/console-setup-admin/task-set-up-networking-aws.html#endpoints-contacted-for-day-to-day-operations["查看端点列表"^]）
 ** 通过端口 443 建立到ONTAP集群管理 LIF 的 HTTPS 连接
@@ -184,8 +184,8 @@ IP 空间内的所有集群间 LIF 都必须具有对象存储的访问权限。
 
 * 必须为卷所在的存储虚拟机配置 DNS 服务器。了解如何 https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["为 SVM 配置 DNS 服务"^]。
 * 如有必要，请更新防火墙规则，以允许NetApp Backup and Recovery通过端口 443 从ONTAP连接到对象存储，并通过端口 53（TCP/UDP）从存储虚拟机到 DNS 服务器的名称解析流量。
-* 如果您在 AWS 中使用私有 VPC 接口端点进行 S3 连接，那么为了使用 HTTPS/443，您需要将 S3 端点证书加载到ONTAP集群中。<<使用 VPC 终端节点接口配置系统以进行私有连接>>。
-* 确保您的ONTAP集群有权访问 S3 存储桶。
+* 如果您在 AWS 中使用专用 VPC 接口端点进行 S3 连接，要使用 HTTPS/443，请将 S3 端点证书加载到 ONTAP 集群中。<<使用 VPC 终端节点接口配置系统以进行私有连接>>。
+* 确认您的 ONTAP 群集具有访问 S3 存储桶的权限。
 
 
 
@@ -202,7 +202,7 @@ IP 空间内的所有集群间 LIF 都必须具有对象存储的访问权限。
 * 如果集群位于本地，则您应该从公司网络连接到云提供商中的虚拟网络。这通常是 VPN 连接。
 * ONTAP集群必须满足额外的子网、端口、防火墙和集群要求。
 +
-由于您可以复制到Cloud Volumes ONTAP或本地系统，因此请查看本地ONTAP系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^] 。
+由于您可以复制到 Cloud Volumes ONTAP 或本地系统，因此请查看本地 ONTAP 系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^]。
 
 
 
@@ -238,7 +238,7 @@ IP 空间内的所有集群间 LIF 都必须具有对象存储的访问权限。
 
 
 .步骤
-. 确保控制台代理具有所需的权限。有关详细信息，请参阅 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["NetApp Console策略权限"^]。
+. 确认控制平台（Console）代理具有所需的权限。有关详细信息，请参见 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["NetApp Console策略权限"^]。
 +
 
 NOTE: 在 AWS 中国区域创建备份时，您需要将 IAM 策略中所有_Resource_部分下的 AWS 资源名称“arn”从“aws”更改为“aws-cn”；例如 `arn:aws-cn:s3:::netapp-backup-*`。
@@ -349,7 +349,7 @@ link:prev-ontap-protect-journey.html["了解有关创建您自己的存储桶的
 [[set-up-customer-managed-aws-keys-for-data-encryption]]
 === 设置客户管理的 AWS 密钥以进行数据加密
 
-如果您想使用默认的 Amazon S3 加密密钥来加密您的本地集群和 S3 存储桶之间传递的数据，那么您已经完成了所有设置，因为默认安装使用这种类型的加密。
+如果要使用默认的 Amazon S3 加密密钥来加密在本地集群和 S3 存储桶之间传递的数据，则已完成所有设置，因为默认安装使用该类型的加密。
 
 如果您想使用自己的客户管理密钥进行数据加密而不是使用默认密钥，那么您需要在启动NetApp Backup and Recovery向导之前设置加密管理密钥。
 
@@ -365,13 +365,13 @@ NOTE: 客户管理的密钥加密仅支持 Amazon FSx for NetApp ONTAP。Cloud V
 
 如果您想使用标准公共互联网连接，那么所有权限都由控制台代理设置，您无需执行任何其他操作。
 
-如果您希望通过互联网从本地数据中心到 VPC 建立更安全的连接，则可以在备份激活向导中选择 AWS PrivateLink 连接。如果您计划使用 VPN 或 AWS Direct Connect 通过使用私有 IP 地址的 VPC 终端节点接口连接您的本地系统，则需要它。
+如果希望通过 Internet 从本地数据中心到 VPC 进行更安全的连接，可以在备份激活向导中选择 AWS PrivateLink 连接。如果计划使用 VPN 或 AWS Direct Connect 通过使用专用 IP 地址的 VPC 端点接口连接本地系统，则需要此功能。
 
 .步骤
 . 使用 Amazon VPC 控制台或命令行创建接口终端节点配置。 https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html["请参阅有关使用 AWS PrivateLink for Amazon S3 的详细信息"^] 。
 . 修改与控制台代理关联的安全组配置。您必须将策略更改为“自定义”（从“完全访问”），并且您必须<<设置 S3 权限,从备份策略添加 S3 权限>>如前所示。
 +
-如果您使用端口 80（HTTP）与私有端点进行通信，则一切就绪。您现在可以在集群上启用NetApp Backup and Recovery。
+如果您使用端口 80 （HTTP） 与专用端点进行通信，则无需执行其他任何操作。您现在可以在集群上启用 NetApp Backup and Recovery。
 
 +
 如果您使用端口 443（HTTPS）与私有端点通信，则必须从 VPC S3 端点复制证书并将其添加到您的ONTAP集群，如接下来的 4 个步骤所示。
@@ -442,7 +442,7 @@ Please enter Certificate: Press <Enter> when done
 
 . 继续以下选项：
 +
-** 如果您已经有控制台代理，那么一切就绪了。只需选择*下一步*。
+** 如果已有 Console 代理，请继续。选择*下一步*。
 ** 如果您还没有控制台代理，则会出现“添加控制台代理”选项。参考<<准备控制台代理>>。
 
 
@@ -594,7 +594,7 @@ TIP: 要在激活备份之前创建自定义策略，请参阅link:br-use-polici
 [[review-your-selections]]
 === 检查您的选择
 
-这是审查您的选择并在必要时进行调整的机会。
+如有必要，请查看您的选择并进行调整。
 
 .步骤
 . 在“审核”页面中，审核您的选择。

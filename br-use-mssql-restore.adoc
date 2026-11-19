@@ -126,7 +126,7 @@ image:diagram_browse_restore_volume-unified.png["显示恢复资源的流程的�
 
 
 
-[[restore-to-specific-point-in-time]]
+[[restore-to-a-specific-point-in-time]]
 === 恢复到特定时间点
 
 NetApp Backup and Recovery使用日志和最新的快照来创建数据的时间点恢复。

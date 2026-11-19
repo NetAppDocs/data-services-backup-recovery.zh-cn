@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-manage-kubernetes-clusters.html 
 keywords: discover, backup and recovery, snapcenter, kubernetes, k8s, clusters, applications, inventory 
-summary: NetApp Backup and Recovery使您能够发现和管理 Kubernetes 集群，以便您可以保护集群托管的资源。 
+summary: 发现和管理 Kubernetes 集群，编辑集群详细信息，升级 Trident Protect，重新连接或迁移集群以保护托管资源。 
 ---
 = 在 NetApp Backup and Recovery 中管理 Kubernetes 集群
 :hardbreaks:
@@ -24,7 +24,7 @@ NOTE: 要发现 Kubernetes 集群，请参阅link:br-start-discover.html["发现
 [[edit-kubernetes-cluster-information]]
 == 编辑 Kubernetes 集群信息
 
-如果需要更改集群名称，您可以编辑集群。
+编辑集群以更改其名称。
 
 *所需 NetApp Console 角色*
 
@@ -83,7 +83,7 @@ Backup and Recovery 超级管理员或 Backup and Recovery 备份管理员。lin
 [[reconnect-a-kubernetes-cluster-to-a-console-agent]]
 == 将 Kubernetes 集群重新连接到控制台代理
 
-如果 Console 代理的 IP 地址发生变化（例如，重新启动后），Kubernetes 集群将失去与代理的连接，您需要重新连接。
+如果 Console 代理的 IP 地址发生变化（例如，重新启动后），您的 Kubernetes 集群将失去与代理的连接，您需要重新连接。
 
 *所需 NetApp Console 角色*
 
@@ -119,7 +119,7 @@ Backup and Recovery 超级管理员或 Backup and Recovery 备份管理员。lin
 . 在NetApp Backup and Recovery中，选择 *Inventory* > *Clusters*。
 . 选择一个断开连接的 Kubernetes 集群，然后选择操作图标 image:../media/icon-action.png["操作选项"] > *修改集群* > *管理代理*。
 . 从列表中选择一个新的控制台代理。
-. 查看代理信息，以确保新的控制台代理可以访问此集群上受保护应用程序使用的系统、备份目标和辅助目标。
+. 查看代理信息，以确认新的 Console 代理可以访问此集群上受保护应用程序使用的系统、备份目标和辅助目标。
 . 复制每个部分的命令行说明，并在集群上运行命令。
 +
 这将重新创建 Kubernetes 密钥，将 Trident Protect 重定向到新的控制台代理，并重新加载设置。完成运行命令后，集群将使用新的控制台代理。

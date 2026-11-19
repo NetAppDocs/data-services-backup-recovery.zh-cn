@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-discover.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: NetApp Backup and Recovery需要首先发现工作负载，以便您使用该服务。 
+summary: 在 NetApp Backup and Recovery 中发现 Microsoft SQL Server 工作负载，并可选择导入 SnapCenter 资源、主机、凭据和计划。 
 ---
 = 在 NetApp Backup and Recovery 中发现 Microsoft SQL Server 工作负载
 :hardbreaks:
@@ -35,7 +35,7 @@ IMPORTANT: 在进行更改之前，请检查现有的 CoreDNS 配置和现有的
 
 
 .步骤
-. 检查现有 CoreDNS 配置，以确保未覆盖现有更改：
+. 检查现有 CoreDNS 配置，以确认您没有覆盖现有更改：
 +
 [source, shell]
 ----
@@ -250,9 +250,9 @@ kubectl -n kube-system rollout restart deploy/rke2-coredns-rke2-coredns
 * 如果您已有SnapCenter ，请使用NetApp Backup and Recovery and Recovery UI 将SnapCenter资源导入NetApp Backup and Recovery and Recovery。
 +
 
-NOTE: 如果您已经拥有 SnapCenter，请在从 SnapCenter 导入之前，首先确认您已满足前提条件。例如，在从 SnapCenter 导入之前，您应将本地 SnapCenter 集群存储系统添加到 NetApp Console。请参见 link:concept-start-prereq-snapcenter-import.html["从SnapCenter导入资源的先决条件"]。
+NOTE: 如果您已拥有 SnapCenter，请在从 SnapCenter 导入之前确认已满足相应前提条件。例如，在从 SnapCenter 导入之前，请先将内部部署的 SnapCenter 集群存储系统添加到 NetApp Console。请参见 link:concept-start-prereq-snapcenter-import.html["从SnapCenter导入资源的先决条件"]。
 
-* 如果您还没有 SnapCenter，您仍然可以通过手动添加 vCenter 来发现工作负载并执行发现。
+* 如果您还没有 SnapCenter，您仍然可以通过手动添加 vCenter 并执行发现来发现工作负载。
 
 
 
@@ -327,7 +327,7 @@ NOTE: 如果 SnapCenter 服务器已注册，您可以更新现有的注册详�
 . 选择“操作”图标image:../media/icon-action.png["操作选项"]> *查看详情*显示工作量详情。
 . 在清单 > 工作负载页面中，选择操作图标image:../media/icon-action.png["操作选项"]> *管理* 显示管理主机页面。
 . 选择*管理*。
-. 在管理主机页面中，选择使用现有 vCenter 或添加新的 vCenter。
+. 在管理主机页面中，选择现有的 vCenter 或添加新的 vCenter。
 . 选择*管理*。
 +
 库存页面显示新管理的SnapCenter资源。

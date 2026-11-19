@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-policy-manage.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 查看、创建、编辑和删除用于控制 ONTAP 卷的备份频率和保留期的快照、复制以及备份到对象存储的策略。 
 ---
 = 使用NetApp Backup and Recovery管理ONTAP卷的备份策略
 :hardbreaks:
@@ -19,7 +19,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 
 NOTE: 要切换到NetApp Backup and Recovery工作负载，请参阅link:br-start-switch-ui.html["切换到不同的NetApp Backup and Recovery工作负载"]。
 
-使用激活向导为卷启用备份和恢复服务时，可以从默认策略和系统中已存在的任何其他策略（Cloud Volumes ONTAP 或本地 ONTAP 系统）中进行选择。如果要使用与现有策略不同的策略，可以在使用激活向导之前或期间创建策略。
+当您使用激活向导为卷启用 Backup and Recovery 服务时，您可以从默认策略和系统中已存在的任何其他策略（Cloud Volumes ONTAP 或本地 ONTAP 系统）中进行选择。如果您需要不同的策略，请在使用激活向导之前或期间创建该策略。
 
 要了解提供的默认备份策略，请参阅link:prev-ontap-protect-journey.html["规划您的保护之旅"]。
 
@@ -55,7 +55,7 @@ TIP: 使用系统管理器时，选择*异步*作为复制策略的策略类型�
 +
 出现“策略管理”页面。默认显示快照策略。
 
-. 要查看系统中存在的其他策略，请选择“复制策略”或“备份策略”。如果现有策略可用于您的备份计划，则一切就绪。如果您需要具有不同特征的策略，您可以从此页面创建新策略。
+. 要查看系统中存在的其他策略，请选择*复制策略*或*备份策略*。如果现有策略满足您的备份需求，您可以使用它们。如果您需要具有不同特征的策略，可以从此页面创建新策略。
 
 
 
@@ -87,7 +87,7 @@ TIP: 使用系统管理器时，选择*异步*作为复制策略的策略类型�
 
 . 在策略管理页面中，选择*创建策略* > *创建快照策略*。
 . 指定策略名称。
-. 选择一个或多个快照计划。您最多可以拥有 5 个标签。或者，创建一个时间表。
+. 选择一个或多个快照计划。最多可包含五个标签。或者，创建计划。
 . 如果您选择创建时间表：
 +
 .. 选择每小时、每天、每周、每月或每年的频率。
@@ -129,7 +129,7 @@ TIP: 使用系统管理器时，选择*异步*作为复制策略的策略类型�
 .步骤
 . 在策略管理页面中，选择*创建策略* > *创建复制策略*。
 . 在“策略详细信息”部分中，指定策略名称。
-. 指定SnapMirror标签（最多 5 个）以表示每个标签的保留。
+. 指定 SnapMirror 标签（最多五个），以表示每个标签的保留期。
 . 指定传输时间表。
 . 选择“*创建*”。
 
@@ -150,7 +150,7 @@ TIP: 使用系统管理器时，选择*异步*作为复制策略的策略类型�
 .步骤
 . 在策略管理页面中，选择*创建策略* > *创建备份策略*。
 . 在“策略详细信息”部分中，指定策略名称。
-. 指定SnapMirror标签（最多 5 个）以表示每个标签的保留。
+. 指定 SnapMirror 标签（最多五个），以表示每个标签的保留期。
 . 指定设置，包括传输计划和何时存档备份。
 . （可选）要在一定天数后将较旧的备份文件移动到较便宜的存储类或访问层，请选择*存档*选项并指示存档数据之前应经过的天数。输入 *0* 作为“存档天数”以将备份文件直接发送到存档存储。
 +

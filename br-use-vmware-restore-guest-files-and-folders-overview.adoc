@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-restore-guest-files-and-folders-overview.html 
 keywords:  
-summary: '您可以从 Windows 客户操作系统上的虚拟机磁盘 (VMDK) 还原文件或文件夹。' 
+summary: 从 Windows 或 Linux 来宾操作系统上的 VMDK 还原文件或文件夹，并查看来宾文件还原的要求和限制。 
 ---
 = VMware 来宾文件还原在 NetApp Backup and Recovery 中的要求
 :hardbreaks:

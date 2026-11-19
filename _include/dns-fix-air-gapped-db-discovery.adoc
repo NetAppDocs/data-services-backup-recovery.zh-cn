@@ -14,7 +14,7 @@ IMPORTANT: 在进行更改之前，请检查现有的 CoreDNS 配置和现有的
 
 
 .步骤
-. 检查现有 CoreDNS 配置，以确保未覆盖现有更改：
+. 检查现有 CoreDNS 配置，以确认您没有覆盖现有更改：
 +
 [source, shell]
 ----

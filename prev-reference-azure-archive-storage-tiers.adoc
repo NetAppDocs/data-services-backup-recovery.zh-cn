@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-reference-azure-archive-storage-tiers.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: NetApp Backup and Recovery支持一个 Azure 存档访问层和大多数区域。 
+summary: 查看 NetApp Backup and Recovery 支持的 Azure 存档访问层，以及存档备份的还原成本和检索时间。 
 ---
 = NetApp Backup and Recovery支持的 Azure 存档访问层
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: NetApp Backup and Recovery支持一个 Azure 存档访问层和大多�
 
 
 [role="lead"]
-使用此信息了解 NetApp Backup and Recovery 支持的 Azure 存档层。您还可以查看已存档备份的恢复成本和检索时间。
+NetApp Backup and Recovery 支持 Azure 存档访问层，用于将较旧的备份分层以降低存储成本。归档备份的成本更高，还原所需时间更长，因此请在分层备份之前查看还原成本和检索时间。
 
 
 
@@ -23,9 +23,9 @@ summary: NetApp Backup and Recovery支持一个 Azure 存档访问层和大多�
 
 最初创建备份文件时，它们将存储在 _Cool_ 访问层中。此层针对存储不常访问的数据进行了优化，但可以在需要时立即访问。
 
-如果您的源集群运行的是ONTAP 9.10.1 或更高版本，您可以选择在一定天数（通常超过 30 天）后将备份从“Cool_”存储分层到“Azure Archive_”存储，以进一步优化成本。此层中的数据在需要时无法立即访问，并且需要更高的检索成本，因此您需要考虑可能需要多久从这些存档的备份文件中恢复数据。请参阅此页面上有关从档案存储恢复数据的部分。
+如果您的源集群运行的是 ONTAP 9.10.1 或更高版本，则可以选择在一定天数（通常超过 30 天）后将备份从 _Cool_ 分层到 _Azure Archive_ 存储，以进一步优化成本。此层中的数据无法在需要时立即访问，并且需要更高的检索成本，因此您需要考虑从这些已归档的备份文件还原数据的频率。请参阅本页有关从归档存储还原数据的部分。
 
-请注意，当您使用此类生命周期规则配置NetApp Backup and Recovery时，在 Azure 帐户中设置容器时不得配置任何生命周期规则。
+当您使用此类型的生命周期规则配置 NetApp Backup and Recovery 时，请勿在 Azure 帐户中设置容器时配置任何生命周期规则。
 
 https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview["了解 Azure Blob 访问层"^]。
 
@@ -34,7 +34,7 @@ https://docs.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview["了�
 [[restore-data-from-archival-storage]]
 == 从档案存储中恢复数据
 
-虽然将较旧的备份文件存储在档案存储中比冷存储便宜得多，但从 Azure 存档中的备份文件访问数据进行还原操作将花费更长的时间并且花费更多。
+虽然在归档存储中存储旧备份文件的成本远低于 Cool 存储，但从 Azure Archive 中的备份文件访问数据以进行还原操作需要更长的时间和更高的成本。
 
 从 Azure 存档恢复数据需要多少费用？:: 从 Azure 存档检索数据时，可以选择两个还原优先级：
 +

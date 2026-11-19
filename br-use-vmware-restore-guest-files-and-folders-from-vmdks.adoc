@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-restore-guest-files-and-folders-from-vmdks.html 
 keywords: restore, guest, files, folders, files and folders, guest VM, windows, linux, VMDK, attach 
-summary: 您可以将一个或多个文件或文件夹从 VMDK 还原到来宾 VM。 
+summary: 使用 NetApp Backup and Recovery 将一个或多个文件或文件夹从 VMDK 还原到原始 VM 或另一个 VM。 
 ---
 = 在 NetApp Backup and Recovery 中还原 VMware 来宾文件和文件夹
 :hardbreaks:

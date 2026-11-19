@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-migrate-resync.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database, migrate volumes, SnapMirror to Cloud Resync, ONTAP, NetApp, NetApp ONTAP, NetApp Cloud Volumes ONTAP, FlexVols, FlexGroups 
-summary: NetApp Backup and Recovery中的SnapMirror到云重新同步功能简化了NetApp环境中卷迁移期间的数据保护和连续性。 
+summary: 使用 SnapMirror to Cloud 重新同步，以便在迁移 ONTAP 卷后保持云备份可用，且无需重新建立基线，此操作在 NetApp Backup and Recovery 中进行。 
 ---
 = 在NetApp Backup and Recovery中使用SnapMirror将卷迁移到 Cloud Resync
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: NetApp Backup and Recovery中的SnapMirror到云重新同步功能简�
 [role="lead"]
 在使用 SnapMirror 逻辑复制 (LRSE) 迁移卷后，在 NetApp Backup and Recovery 中使用 SnapMirror to Cloud Resync，以保持现有云备份可用。此功能允许备份在无需重新基线的情况下继续进行，并从 ONTAP 9.16.1 开始提供。
 
-SnapMirror to Cloud Resync 支持 FlexVol 和 FlexGroup 迁移，并帮助您在混合云和多云环境中保持备份连续性。
+SnapMirror 到云重新同步支持 FlexVol 和 FlexGroup 迁移，并帮助您在混合云和多云环境中保持备份连续性。
 
 
 NOTE: 要切换到NetApp Backup and Recovery工作负载，请参阅link:br-start-switch-ui.html["切换到不同的NetApp Backup and Recovery工作负载"]。
@@ -46,7 +46,7 @@ NOTE: 目前不支持使用 SVM-Migrate、SVM-DR 或 Head Swap 方法迁移后�
 
 假设您有一个名为 Vol1a 的本地卷。此卷有三个快照：S1、S2 和 S3。这些快照是还原点。Vol1a 使用 SnapMirror to Cloud (SM-C) 备份到云，但只有 S1 和 S2 在对象存储中。
 
-现在，您想要将 Vol1 迁移到另一个ONTAP集群。为此，您需要创建与名为 Vol1b 的新云卷的SnapMirror逻辑复制 (LRSE) 关系。这会将所有三个快照（S1、S2 和 S3）从 Vol1a 传输到 Vol1b。
+现在，您要将 Vol1a 迁移到另一个 ONTAP 集群。为此，您需要创建一个到名为 Vol1b 的新云卷的 SnapMirror 逻辑复制（LRSE）关系。这会将所有三个快照（S1、S2 和 S3）从 Vol1a 传输到 Vol1b。
 
 迁移完成后，您将获得以下设置：
 
@@ -123,7 +123,7 @@ NOTE: 请勿使用"Vault"类型的 SnapMirror 策略将卷从旧 ONTAP 群集克
 . 在控制台*系统*页面中将新的ONTAP集群添加为系统。
 +
 
-NOTE: 应该使用卷实例 UUID，而不是卷 ID。卷实例 UUID 是一个唯一标识符，在迁移过程中保持一致，而卷 ID 可能会在迁移后发生变化。
+NOTE: 应使用卷实例 UUID，而不是卷 ID。卷实例 UUID 是跨迁移保持一致的唯一标识符，而卷 ID 在迁移后可能会更改。
 
 
 
@@ -135,7 +135,7 @@ NOTE: 应该使用卷实例 UUID，而不是卷 ID。卷实例 UUID 是一个唯
 迁移后， NetApp Tech Refresh 团队执行SnapMirror到 Cloud Resync 操作，以从新迁移的卷恢复云备份。
 
 . 在控制台*系统*页面中将新的ONTAP集群添加为系统。
-. 查看NetApp Backup and Recovery卷页面以确保旧源系统详细信息可用。
+. 检查 NetApp Backup and Recovery 卷页面以确认旧源系统详细信息可用。
 . 从NetApp Backup and Recovery卷页面中，选择*备份设置*。
 +
 ** 在备份设置页面中，选择*查看全部*。
@@ -158,7 +158,7 @@ NOTE: 应该使用卷实例 UUID，而不是卷 ID。卷实例 UUID 是一个唯
 . 选择“上传卷映射详细信息”下的“上传”，将完成的 CSV 表上传到NetApp Backup and RecoveryUI。
 +
 
-NOTE: 应该使用卷实例 UUID，而不是卷 ID。卷实例 UUID 是一个唯一标识符，在迁移过程中保持一致，而卷 ID 可能会在迁移后发生变化。
+NOTE: 应使用卷实例 UUID，而不是卷 ID。卷实例 UUID 是跨迁移保持一致的唯一标识符，而卷 ID 在迁移后可能会更改。
 
 . 输入重新同步操作所需的提供商和网络配置信息。
 . 选择*提交*开始验证过程。

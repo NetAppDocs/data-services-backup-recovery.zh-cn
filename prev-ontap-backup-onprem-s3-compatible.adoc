@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: prev-ontap-backup-onprem-s3-compatible.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, S3, compatible, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 验证支持的配置，并使用 NetApp Backup and Recovery 将卷数据从本地 ONTAP 系统备份到与 S3 兼容的对象存储。 
 ---
-= 使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 S3 兼容存储
+= 使用 NetApp Backup and Recovery 将 ONTAP 数据备份到兼容 S3 的存储
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,14 +14,14 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 
 
 [role="lead"]
-使用此页面可验证您的配置是否受支持，并在 NetApp Backup and Recovery 中将备份从主本地 ONTAP 系统配置到与 S3 兼容的对象存储。
+请验证您的配置是否受支持，然后在 NetApp Backup and Recovery 中配置从主本地 ONTAP 系统到 S3 兼容对象存储的备份。
 
 
 
 [[verify-support-for-your-configuration]]
 == 验证对您的配置的支持
 
-在开始将卷备份到 S3 兼容存储之前，请阅读以下要求，以确保您具有受支持的配置。
+在开始将卷备份到 S3 兼容存储之前，请确保您具有受支持的配置。
 
 支持的 ONTAP 版本:: 需要最低 ONTAP 版本 9.17.1。
 
@@ -92,7 +92,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 [[prepare-console-agent-networking-requirements]]
 === 准备控制台代理网络要求
 
-确保安装控制台代理的网络启用以下连接：
+确认安装 Console 代理的网络启用了以下连接：
 
 * 通过端口 443 到 S3 兼容服务器的 HTTPS 连接
 * 通过端口 443 建立到源ONTAP集群管理 LIF 的 HTTPS 连接
@@ -170,7 +170,7 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 [[verify-ontap-networking-requirements-for-backing-up-data-to-object-storage]]
 === 验证ONTAP网络要求以将数据备份到对象存储
 
-您必须确保连接到对象存储的系统满足以下要求。
+确认连接到对象存储的系统满足以下要求。
 
 [NOTE]
 ====
@@ -266,7 +266,7 @@ ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只
 
 ====
 .步骤
-请注意，如果您选择的卷已经应用了快照或复制策略，则稍后选择的策略将覆盖这些现有策略。
+如果选择的卷已经应用了快照或复制策略，则稍后选择的策略将覆盖这些现有策略。
 
 . 在“选择卷”页面中，选择要保护的一个或多个卷。
 +
@@ -384,7 +384,7 @@ TIP: 要使用备份和恢复创建自定义策略，请参阅link:br-use-polici
 [[review-your-selections]]
 === 检查您的选择
 
-这是审查您的选择并在必要时进行调整的机会。
+如有必要，请查看您的选择并进行调整。
 
 .步骤
 . 在“审核”页面中，审核您的选择。

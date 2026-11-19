@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-discover-oracle.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, workloads, protect, Oracle 
-summary: NetApp Backup and Recovery 必须首先发现工作负载，然后才能保护它们。 
+summary: 在 NetApp Backup and Recovery 中发现 Oracle 数据库主机和工作负载，查看 Oracle 清单，并准备使用备份和快照保护数据库。 
 ---
 = 在 NetApp Backup and Recovery 中发现 Oracle 数据库工作负载
 :hardbreaks:
@@ -35,7 +35,7 @@ IMPORTANT: 在进行更改之前，请检查现有的 CoreDNS 配置和现有的
 
 
 .步骤
-. 检查现有 CoreDNS 配置，以确保未覆盖现有更改：
+. 检查现有 CoreDNS 配置，以确认您没有覆盖现有更改：
 +
 [source, shell]
 ----

@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: prev-ontap-backup-onprem-azure.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 准备您的环境，并使用 NetApp Backup and Recovery 激活本地 ONTAP 卷到 Azure Blob 存储的备份。 
 ---
-= 使用NetApp Backup and Recovery将本地ONTAP数据备份到 Azure Blob 存储
+= 使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Azure Blob 存储
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 
 
 [role="lead"]
-在 NetApp Backup and Recovery 中，可以将卷数据从本地 ONTAP 系统备份到二级存储系统和 Azure Blob。使用此页面可准备您的环境并激活备份。
+在 NetApp Backup and Recovery 中，您可以将卷数据从本地 ONTAP 系统备份到二级存储系统和 Azure Blob 存储。准备好您的环境，然后激活备份以保护您的卷。
 
 
 NOTE: “本地ONTAP系统”包括FAS、 AFF和ONTAP Select系统。
@@ -80,7 +80,7 @@ image:diagram_cloud_backup_onprem_azure_private.png["该图显示了NetApp Backu
 +
 ** 通过端口 443 建立到NetApp Backup and Recovery以及 Blob 对象存储的 HTTPS 连接(https://docs.netapp.com/us-en/console-setup-admin/task-set-up-networking-azure.html#endpoints-contacted-for-day-to-day-operations["查看端点列表"^]）
 ** 通过端口 443 建立到ONTAP集群管理 LIF 的 HTTPS 连接
-** 为了使NetApp Backup and Recovery搜索与还原功能正常工作，必须打开端口 1433 以便控制台代理和 Azure Synapse SQL 服务之间进行通信。
+** 要使 NetApp Backup and Recovery 搜索和还原正常工作，必须打开端口 1433，以便在控制台代理与 Azure Synapse SQL 服务之间进行通信。
 ** Azure 和 Azure 政府部署需要额外的入站安全组规则。看 https://docs.netapp.com/us-en/console-setup-admin/reference-ports-azure.html["Azure 中的控制台代理规则"^]了解详情。
 
 
@@ -272,7 +272,7 @@ ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只
 * 如果集群位于本地，则您应该从公司网络连接到云提供商中的虚拟网络。这通常是 VPN 连接。
 * ONTAP集群必须满足额外的子网、端口、防火墙和集群要求。
 +
-由于您可以复制到Cloud Volumes ONTAP或本地系统，因此请查看本地ONTAP系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^] 。
+由于您可以复制到 Cloud Volumes ONTAP 或本地系统，因此请查看本地 ONTAP 系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^]。
 
 
 
@@ -290,9 +290,9 @@ ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只
 
 . 您可以在激活向导中使用自己的自定义管理密钥进行数据加密，而不是使用默认的 Microsoft 管理加密密钥。在这种情况下，您将需要有 Azure 订阅、Key Vault 名称和密钥。 https://docs.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview["了解如何使用自己的密钥"^] 。
 +
-请注意，NetApp Backup and Recovery 支持 _Azure 访问策略_ 作为权限模型。当前不支持 _Azure 基于角色的访问控制_ (Azure RBAC) 权限模型。
+NetApp Backup and Recovery 支持 _Azure 访问策略_ 作为权限模型。当前不支持 _Azure 基于角色的访问控制_（Azure RBAC）权限模型。
 
-. 如果您希望通过公共互联网从本地数据中心到 VNet 建立更安全的连接，则可以在激活向导中配置 Azure 专用端点。在这种情况下，您需要了解此连接的 VNet 和子网。 https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-overview["请参阅有关使用私有端点的详细信息"^] 。
+. 如果希望通过公共 Internet 从本地数据中心到 VNet 进行更安全的连接，可以选择在激活向导中配置 Azure 专用终结点。在这种情况下，您需要了解此连接的 VNet 和子网。 https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-overview["请参阅有关使用私有端点的详细信息"^]
 
 
 

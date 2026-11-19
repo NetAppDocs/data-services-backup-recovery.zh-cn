@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-discover-backup-targets.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Microsoft SQL Server database, 
-summary: '完成几个步骤即可在NetApp Backup and Recovery中发现异地备份目标。这些目标可能包括 Amazon Web Services (AWS) S3、Microsoft Azure Blob Storage、Google Cloud Storage 和StorageGRID。' 
+summary: 在 NetApp Backup and Recovery 中发现异地备份目标、添加存储桶并更改凭据。 
 ---
 = 在NetApp Backup and Recovery中发现异地备份目标
 :hardbreaks:
@@ -21,7 +21,7 @@ summary: '完成几个步骤即可在NetApp Backup and Recovery中发现异地�
 [[discover-a-backup-target]]
 == 发现备份目标
 
-在使用 NetApp Backup and Recovery 之前，请配置您的备份目标（Amazon Web Services （AWS） S3、ONTAP S3、S3 兼容的对象存储、Microsoft Azure Blob 存储、Google Cloud Storage 或 StorageGRID）。
+在使用 NetApp Backup and Recovery 之前，请配置您的备份目标（Amazon Web Services (AWS) S3、ONTAP S3、与 S3 兼容的对象存储、Microsoft Azure Blob 存储、Google Cloud Storage 或 StorageGRID）。
 
 您可以自动发现这些目标或手动添加它们。
 
@@ -108,7 +108,7 @@ summary: '完成几个步骤即可在NetApp Backup and Recovery中发现异地�
 +
 ** 对于 AWS：
 +
-*** *存储桶名称*：输入 S3 存储桶的名称。“netapp-backup”前缀是必需的前缀，会自动添加到您提供的名称中。
+*** *存储桶名称*：输入 S3 存储桶的名称。所需的前缀“netapp-backup”将自动添加到您提供的名称中。
 *** *AWS 账户*：输入 AWS 账户名称。
 *** *存储桶区域*：输入存储桶的 AWS 区域。
 *** *启用 S3 对象锁*：选择此选项可为存储桶启用 S3 对象锁。 S3 对象锁可防止在指定的保留期内删除或覆盖对象，从而提供额外的数据保护层。您只能在创建存储桶时启用此功能，并且以后无法将其关闭。

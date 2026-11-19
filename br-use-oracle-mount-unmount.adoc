@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: br-use-oracle-mount-unmount.html 
 keywords: restore, vm, oracle, databases, snapshots, object storage, cloud storage, backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 Oracle Database 工作负载。 
+summary: 装载、卸载和编录 Oracle Database 恢复点，以查看数据库更改历史记录并在 RMAN 恢复目录中保留备份元数据。 
 ---
-= 通过 NetApp Backup and Recovery 装载、卸载和编录 Oracle 数据库恢复点
+= 使用 NetApp Backup and Recovery 管理 Oracle 数据库恢复点
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

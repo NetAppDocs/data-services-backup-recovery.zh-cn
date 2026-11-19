@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-manage-snapshots.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: 您可以通过从NetApp Backup and Recovery中删除 Microsoft SQL Server 快照来管理它们。 
+summary: 从 NetApp Backup and Recovery 的清单中删除本地 Microsoft SQL Server 快照。 
 ---
 = 使用NetApp Backup and Recovery管理 Microsoft SQL Server 快照
 :hardbreaks:

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-backup-to-cloud.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: NetApp Backup and Recovery是一种数据服务，可为您的所有ONTAP工作负载（包括卷、数据库、虚拟机和 Kubernetes 工作负载）提供高效、安全且经济高效的数据保护。 
+summary: 了解 NetApp Backup and Recovery 如何通过受支持的目标、许可和成本来保护 ONTAP 工作负载，包括卷、数据库、虚拟机和 Kubernetes 应用程序。 
 ---
 = 了解NetApp Backup and Recovery
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: NetApp Backup and Recovery是一种数据服务，可为您的所有ONT
 
 
 [role="lead"]
-使用此概述可了解 NetApp Backup and Recovery 如何保护您的 ONTAP 工作负载，它支持哪些工作负载和备份目标，以及许可和成本的工作原理。
+NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保护您的 ONTAP 工作负载。了解它支持哪些工作负载和备份目标，以及许可和成本的运作方式。
 
 工作负载是系统内资源的逻辑分组，作为一个单位管理，用于保护、治理、检测和恢复。在 Backup and Recovery 中，工作负载是您保护的单位。其含义取决于数据源：对于 Kubernetes，工作负载是一个应用程序，对于 VM 环境，它是一个虚拟机，对于数据库环境，它是一个数据库。
 
@@ -74,7 +74,7 @@ summary: NetApp Backup and Recovery是一种数据服务，可为您的所有ONT
 ** 备份和恢复数据库和日志
 ** 使用保护组管理备份任务
 ** 创建策略来管理数据库和日志备份
-** 使用 3-2-1 备份架构保护数据库
+** 使用 3-2-1 备份体系结构保护数据库
 ** 配置备份保留
 ** 挂载和卸载 ARCHIVELOG 备份
 ** 请参见 link:br-use-oracle-protect-overview.html["保护 Oracle Database 工作负载"]。
@@ -217,7 +217,7 @@ NetApp Backup and Recovery可保护以下类型的工作负载：
 
 当您启用NetApp Backup and Recovery，该服务会对您的数据执行完整备份。初始备份之后，所有附加备份都是增量备份。这使得网络流量保持最低限度。
 
-下图显示了组件之间的关系。
+此图显示了组件之间的关系。
 
 image:diagram-br-321-aff-a.png["展示NetApp Backup and Recovery如何使用 3-2-1 保护策略的图表"]
 
@@ -229,7 +229,7 @@ NOTE: 还支持从主存储到对象存储，而不仅仅是从二级存储到�
 [[where-backups-reside-in-object-store-locations]]
 === 备份在对象存储位置的位置
 
-备份副本存储在NetApp Console在您的云帐户中创建的对象存储中。每个集群或系统都有一个对象存储，控制台按如下方式命名该对象存储： `netapp-backup-clusteruuid` 。请确保不要删除此对象存储。
+备份副本存储在 NetApp Console 在您的云帐户中创建的对象存储中。每个集群或系统都有一个对象存储，Console 将对象存储命名如下： `netapp-backup-clusteruuid`。请勿删除此对象存储。
 
 * 在 AWS 中， NetApp Console可以实现以下功能： https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html["Amazon S3 阻止公共访问功能"^]在 S3 铲斗上。
 * 在 Azure 中，NetApp Console 使用具有 Blob 容器存储帐户的新资源组或现有资源组。Console https://docs.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent["阻止公众访问您的 Blob 数据"]（默认情况下）。

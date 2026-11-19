@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-restore-search.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 您可以使用 Search and Restore 从 ONTAP 备份文件中恢复卷、文件夹或文件。 
+summary: 当您不知道确切的系统、卷或文件名时，可以在 NetApp Backup and Recovery 中从 ONTAP 备份搜索并还原卷、文件夹或文件。 
 ---
 = 使用 NetApp Backup and Recovery 中的搜索和还原功能还原 ONTAP 数据
 :hardbreaks:
@@ -46,7 +46,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有关从 AWS 档案�
 
 
 ====
-在开始之前，应了解要还原的卷或文件的名称或位置。
+在开始之前，至少要知道要还原的卷或文件的部分名称或位置。
 
 
 
@@ -88,7 +88,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有关从 AWS 档案�
 * 对于 ONTAP S3，Console 代理可以部署在内部（有或没有互联网访问）或云提供商环境中
 
 
-请注意，对"本地 ONTAP 系统"的引用包括 FAS、AFF 和 ONTAP Select 系统。
+提及的“本地 ONTAP 系统”包括 FAS、AFF 和 ONTAP Select 系统。
 
 
 
@@ -120,7 +120,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有关从 AWS 档案�
 +
 ** 必须将特定的 Amazon Athena、AWS Glue 和 AWS S3 权限添加到为控制台提供权限的用户角色。link:prev-ontap-backup-onprem-aws.html["确保所有权限均已正确配置"]。
 +
-请注意，如果您已经使用NetApp Backup and Recovery以及您过去配置的控制台代理，则现在需要将 Athena 和 Glue 权限添加到控制台用户角色。它们是搜索和恢复所必需的。
+如果您已经在使用过去配置的 Console 代理进行 NetApp Backup and Recovery，则现在需要向 Console 用户角色添加 Athena 和 Glue 权限。它们是搜索和还原所必需的。
 
 
 
@@ -129,7 +129,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有关从 AWS 档案�
 ** 您必须在订阅中注册 Azure Synapse Analytics 资源提供程序（称为"Microsoft.Synapse"） https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider["了解如何为您的订阅注册此资源提供程序"^]。您必须是订阅 *Owner* 或 *Contributor* 才能注册资源提供商。
 ** 必须将特定的 Azure Synapse Workspace 和 Data Lake Storage 帐户权限添加到为控制台提供权限的用户角色。link:prev-ontap-backup-onprem-azure.html["确保所有权限均已正确配置"]。
 +
-请注意，如果您已经使用过去配置的控制台代理来使用NetApp Backup and Recovery ，则现在需要将 Azure Synapse Workspace 和 Data Lake Storage 帐户权限添加到控制台用户角色。它们是搜索和恢复所必需的。
+如果您过去已经在使用配置了控制台代理的 NetApp Backup and Recovery，您现在需要将 Azure Synapse Workspace 和 Data Lake Storage Account 权限添加到控制台用户角色中。它们是 Search & Restore 所必需的。
 
 ** 控制台代理必须配置为*不带*代理服务器才能与互联网进行 HTTP 通信。如果您已为控制台代理配置了 HTTP 代理服务器，则无法使用搜索和还原功能。
 
@@ -282,7 +282,7 @@ mount 10.192.24.17:/CATALOG_SCALE_234 /opt/application/netapp/cbs
 . 找到包含您要恢复的数据的资源，然后选择“查看所有备份”以显示包含匹配卷、文件夹或文件的所有备份文件。
 . 找到您想要用于恢复数据的备份文件并选择*恢复*。
 +
-请注意，结果会识别包含搜索中文件的本地卷快照和远程复制卷。您可以选择从云备份文件、快照或复制的卷中恢复。
+结果会识别包含您搜索的文件的本地卷快照和远程复制卷。您可以选择从云备份文件、快照或复制卷中恢复。
 
 . 选择要恢复卷、文件夹或文件的目标位置，然后选择*恢复*。
 +

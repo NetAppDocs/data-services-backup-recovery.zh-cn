@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-restore-vmdks-from-backups.html 
 keywords:  
-summary: 您可以从传统虚拟机或 vVol 虚拟机的主备份或辅助备份中恢复现有的 VMDK 或已删除或分离的 VMDK。 
+summary: 从传统虚拟机或 vVol 虚拟机的主备份或二级备份中还原现有、已删除或已分离的 VMDK。 
 ---
 = 从 NetApp Backup and Recovery 中的备份还原 VMware 虚拟磁盘
 :hardbreaks:
@@ -50,7 +50,7 @@ TIP: 为了提高 NFS 环境中恢复操作的性能，请启用 VMware 应用�
 +
 对于每个快照，*位置*列中任何亮起的图标都表示快照可用的存储位置（主存储、辅助存储或对象存储）。
 
-. 启用要恢复的快照对应的单选按钮。
+. 选择要还原的快照的单选按钮。
 . 选择“下一步”。
 +
 显示快照位置选项。

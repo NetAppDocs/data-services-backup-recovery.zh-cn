@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-limitations-kvm.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, KVM, SAP HANA database, virtual machine, vm 
-summary: 此版本的NetApp Backup and Recovery具有以下已知限制。 
+summary: 查看 NetApp Backup and Recovery 中 KVM 工作负载的不受支持的操作、不受支持的配置和故障排除说明。 
 ---
 = NetApp Backup and Recovery针对 KVM 工作负载的已知限制
 :hardbreaks:

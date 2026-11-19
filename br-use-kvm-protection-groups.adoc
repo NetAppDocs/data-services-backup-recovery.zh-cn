@@ -16,7 +16,7 @@ summary: 在NetApp Backup and Recovery中创建和管理 KVM 工作负载的保�
 [role="lead"]
 创建和管理保护组，以便可以一起备份相关的 KVM 虚拟机和存储池。
 
-您可以使用保护组执行以下操作：
+可以使用保护组执行以下任务：
 
 * 创建保护组
 * 查看保护详细信息
@@ -61,7 +61,7 @@ summary: 在NetApp Backup and Recovery中创建和管理 KVM 工作负载的保�
 [[edit-a-protection-group]]
 == 编辑保护组
 
-如果需要在不删除和重新创建保护组的情况下更改该保护组的详细信息，请编辑该保护组。
+编辑保护组以更改其详细信息，而无需删除并重新创建它。
 
 .步骤
 . 从NetApp Backup and Recovery菜单中，选择 *Inventory*。

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-login.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 您使用NetApp Console登录NetApp Backup and Recovery服务。 
+summary: 通过 NetApp Console 或 Console 本地部署登录到 NetApp Backup and Recovery，然后发现和管理 VMware、KVM、Oracle 和 Kubernetes 等工作负载。 
 ---
 = 登录NetApp Backup and Recovery
 :hardbreaks:

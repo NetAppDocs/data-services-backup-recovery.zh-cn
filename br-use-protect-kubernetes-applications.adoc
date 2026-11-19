@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-protect-kubernetes-applications.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery, snapcenter 
-summary: NetApp Backup and Recovery使您能够管理工作负载主机信息、数据库信息和实例信息。您可以查看、编辑和删除库存的保护设置。 
+summary: 使用 Web UI 或自定义资源文件，将基于命名空间或基于虚拟机的 Kubernetes 应用程序添加到 NetApp Backup and Recovery 以进行保护。 
 ---
 = 在 NetApp Backup and Recovery 中添加和保护 Kubernetes 应用程序
 :hardbreaks:
@@ -39,7 +39,7 @@ NOTE: 如果您的应用程序使用通过 Qtree 进行分区的 FlexVol 卷，�
 --
 .步骤
 . 在NetApp Backup and Recovery中，选择 *Inventory*。
-. 在页面右上角，确保在工作负载列表中选择了 *Kubernetes*。
+. 在页面右上角，确认工作负载列表中已选择 *Kubernetes*。
 . 选择工作负载行项目的*View*以查看 Kubernetes 资源。
 . 选择“*应用程序*”选项卡。
 . 选择*创建应用程序*。
@@ -78,7 +78,7 @@ NOTE: Backup and Recovery 不存储搜索参数或结果；这些参数用于搜
 --
 .步骤
 . 在NetApp Backup and Recovery中，选择 *Inventory*。
-. 在页面右上角，确保在工作负载列表中选择了 *Kubernetes*。
+. 在页面右上角，确认工作负载列表中已选择 *Kubernetes*。
 . 选择工作负载行项目的*View*以查看 Kubernetes 资源。
 . 选择“*应用程序*”选项卡。
 . 选择*创建应用程序*。

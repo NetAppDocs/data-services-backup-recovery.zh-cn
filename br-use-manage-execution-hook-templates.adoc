@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-manage-execution-hook-templates.html 
 keywords: hooks, execution hooks, exec hooks, hook, execution, script, postscript, prescript, post, pre, run, backup, snapshot, freeze 
-summary: NetApp Backup and Recovery使您能够管理执行挂钩，以便在应用程序保护操作之前或之后采取行动。 
+summary: 管理执行挂钩，以在 NetApp Backup and Recovery 中对 Kubernetes 应用程序进行保护操作之前或之后运行自定义脚本。 
 ---
 = 在 NetApp Backup and Recovery 中管理 Kubernetes 执行挂钩模板
 :hardbreaks:
@@ -92,7 +92,7 @@ NOTE: 执行挂钩可以减少或禁用应用程序功能。让您的定制挂�
 [[execution-hook-filters]]
 == 执行钩子过滤器
 
-在为应用程序添加或编辑执行挂钩时，可以向执行挂钩添加筛选器，以控制挂钩匹配的容器。筛选器对于在所有容器上使用相同容器映像的应用程序非常有用，但可能会将每个映像用于不同的目的（例如 Elasticsearch）。筛选器允许您创建执行挂钩在某些但不一定所有相同的容器上运行的场景。如果为单个执行挂钩创建多个筛选器，它们将与逻辑 AND 运算符组合。每个执行挂钩最多可以有 10 个活动筛选器。
+在为应用程序添加或编辑执行挂钩时，可以向执行挂钩添加筛选器，以控制挂钩匹配的容器。筛选器对于在所有容器上使用相同容器映像的应用程序非常有用，但可能会将每个映像用于不同的目的（例如 Elasticsearch）。筛选器允许执行挂钩在一些（但不是全部）相同的容器上运行。如果为单个执行挂钩创建多个筛选器，它们将与逻辑 AND 运算符组合。每个执行挂钩最多可以有 10 个活动筛选器。
 
 添加到执行挂钩的每个筛选器都使用正则表达式来匹配集群中的容器。当挂钩与容器匹配时，挂钩在该容器上运行其关联的脚本。筛选器的正则表达式使用正则表达式 2 (RE2) 语法，该语法不支持创建从匹配列表中排除容器的筛选器。有关 NetApp Backup and Recovery 对执行挂钩筛选器中的正则表达式所支持的语法的信息，请参阅 https://github.com/google/re2/wiki/Syntax["正则表达式 2 (RE2) 语法支持"^]。
 
@@ -125,7 +125,7 @@ NOTE: 此处创建的模板仅在保护 Kubernetes 工作负载时可用。
 . 展开*执行钩子模板*部分。
 . 选择*创建执行钩子模板*。
 . 输入执行挂钩的名称。
-. （可选）选择一种钩子类型。例如，还原后钩子会在还原操作完成后运行。
+. （可选）选择一种挂钩类型。例如，还原后挂钩在还原操作完成后运行。
 . 在 *Script* 文本框中，输入要作为执行挂钩模板的一部分运行的可执行 shell 脚本。或者，您可以选择*上传脚本*来上传脚本文件。
 . 选择“*创建*”。
 +

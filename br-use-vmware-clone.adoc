@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-clone.html 
 keywords: clone, clone application data, NetApp backup and recovery, VMware 
-summary: 使用 NetApp Backup and Recovery 克隆您的 VMware 虚拟机工作负载。 
+summary: 使用 NetApp Backup and Recovery 从主快照或二级快照创建、拆分和删除 VMware 虚拟机的可写克隆。 
 ---
 = 使用 NetApp Backup and Recovery 克隆 VMware 工作负载
 :hardbreaks:
@@ -61,7 +61,7 @@ NOTE: 创建虚拟机克隆后，您必须更新克隆的虚拟机的 IP 地址�
 [[split-a-clone]]
 == 分裂克隆
 
-您可以拆分 VMware 虚拟机的克隆以将其从其父卷中分离。拆分后，克隆将成为不再依赖于父级的独立卷。
+您可以拆分 VMware 虚拟机的克隆，以将其从其父卷中分离。拆分后，克隆将成为不再依赖于父卷的独立卷。
 
 拆分后，与克隆的 VM 关联的数据存储将成为新的独立数据存储。克隆的 VM 本身会被保留。
 

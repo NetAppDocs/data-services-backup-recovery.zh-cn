@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-api-backup-restore.html 
 keywords: api, apis, rest, restful, authorization, getting started, body, header, token, reference, expired token, expires, expired, token expired, list apis 
-summary: 可通过 Web UI 使用的NetApp Backup and Recovery功能也可通过 RESTful API 使用。 
+summary: 使用 NetApp Backup and Recovery REST API 来自动执行备份和还原任务、获取所需令牌和 ID 以及监控作业。 
 ---
 = 使用 REST API 自动执行 NetApp Backup and Recovery
 :hardbreaks:
@@ -117,10 +117,10 @@ Header:
 [[example-using-the-apis]]
 == 使用 API 的示例
 
-以下示例显示了使用新策略在系统上激活 NetApp Backup and Recovery 的 API 调用。该策略在 East US 2 Azure 区域具有每日、每小时和每周标签，并在 180 天后进行归档。此请求在系统上启用备份，但不会备份任何卷。
+示例 API 调用在具有新策略的系统上激活 NetApp Backup and Recovery。该策略具有每日、每小时和每周标签，并在 East US 2 Azure 区域中 180 天后进行归档。此请求在系统上启用备份，但不备份任何卷。
 
 .API 请求
-您会看到我们使用NetApp Console帐户 ID `account-DpTFcxN3` 、控制台代理 ID `iZwFFeVCZjWnzGlw8RgD0QQNANZvpP7Iclients`和用户令牌 `Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik5rSXlPVFUzUWpZek1E…y6nyhBjwkeMwHc4ValobjUmju2x0xUH48g`在此命令中。
+示例使用 NetApp Console 帐户 ID `account-DpTFcxN3`、Console 代理 ID `iZwFFeVCZjWnzGlw8RgD0QQNANZvpP7Iclients`和用户令牌 `Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ik5rSXlPVFUzUWpZek1E…y6nyhBjwkeMwHc4ValobjUmju2x0xUH48g`。
 
 [source, shell]
 ----

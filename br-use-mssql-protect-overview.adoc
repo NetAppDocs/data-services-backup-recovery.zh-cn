@@ -18,7 +18,7 @@ summary: 使用 NetApp Backup and Recovery 将 Microsoft SQL Server 应用程序
 
 NetApp Backup and Recovery使用NetApp SnapMirror通过创建快照并将其传输到备份位置来同步备份。
 
-使用以下工作流来保护您的数据：
+使用以下工作流程来保护您的数据：
 
 * link:concept-start-prereq-snapcenter-import.html["如果从SnapCenter导入，则配置其他项目"]
 * link:br-start-discover.html["发现 Microsoft SQL Server 工作负载并选择性地导入SnapCenter资源"]

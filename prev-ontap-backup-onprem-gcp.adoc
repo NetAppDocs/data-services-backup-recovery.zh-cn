@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: prev-ontap-backup-onprem-gcp.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 使用 NetApp Backup and Recovery 将本地 ONTAP 卷数据备份到 Google Cloud Storage，包括准备控制台代理、ONTAP 集群和存储桶权限。 
 ---
-= 使用NetApp Backup and Recovery将本地ONTAP数据备份到 Google Cloud Storage
+= 使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Google Cloud
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 
 
 [role="lead"]
-在 NetApp Backup and Recovery 中，您可以将卷数据从本地 ONTAP 系统备份到二级存储系统和 Google Cloud Storage。使用此页面可准备您的环境并激活备份。
+使用 NetApp Backup and Recovery 将卷数据从本地 ONTAP 系统备份到 Google Cloud Storage 和辅助存储系统。准备您的环境，然后激活备份。
 
 
 NOTE: “本地ONTAP系统”包括FAS、 AFF和ONTAP Select系统。
@@ -33,7 +33,7 @@ NOTE: 要切换到NetApp Backup and Recovery工作负载，请参阅link:br-star
 * *私人连接* - 使用 VPN 或 Google Cloud Interconnect 并通过使用私人 IP 地址的私人 Google Access 接口路由流量。
 
 
-或者，您也可以使用公共或私有连接连接到用于复制卷的辅助ONTAP系统。
+您还可以使用公共或专用连接来连接到复制卷的辅助 ONTAP 系统。
 
 下图显示了*公共连接*方法以及您需要在组件之间准备的连接。控制台代理必须部署在 Google Cloud Platform VPC 中。
 
@@ -57,7 +57,7 @@ image:diagram_cloud_backup_onprem_gcp_private.png["该图表展示了NetApp Back
 
 如果您已经在 Google Cloud Platform VPC 中部署了控制台代理，那么一切就绪了。
 
-如果没有，那么您需要在该位置创建一个控制台代理，以将ONTAP数据备份到 Google Cloud Storage。您不能使用部署在其他云提供商或本地的控制台代理。
+如果没有，请在该位置创建控制台代理，以将 ONTAP 数据备份到 Google Cloud Storage。您不能使用部署在其他云提供商或本地的控制台代理。
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["了解控制台代理"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-google.html["在 GCP 中安装控制台代理"^]
@@ -92,7 +92,7 @@ image:diagram_cloud_backup_onprem_gcp_private.png["该图表展示了NetApp Back
 
 .步骤
 . 在 https://console.cloud.google.com["Google 云端控制台"^]，转到*角色*页面。
-. 使用页面顶部的下拉列表，选择包含要编辑的角色的项目或组织。
+. 从页面顶端的下拉列表中，选择包含要编辑的角色的项目或组织。
 . 选择自定义角色。
 . 选择*编辑角色*来更新角色的权限。
 . 选择*添加权限*为角色添加以下新权限。
@@ -192,19 +192,19 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 
 * ONTAP集群通过端口 443 启动从集群间 LIF 到 Google Cloud Storage 的 HTTPS 连接，以进行备份和还原操作。
 +
-ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只是响应。
+ONTAP 从对象存储读取数据并向其写入数据。对象存储从不发起连接。它只进行响应。
 
 * ONTAP需要从控制台代理到集群管理 LIF 的入站连接。控制台代理可以驻留在 Google Cloud Platform VPC 中。
 * 每个托管要备份的卷的ONTAP节点上都需要一个集群间 LIF。  LIF 必须与ONTAP用于连接对象存储的 _IPspace_ 相关联。 https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["了解有关 IP 空间的更多信息"^] 。
 +
 当您设置NetApp Backup and Recovery时，系统会提示您输入要使用的 IP 空间。您应该选择与每个 LIF 关联的 IP 空间。这可能是“默认” IP 空间或您创建的自定义 IP 空间。
 
-* 节点的集群间 LIF 能够访问对象存储。
+* 节点的集群间 LIF 可以访问对象存储。
 * 已为卷所在的存储虚拟机配置 DNS 服务器。了解如何 https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["为 SVM 配置 DNS 服务"^]。
 +
 如果您使用的是 Private Google Access 或 Private Service Connect，请确保您的 DNS 服务器已配置为指向 `storage.googleapis.com`到正确的内部（私有）IP 地址。
 
-* 请注意，如果您使用的 IPspace 与 Default 不同，则可能需要创建静态路由以访问对象存储。
+* 如果使用 Default 以外的 IPspace，则可能需要创建静态路由来访问对象存储。
 * 如有必要，请更新防火墙规则，以允许NetApp Backup and Recovery通过端口 443 从ONTAP连接到对象存储，并通过端口 53（TCP/UDP）从存储虚拟机到 DNS 服务器的名称解析流量。
 
 
@@ -222,7 +222,7 @@ ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只
 * 如果集群位于本地，则您应该从公司网络连接到云提供商中的虚拟网络。这通常是 VPN 连接。
 * ONTAP集群必须满足额外的子网、端口、防火墙和集群要求。
 +
-由于您可以复制到Cloud Volumes ONTAP或本地系统，因此请查看本地ONTAP系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^] 。
+由于您可以复制到 Cloud Volumes ONTAP 或本地系统，因此请查看本地 ONTAP 系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^]。
 
 
 
@@ -329,8 +329,8 @@ cloudkms.keyRings.setIamPolicy
 *CMEK 注意事项：*
 
 * 支持 HSM（硬件支持）和软件生成的密钥。
-* 支持新创建或导入的 Cloud KMS 密钥。
-* 仅支持区域密钥，不支持全局密钥。
+* 支持新创建和导入的 Cloud KMS 密钥。
+* 仅支持区域密钥。全局密钥不受支持。
 * 目前仅支持“对称加密/解密”目的。
 * NetApp Backup and Recovery为与存储帐户关联的服务代理分配了“CryptoKey Encrypter/Decrypter (roles/cloudkms.cryptoKeyEncrypterDecrypter)”IAM 角色。
 

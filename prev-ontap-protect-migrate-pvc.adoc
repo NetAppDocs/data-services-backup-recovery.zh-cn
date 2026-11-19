@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-protect-migrate-pvc.html 
 keywords: migrate, pvc, nfs, storage, performance, persistence 
-summary: 提高 NetApp Console 本地部署环境中的目录索引性能。 
+summary: 将搜索和还原目录索引存储迁移到 ONTAP NFS，以提高 NetApp Console 本地部署环境中的性能。 
 ---
 = 将搜索和还原目录存储迁移到 ONTAP NFS
 :hardbreaks:
@@ -58,7 +58,7 @@ kubectl get pods -n cbs | grep cloudmanager-cbs-catalog-worker- || echo "no work
 . 将数据从正在运行的协调器 Pod 复制到 ONTAP 挂载中，不使用中间目录。协调器必须仍在运行。
 +
 
-NOTE: 将内容复制到卷根目录中，而不是子目录中。ONTAP 卷是新的 `/opt/netapp/cbs/catalog/shared`目录。数据必须位于卷根目录，以便应用程序在相同的路径上找到它（例如 /opt/netapp/cbs/catalog/shared/cbs/<DATASET_NAME>/……）。以下命令中的 tar 命令格式将目录内容（包括隐藏文件）流式传输到挂载根目录，避免嵌套 `shared`文件夹。
+NOTE: 将内容复制到卷根目录中，而不是复制到子目录中。ONTAP 卷是新的 `/opt/netapp/cbs/catalog/shared`目录。数据必须位于卷根目录，以便应用程序在相同的路径上找到它（例如，/opt/netapp/cbs/catalog/shared/cbs/<DATASET_NAME>/……）。以下命令中的 tar 命令格式将目录内容（包括 dotfiles）流式传输到挂载根目录，避免嵌套的 `shared`文件夹。
 
 . 在 NetApp Console 本地部署的本地挂载点上挂载 ONTAP NFS 导出。请使用您稍后将在 pv.yaml 中使用的相同服务器/路径：
 +
@@ -166,7 +166,7 @@ spec:
     matchLabels:
       volume: ontap-nfs-share # Forces binding to the specific PV above
 ----
-. 先应用 PV，然后再应用 PVC，以此应用 YAML 对象（PV 必须存在，PVC 的标签选择器才能绑定到该对象）。然后验证 PVC 声明是否已绑定：
+. 首先应用 PV，然后应用 PVC（必须存在 PV，PVC 的标签选择器才能绑定到它）。然后验证 PVC 声明是否已绑定：
 +
 [source, shell]
 ----

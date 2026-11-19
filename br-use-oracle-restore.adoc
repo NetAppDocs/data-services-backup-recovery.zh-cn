@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-oracle-restore.html 
 keywords: restore, vm, oracle, databases, snapshots, object storage, cloud storage, backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 Oracle Database 工作负载。 
+summary: 使用 NetApp Backup and Recovery 将 Oracle Database 工作负载从本地快照、复制的备份或对象存储恢复到原始主机或备用主机。 
 ---
 = 使用 NetApp Backup and Recovery 还原 Oracle 数据库工作负载
 :hardbreaks:
@@ -36,7 +36,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 Oracle Database 工作�
 [[how-oracle-database-restore-works]]
 == Oracle 数据库还原的工作原理
 
-还原 Oracle 数据库工作负载时，将发生以下情况：
+Oracle Database 还原的行为如下：
 
 * 当您从本地快照恢复数据库时， NetApp Backup and Recovery会使用备份中的数据创建一个_新_资源。
 * 从复制的存储恢复时，您可以将其恢复到原始位置。

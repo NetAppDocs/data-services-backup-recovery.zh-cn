@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-guest-file-restore-scenarios-you-might-encounter.html 
 keywords:  
-summary: 尝试恢复客户机文件时，您可能会遇到客户机文件恢复会话为空白、客户机文件恢复附加磁盘操作失败或客户机文件恢复会话停止后备份未分离的情况。 
+summary: 解决 NetApp Backup and Recovery 中的 VMware 来宾文件还原问题，包括空白还原会话、附加磁盘操作失败以及保持附加状态的备份。 
 ---
 = 对 NetApp Backup and Recovery 中的 VMware 来宾文件还原进行故障排除
 :hardbreaks:
@@ -23,7 +23,7 @@ summary: 尝试恢复客户机文件时，您可能会遇到客户机文件恢�
 
 如果在创建客户机文件恢复会话期间客户机操作系统重启，则会出现此问题。客户操作系统中的 VMDK 可能处于离线状态，因此客户文件恢复会话列表为空。
 
-要解决此问题，请在客户操作系统中手动将 VMDK 重新置于联机状态。当 VMDK 在线时，来宾文件恢复会话将显示正确的内容。
+要更正此问题，请在来宾操作系统中手动将 VMDK 重新联机。当 VMDK 联机时，来宾文件还原会话将显示正确的内容。
 
 
 

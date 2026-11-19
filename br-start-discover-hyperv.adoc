@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-discover-hyperv.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Hyper-V, workloads, protect 
-summary: NetApp Backup and Recovery必须先发现 Hyper-V 虚拟机，然后您才能保护它们。 
+summary: 添加 Hyper-V 主机，以便 NetApp Backup and Recovery 可以发现虚拟机、更改后刷新主机并在仪表板上查看保护状态。 
 ---
 = 在 NetApp Backup and Recovery 中发现和管理 Hyper-V 工作负载
 :hardbreaks:
@@ -90,5 +90,5 @@ IMPORTANT: 如果 Hyper-V 主机受 NetApp MetroCluster 配置保护，请在每
 . 在 NetApp Console 菜单中，选择*保护* > *备份和恢复*。
 . 选择 Hyper-V 工作负载磁贴。
 . 从备份和恢复菜单中，选择*仪表板*。
-. 审查数据保护的健康状况。处于危险中或受保护的工作负载的数量会根据新发现、受保护和备份的工作负载而增加。
+. 查看数据保护的运行状况。根据新发现、受保护和备份的工作负载，高风险或受保护工作负载的数量会增加。
 

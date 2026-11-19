@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-restore-cli.html 
 keywords: CLI, ONTAP, restore, backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery 
-summary: 在某些情况下，您可能需要使用 ONTAP CLI 来恢复 ONTAP 数据。 
+summary: 当您无法通过 Backup and Recovery Web UI 进行还原时，请使用 ONTAP CLI 从对象存储备份中还原 ONTAP 数据。 
 ---
 = 使用 ONTAP 命令行界面还原 ONTAP 数据
 :hardbreaks:
@@ -19,7 +19,7 @@ summary: 在某些情况下，您可能需要使用 ONTAP CLI 来恢复 ONTAP �
 .开始之前
 * 确保您具有对目标集群的 ONTAP CLI 的访问权限，并且您知道要还原的备份副本。
 * 如果还原到不同的 ONTAP 集群，则该集群必须已具有对同一对象存储的访问权限。如果需要，请在还原之前在目标集群上配置对象存储。
-* 请注意，如果在注销系统之前创建了新的备份关系，NetApp Backup and Recovery 可能会在创建新备份后的长达一小时内继续显示旧快照。在该刷新窗口期间，基于 UI 的旧快照还原可能会失败。
+* 如果在您注销系统之前创建了新的备份关系，则在创建新备份后，NetApp Backup and Recovery 可能会在长达一小时的时间内继续显示旧快照。在该刷新窗口期间，基于 UI 的旧快照还原可能会失败。
 
 
 .步骤

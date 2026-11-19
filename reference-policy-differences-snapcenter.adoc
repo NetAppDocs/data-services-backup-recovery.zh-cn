@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: reference-policy-differences-snapcenter.html 
 keywords: backup policy, backup policies, snapcenter, migration 
-summary: NetApp Backup and Recovery中使用的策略与SnapCenter中使用的策略之间存在一些差异。 
+summary: 比较 SnapCenter 和 NetApp Backup and Recovery 策略计划层、保留和标签，以了解导入的资源和策略如何更改。 
 ---
 = SnapCenter与NetApp Backup and Recovery之间的策略差异
 :hardbreaks:
@@ -12,7 +12,7 @@ summary: NetApp Backup and Recovery中使用的策略与SnapCenter中使用的�
 
 
 [role="lead"]
-使用此参考了解 SnapCenter 与 NetApp Backup and Recovery 之间可能影响导入资源和策略的策略差异。
+SnapCenter 和 NetApp Backup and Recovery 以不同的方式处理策略计划、保留和标签，这可能会影响导入的资源和策略。
 
 
 
@@ -69,9 +69,9 @@ NetApp Backup and Recovery 按如下方式调整 SnapCenter 计划：
 
 重复间隔大于一小时的SnapCenter每小时策略将转换为NetApp Backup and Recovery中的每日策略。
 
-任何重复间隔不是 24 倍（例如 5、7 等）的每小时策略都会跳过一天中的某些快照。
+任何重复间隔不是 24 的因数（例如 5 或 7）的每小时策略，都会跳过一天中的某些快照。
 
-*示例*：如果您有 SnapCenter 每小时策略，从凌晨 1:00 开始每 5 小时重复一次，NetApp Backup and Recovery（迁移后）会将计划设置为每日，5 小时间隔为凌晨 1:00、上午 6:00、上午 11:00、下午 4:00 和晚上 9:00。某些时间将被跳过——晚上 9:00 之后，每 5 小时重复一次应该是凌晨 2:00，但始终是凌晨 1:00。
+*示例*：如果您有一个 SnapCenter 每小时策略，从凌晨 1:00 开始每 5 小时重复一次，则 NetApp Backup and Recovery（迁移后）会将计划设置为每天，以 5 小时为间隔，时间分别为凌晨 1:00、早上 6:00、上午 11:00、下午 4:00 和晚上 9:00。有些小时会被跳过。晚上 9:00 之后，下一个快照应该在凌晨 2:00 进行，以实现每 5 小时重复一次，但它始终在凌晨 1:00 进行。
 
 
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-restore.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 您可以使用 Search and Restore 从 ONTAP 备份文件中恢复卷、文件夹或文件。 
+summary: 比较浏览和还原与搜索和还原，并选择如何从快照、复制卷或备份文件还原 ONTAP 卷、文件夹或文件。 
 ---
 = ONTAP 数据恢复选项（位于 NetApp Backup and Recovery 中）
 :hardbreaks:
@@ -26,7 +26,7 @@ NOTE: 当您还原启用了 SnapLock 的卷时，只有当目标存储启用了 
 
 您需要有效的NetApp Backup and Recovery许可证才能将数据恢复到生产系统。
 
-总而言之，这些是可用于将卷数据还原到ONTAP系统的有效流程：
+这些流程对于将卷数据还原到 ONTAP 系统有效：
 
 * 备份文件 -> 恢复卷
 * 复制卷 -> 恢复卷
@@ -58,7 +58,7 @@ NOTE: NetApp Backup and Recovery必须已为至少一个系统激活，并且必
 
 一般来说，当您需要还原上周或上个月的特定卷、文件夹或文件，并且您知道文件的名称和位置以及上次状态良好的日期时，_Browse & Restore_ 通常更好。当您需要还原卷、文件夹或文件，但不记得确切名称、文件所在的卷或上次处于良好状态的日期时，_Search & Restore_ 通常更好。
 
-该表提供了两种方法的功能比较。
+下表比较了这两种方法的特点。
 
 [cols="50,50"]
 |===
@@ -73,7 +73,7 @@ NOTE: NetApp Backup and Recovery必须已为至少一个系统激活，并且必
 
 | 支持快速恢复。 | 不支持快速恢复。 
 |===
-该表根据备份文件所在的位置提供了有效还原操作的列表。
+该表列出了备份文件所在的每个位置的有效还原操作。
 
 [cols="14h,14,14,14,14,14,14"]
 |===
@@ -91,7 +91,7 @@ NOTE: NetApp Backup and Recovery必须已为至少一个系统激活，并且必
 
 | 备份文件 | 是 | 是 | 是 | 是 | 是 | 是 
 |===
-在使用任何一种恢复方法之前，请配置您的环境以满足资源要求。详情请见以下章节。
+在使用任一还原方法之前，请配置环境以满足资源要求。
 
 请参阅要使用的还原操作类型的要求和还原步骤：
 

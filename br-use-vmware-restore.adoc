@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-restore.html 
 keywords: restore, vmware, vm, virtual machine, snapshots, object storage, cloud storage, backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 将 VMware 虚拟机从本地快照、辅助存储或对象存储备份还原到原始位置或备用位置。 
 ---
 = 使用NetApp Backup and Recovery恢复 VMware 工作负载
 :hardbreaks:
@@ -27,7 +27,7 @@ summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。
 .恢复到这些点
 您可以将数据恢复到以下点：
 
-* *恢复到原始位置*：虚拟机将恢复到原始位置，即相同的 vCenter 部署、ESXi 主机和数据存储。虚拟机及其所有数据均被覆盖。
+* *还原到原始位置*：还原会将 VM 返回到相同的 vCenter 部署、ESXi 主机和数据存储，并覆盖 VM 及其所有数据。
 * *恢复到备用位置*：您可以选择不同的 vCenter、ESXi 主机或数据存储作为虚拟机的恢复目标。这对于管理位于不同位置和状态的同一虚拟机的不同副本非常有用。
 
 
@@ -42,7 +42,7 @@ TIP: 您可能需要向云提供商支付额外费用才能访问备份文件。
 [[how-vmware-workload-restore-works]]
 == VMware 工作负载恢复的工作原理
 
-恢复工作负载时，会发生以下情况：
+还原行为取决于还原源：
 
 * 当您从本地快照或远程备份还原工作负载时，如果您还原到原始位置， NetApp Backup and Recovery会覆盖原始虚拟机；如果您还原到备用位置，则会创建一个新的资源。
 * 从复制的工作负载恢复时，您可以将工作负载恢复到原始的本地ONTAP系统，也可以恢复到不同的本地ONTAP系统。
@@ -66,9 +66,9 @@ image:diagram_browse_restore_volume-unified.png["显示恢复资源的流程的�
 . 从名称搜索字段右侧的下拉列表中，选择 *VMware*。
 . 输入要恢复的资源的名称，或者筛选要恢复的资源所在的 vCenter、数据中心或数据存储。
 +
-将显示符合您搜索条件的虚拟机列表。
+此时将显示与您的搜索条件匹配的虚拟机列表。
 
-. 在列表中找到要从中恢复的虚拟机，然后选择该虚拟机的选项菜单按钮。
+. 在列表中找到要还原的虚拟机，然后选择该虚拟机的选项菜单按钮。
 . 在出现的菜单中，选择“恢复虚拟机”。
 +
 显示在该虚拟机上创建的快照（还原点）列表。默认情况下，会显示您在“时间范围”下拉菜单中选择的时间范围内的最新快照。
@@ -76,7 +76,7 @@ image:diagram_browse_restore_volume-unified.png["显示恢复资源的流程的�
 +
 对于每个快照，*位置*列中任何亮起的图标都表示快照可用的存储位置（主存储、辅助存储或对象存储）。
 
-. 启用要恢复的快照对应的单选按钮。
+. 选择要还原的快照的单选按钮。
 . 选择“下一步”。
 +
 显示快照位置选项。

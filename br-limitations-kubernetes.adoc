@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-limitations-kubernetes.html 
 keywords: limitations, known, NetApp Backup and Recovery, Kubernetes, applications, workloads 
-summary: 在您的环境中使用 Backup and Recovery 之前，请查看这些 NetApp Backup and Recovery 限制。 
+summary: 查看使用 NetApp Backup and Recovery 保护 Kubernetes 工作负载的已知限制和解决办法。 
 ---
 = Kubernetes 工作负载 NetApp Backup and Recovery 的已知限制
 :hardbreaks:

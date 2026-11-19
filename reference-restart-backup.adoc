@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: reference-restart-backup.html 
 keywords: backup restart, restart backup 
-summary: 在某些情况下，您可能需要重新启动NetApp Backup and Recovery。 
+summary: 使用适用于您部署类型的 Docker 或 Podman 命令，从控制台代理主机重新启动 NetApp Backup and Recovery。 
 ---
 = 重新启动NetApp Backup and Recovery
 :hardbreaks:

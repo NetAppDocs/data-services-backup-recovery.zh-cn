@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-reference-limitations.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Microsoft SQL Server database, SAP HANA database 
-summary: 已知限制标识了该产品的此版本不支持的功能，或者不能与其正确互操作的功能。仔细审查这些限制。 
+summary: 查看搭配 ONTAP 卷的 NetApp Backup and Recovery 的已知限制。 
 ---
 = NetApp Backup and Recovery for ONTAP卷的已知限制
 :hardbreaks:
@@ -95,7 +95,7 @@ FlexVol 卷没有这样的限制：您可以选择系统中的所有 FlexVol 卷
 [[restore-limitations-for-ontap-volumes]]
 == ONTAP卷的还原限制
 
-这些限制适用于恢复文件和文件夹的搜索和恢复方法以及浏览和恢复方法；除非特别指出。
+这些限制适用于还原文件和文件夹的“搜索与还原”和“浏览与还原”方法，除非特别说明。
 
 * 不支持从本地快照还原文件夹。
 * 在灾难恢复 (DR) 配置中还原文件和文件夹：故障切换后，为 DR 配置的存储 VM 上的卷将保留处于中断状态的预先存在的 SnapMirror 关系。由于目标卷已经存在关系，ONTAP 会阻止尝试还原创建临时 SnapMirror RST 关系的文件或文件夹。

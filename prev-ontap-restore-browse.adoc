@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-restore-browse.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery，通过浏览和还原功能还原 ONTAP 数据。 
+summary: 使用 NetApp Backup and Recovery 中的“浏览和还原”从快照、复制的卷或对象存储备份还原 ONTAP 卷、文件夹和文件。 
 ---
 = 使用 NetApp Backup and Recovery 中的浏览和还原功能还原 ONTAP 数据
 :hardbreaks:
@@ -121,7 +121,7 @@ NOTE: 将数据从 Azure 存档存储还原到 StorageGRID 系统时，不支持
 * 对于 ONTAP S3，Console 代理可以部署在内部（有或没有互联网访问）或云提供商环境中
 
 
-请注意，对"本地 ONTAP 系统"的引用包括 FAS、AFF 和 ONTAP Select 系统。
+提及的“本地 ONTAP 系统”包括 FAS、AFF 和 ONTAP Select 系统。
 
 
 NOTE: 如果您系统上的ONTAP版本低于 9.13.1，并且备份文件已配置 DataLock 和勒索软件，则您无法恢复文件夹或文件。在这种情况下，您可以从备份文件恢复整个卷，然后访问所需的文件。
@@ -157,7 +157,7 @@ image:diagram_browse_restore_volume.png["该图显示了使用浏览和还原执
 
 . 选择“下一步”。
 +
-请注意，如果您在对象存储中选择一个备份文件，并且该备份的勒索软件保护处于活动状态（如果您在备份策略中启用了 DataLock 和勒索软件保护），系统会提示您在恢复数据之前对备份文件运行额外的勒索软件扫描。我们建议您扫描备份文件以查找勒索软件。（访问备份文件内容将产生云提供商的额外出口费用。）
+如果您在对象存储中选择一个备份文件，并且该备份的勒索软件保护处于活动状态（如果您在备份策略中启用了 DataLock 和勒索软件保护），系统会提示您在恢复数据之前对备份文件运行额外的勒索软件扫描。我们建议您扫描备份文件以查找勒索软件。（您需要向云提供商支付额外的出口费用，以访问备份文件的内容。）
 
 . 在“选择目标”页面中，选择要恢复卷的*系统*。
 . 从对象存储还原备份文件时，如果您选择本地ONTAP系统并且尚未配置与对象存储的集群连接，系统将提示您输入其他信息：
@@ -195,7 +195,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有关从 AWS 档案�
 .结果
 NetApp Backup and Recovery根据您选择的备份创建一个新卷。
 
-请注意，从驻留在档案存储中的备份文件恢复卷可能需要几分钟或几小时，具体取决于档案层和恢复优先级。您可以选择“作业监控”选项卡来查看恢复进度。
+从驻留在存档存储中的备份文件还原卷可能需要数分钟或数小时，具体取决于存档层和还原优先级。您可以选择*作业监控*选项卡来查看还原进度。
 
 
 

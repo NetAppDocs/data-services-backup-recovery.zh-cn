@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-restore-kubernetes-files-folders.html 
 keywords: backing up, restoring, back up, backup, file, folder, files and folders, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: NetApp Backup and Recovery 使您能够还原和下载从基于 VM 的应用程序备份的文件和文件夹。 
+summary: 从 NetApp Backup and Recovery 中基于虚拟机的 Kubernetes 应用程序还原点还原或下载文件和文件夹。 
 ---
 = 使用 NetApp Backup and Recovery 还原或下载基于虚拟机的应用程序文件和文件夹
 :hardbreaks:

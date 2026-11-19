@@ -16,7 +16,7 @@ summary: 在 NetApp Backup and Recovery 中管理 Microsoft SQL Server 主机、
 [role="lead"]
 查看和管理 Microsoft SQL Server 主机、实例和数据库，并更改或删除其保护设置。
 
-您可以执行以下操作来管理库存：
+使用以下操作管理您的库存：
 
 * 管理主机信息
 +
@@ -278,7 +278,7 @@ TIP: 要管理主机，请在主机列中查找"未托管"状态。NetApp Backup
 [[manage-database-information]]
 == 管理数据库信息
 
-您可以通过以下方式管理数据库信息：
+使用以下操作管理数据库信息：
 
 * 保护数据库
 * 还原数据库

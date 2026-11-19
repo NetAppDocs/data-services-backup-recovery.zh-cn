@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-restore-kubernetes-applications.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: NetApp Backup and Recovery使您能够恢复已通过保护策略保护的应用程序。 
+summary: 使用所有资源或所选子集，将 NetApp Backup and Recovery 中受策略保护的 Kubernetes 应用程序还原到原始或新命名空间。 
 ---
 = 使用 NetApp Backup and Recovery Web UI 还原 Kubernetes 应用程序
 :hardbreaks:
@@ -45,7 +45,7 @@ summary: NetApp Backup and Recovery使您能够恢复已通过保护策略保护
 您可以从还原点还原基于命名空间或基于 VM 的应用程序，既可以还原所有资源，也可以选择要还原的资源子集。
 
 .开始之前
-如果要还原使用 Trident Protect 备份的应用程序，请确保 Trident Protect 同时安装在源和目标集群上。
+如果要还原使用 Trident Protect 备份的应用程序，请验证 Trident Protect 是否同时安装在源和目标集群上。
 
 *所需 NetApp Console 角色*
 
@@ -159,7 +159,7 @@ Backup and Recovery 列出了恢复点中的所有永久卷声明。您可以选
 
 NOTE: 如果需要在 Kubernetes 集群上创建 AppVault 以便还原使用 Trident Protect 创建的备份或快照，请参阅 https://docs.netapp.com/us-en/trident/trident-protect/trident-protect-appvault-custom-resources.html["使用 Trident Protect AppVault 对象管理存储桶"]。
 
-. （可选）展开 *Restore scripts* 部分，并启用 *Postscript* 选项以选择将在还原操作完成后运行的执行钩子模板。如果需要，请输入脚本需要的任何参数，并添加标签选择器以根据资源标签筛选资源。
+. （可选）展开 *Restore scripts* 部分并启用 *Postscript* 选项，以选择在还原操作完成后运行的执行挂钩模板。如果需要，输入脚本需要的任何参数，并添加标签选择器以根据资源标签筛选资源。
 . （可选）在还原过程期间，展开 *Resource transformations* 部分以添加、删除或修改资源属性。然后，执行以下操作：
 +
 

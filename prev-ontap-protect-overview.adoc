@@ -4,7 +4,7 @@ permalink: prev-ontap-protect-overview.html
 keywords: ontap volumes, protect volumes, back up volumes, restore volumes, snapshots, replication, backup to object storage, 3-2-1, FlexVol, FlexGroup, SnapLock, DataLock, ransomware protection, NetApp Backup and Recovery 
 summary: 使用 NetApp Backup and Recovery 通过快照、复制卷以及对象存储中的备份来保护 ONTAP 卷，并从任何副本还原卷、文件夹或文件。 
 ---
-= 使用 NetApp Backup and Recovery 保护 ONTAP 卷工作负载
+= 了解使用 NetApp Backup and Recovery 的 ONTAP 卷保护
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -28,7 +28,7 @@ image:diagram-321-overview-unified.png["显示备份文件如何作为快照存�
 3-2-1 方法提供以下优势：
 
 * 多个数据副本可防止内部和外部网络安全威胁。
-* 如果一种媒体发生故障，使用不同类型的媒体可以帮助您恢复。
+* 不同类型的介质可帮助您在一种类型发生故障时进行恢复。
 * 您可以从现场副本快速恢复，如果现场副本受到损害，则可以使用异地副本。
 
 
@@ -55,7 +55,7 @@ image:diagram-backup-recovery-general.png["该图显示了NetApp Backup and Reco
 
 
 
-CAUTION: 请勿直接从存储系统或云提供商环境中管理或更改备份文件。此操作可能会损坏文件并导致不支持的配置。
+CAUTION: 请勿直接从存储系统或云提供商环境中管理或更改备份文件。这样做可能会损坏文件并导致不支持的配置。
 
 要计划使用的副本和架构，请参阅 link:prev-ontap-protect-journey.html["规划 ONTAP 卷保护"]。
 
@@ -69,7 +69,7 @@ CAUTION: 请勿直接从存储系统或云提供商环境中管理或更改备�
 * 在ONTAP存储系统之间复制数据以支持备份和灾难恢复。
 * 一次将多个FlexVol卷复制到辅助系统。
 * 在两个系统之间使用带有预共享密钥 (PSK) 的原生 ONTAP 传输中加密。
-* 在发生传输失败时依靠自我修复复制。
+* 如果传输失败，请依赖自我修复复制。
 * 将已复制的卷还原到源系统或其他系统。
 
 
@@ -104,7 +104,7 @@ CAUTION: 请勿直接从存储系统或云提供商环境中管理或更改备�
 
 NetApp Backup and Recovery支持以下类型的卷：
 
-* FlexVol读写卷
+* FlexVol 读/写卷
 * FlexGroup卷（需要ONTAP 9.12.1 或更高版本）
 * SnapLock Enterprise卷（需要ONTAP 9.11.1 或更高版本）
 * 适用于本地卷的 SnapLock Compliance（需要 ONTAP 9.14 或更高版本）

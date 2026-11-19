@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-backup-cvo-aws.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 通过验证要求、准备控制台代理并在 NetApp Backup and Recovery 中激活备份，将 Cloud Volumes ONTAP 数据备份到 Amazon S3。 
 ---
 = 使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 备份到 Amazon S3
 :hardbreaks:
@@ -24,11 +24,11 @@ NOTE: 要切换到NetApp Backup and Recovery工作负载，请参阅link:br-star
 [[verify-support-for-your-configuration]]
 == 验证对您的配置的支持
 
-在开始将卷备份到 S3 之前，请阅读以下要求以确保您具有受支持的配置。
+在开始将卷备份到 S3 之前，请验证您是否满足受支持配置的要求。
 
 下图显示了每个组件以及您需要在它们之间准备的连接。
 
-或者，您也可以使用公共或私有连接连接到用于复制卷的辅助ONTAP系统。
+您还可以通过公共或专用连接连接到辅助 ONTAP 系统，以用于复制的卷。
 
 image:diagram_cloud_backup_cvo_aws.png["该图显示了NetApp Backup and Recovery如何与源系统上的卷以及备份文件所在的目标存储进行通信。"]
 
@@ -38,7 +38,7 @@ VPC 网关端点必须已经存在于您的 VPC 中。 https://docs.aws.amazon.c
 NOTE: 如果使用专用 VPC 端点进行备份或还原数据传输，则会优先于任何已配置的代理连接。
 
 支持的 ONTAP 版本:: 最低版本为ONTAP 9.8；建议使用ONTAP 9.8P13 及更高版本。
-使用客户管理的密钥进行数据加密所需的信息:: 您可以在激活向导中选择自己的客户管理密钥进行数据加密，而不是使用默认的 Amazon S3 加密密钥。在这种情况下，您需要设置加密管理密钥。 https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-setting-up-kms.html["了解如何使用您自己的密钥"^] 。
+使用客户管理的密钥进行数据加密所需的信息:: 您可以在激活向导中选择自己的客户管理密钥进行数据加密，而不是使用默认的 Amazon S3 加密密钥。在此情况下，您必须已设置客户管理的密钥 https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-setting-up-kms.html["了解如何使用您自己的密钥"^]。
 
 
 
@@ -50,7 +50,7 @@ NOTE: 如果使用专用 VPC 端点进行备份或还原数据传输，则会优
 
 对于允许您备份Cloud Volumes ONTAP数据和本地ONTAP数据的年度合同，您需要从 https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["AWS Marketplace 页面"^]进而 https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["将订阅与您的 AWS 凭证关联"^]。
 
-对于允许您捆绑Cloud Volumes ONTAP和NetApp Backup and Recovery 的年度合同，您必须在创建Cloud Volumes ONTAP系统时设置年度合同。此选项不允许您备份本地数据。
+对于使您能够捆绑 Cloud Volumes ONTAP 和 NetApp Backup and Recovery 的年度合同，您必须在创建 Cloud Volumes ONTAP 系统时设置年度合同。此选项不允许备份本地数据。
 
 对于NetApp Backup and RecoveryBYOL 许可，您需要NetApp提供的序列号，以便您在许可证的有效期和容量内使用该服务。link:br-start-licensing.html["了解如何管理您的 BYOL 许可证"]。当控制台代理和Cloud Volumes ONTAP系统部署在暗站中时，您必须使用 BYOL 许可证。
 
@@ -192,7 +192,7 @@ link:prev-ontap-protect-journey.html["了解有关创建您自己的存储桶的
 * 如果集群位于本地，则您应该从公司网络连接到云提供商中的虚拟网络。这通常是 VPN 连接。
 * ONTAP集群必须满足额外的子网、端口、防火墙和集群要求。
 +
-由于您可以复制到Cloud Volumes ONTAP或本地系统，因此请查看本地ONTAP系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^] 。
+由于您可以复制到 Cloud Volumes ONTAP 或本地系统，因此请查看本地 ONTAP 系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^]。
 
 
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-start-prereq.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, backup and recovery 
-summary: 通过验证操作环境、控制台代理和控制台帐户的准备情况来开始使用NetApp Backup and Recovery 。要使用NetApp Backup and Recovery，您需要满足这些先决条件。 
+summary: 验证使用 NetApp Backup and Recovery 保护 ONTAP 卷、SQL Server、VMware、KVM、Oracle、Kubernetes 和 Hyper-V 的 NetApp Console、对象存储和工作负载要求。 
 ---
 = NetApp Backup and Recovery 要求
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 通过验证操作环境、控制台代理和控制台帐户的准备�
 
 
 [role="lead"]
-在开始使用 NetApp Backup and Recovery 之前，请确保您的 NetApp Console 和操作环境满足以下要求。
+验证您的 NetApp Console 和操作环境是否满足使用 NetApp Backup and Recovery 保护 ONTAP 卷、数据库、虚拟机和 Kubernetes 工作负载的要求。
 
 
 
@@ -182,7 +182,7 @@ link:br-start-enable.html#enable-backup-and-recovery-in-netapp-console-local-dep
 | 备份或还原到 S3 兼容的对象存储 | 9.17.1 或更高版本 
 
 
-| 在不同的云提供商中，每个系统使用 6 个以上的存储桶（最多 100 个） | 9.19.1 或更高版本 
+| 每个系统在不同的云提供商上使用六个以上的存储桶（最多 100 个存储桶） | 9.19.1 或更高版本 
 |===
 有关受支持的功能、卷类型、备份和还原目标等信息，请参阅 link:prev-ontap-protect-overview.html["使用 NetApp Backup and Recovery 保护 ONTAP 卷工作负载"]。
 
@@ -194,7 +194,7 @@ link:br-start-enable.html#enable-backup-and-recovery-in-netapp-console-local-dep
 要将NetApp Backup and Recovery用于 Microsoft SQL Server 工作负载，您需要满足以下主机系统、空间和大小调整前提条件。
 
 
-NOTE: 要跨不同云提供商支持每个系统超过 6 个存储桶（最多 100 个存储桶），需要 ONTAP 9.19.1 或更高版本。
+NOTE: 需要 ONTAP 9.19.1 或更高版本才能跨不同云提供商支持每个系统超过六个存储桶（最多 100 个存储桶）。
 
 [cols="33,66a"]
 |===
@@ -212,7 +212,7 @@ NFS 上的 VMware Virtual Machine File System (VMFS) 和 VMware Virtual Machine 
 
 
 | SnapCenter服务器版本  a| 
-如果要将现有数据从SnapCenter导入NetApp Backup and Recovery ，则需要SnapCenter Server 5.0 或更高版本。
+需要 SnapCenter Server 5.0 或更高版本才能将现有数据从 SnapCenter 导入到 NetApp Backup and Recovery。
 
 
 NOTE: 如果您已经拥有SnapCenter，请先检查以确保在从SnapCenter导入之前已满足先决条件。看link:concept-start-prereq-snapcenter-import.html["从SnapCenter导入资源的先决条件"]。
@@ -227,7 +227,7 @@ NOTE: 如果您已经拥有SnapCenter，请先检查以确保在从SnapCenter导
 | SQL Server 主机上插件的最小安装和日志空间  a| 
 5 GB
 
-分配足够的磁盘空间并监控日志文件夹的存储消耗。所需的日志空间取决于执行的备份次数和数据保护操作的频率。如果没有足够的空间，则不会为操作创建日志。
+分配足够的磁盘空间并监控 logs 文件夹的存储消耗量。所需的日志空间因执行的备份数量和数据保护操作频率而异。如果空间不足，则不会为操作创建日志。
 
 
 
@@ -308,7 +308,7 @@ NOTE: 不支持保护存储在 NetApp 存储上设置的直通磁盘或 VHD/VHDX
 
 
 | 已连接存储  a| 
-* ONTAP 9.13.1 或更高版本（需要 ONTAP 9.19.1 或更高版本才能支持跨不同云提供商的每个系统超过 6 个存储桶；最多 100 个存储桶）
+* ONTAP 9.13.1 或更高版本（需要 ONTAP 9.19.1 或更高版本才能支持跨不同云提供商的每个系统超过六个存储桶；最多 100 个存储桶）
 * ASA r2 仅限 SAN 系统（需要 ONTAP 9.17.1 或更高版本）
 * 运行 9.13.1 或更高版本的 Amazon FSx for NetApp ONTAP 存储系统
 * Google Cloud NetApp Volumes （ONTAP 模式和 Flex Unified 服务级别）
@@ -344,7 +344,7 @@ NOTE: 不支持保护存储在 NetApp 存储上设置的直通磁盘或 VHD/VHDX
 您需要特定的要求来发现和保护 KVM 虚拟机。
 
 
-NOTE: 要跨不同云提供商支持每个系统超过 6 个存储桶（最多 100 个存储桶），需要 ONTAP 9.19.1 或更高版本。
+NOTE: 需要 ONTAP 9.19.1 或更高版本才能跨不同云提供商支持每个系统超过六个存储桶（最多 100 个存储桶）。
 
 * 运行内核版本 5.14.0-503.22.1.el9_5.x86_64（长期）或更高版本的现代 Linux 发行版
 * 您的 KVM 主机和虚拟机必须由管理平台进行管理。NetApp Backup and Recovery支持以下管理平台：
@@ -389,7 +389,7 @@ chown -R qemu:qemu <kvm_vm_mount_path> & chmod 771 <kvm_vm_mount_path>
 确保您的环境满足特定要求，以发现和保护 Oracle Database 资源。
 
 
-NOTE: 要跨不同云提供商支持每个系统超过 6 个存储桶（最多 100 个存储桶），需要 ONTAP 9.19.1 或更高版本。
+NOTE: 需要 ONTAP 9.19.1 或更高版本才能跨不同云提供商支持每个系统超过六个存储桶（最多 100 个存储桶）。
 
 |===
 | 需求 | 支持 
@@ -459,7 +459,7 @@ NOTE: 要跨不同云提供商支持每个系统超过 6 个存储桶（最多 1
 您需要特定的要求来发现 Kubernetes 资源并保护您的 Kubernetes 应用程序。
 
 
-NOTE: 要跨不同云提供商支持每个系统超过 6 个存储桶（最多 100 个存储桶），需要 ONTAP 9.19.1 或更高版本。
+NOTE: 需要 ONTAP 9.19.1 或更高版本才能跨不同云提供商支持每个系统超过六个存储桶（最多 100 个存储桶）。
 
 
 NOTE: NetApp 强烈建议为用于 Kubernetes 工作负载的 Console 代理分配静态 IP 地址，以避免代理 IP 地址更改时出现问题。
@@ -486,7 +486,7 @@ NOTE: NetApp 强烈建议为用于 Kubernetes 工作负载的 Console 代理分�
 | 需求 | 支持 
 
 
-| Microsoft Hyper-V | 2019、2022 和 2025 版本 
+| Microsoft Hyper-V | 2019年、2022年和2025年版本 
 
 
 | ASP.NET Core Runtime | 10.0.10 托管捆绑包 
@@ -522,11 +522,11 @@ NOTE: NetApp 强烈建议为用于 Kubernetes 工作负载的 Console 代理分�
 * Hyper-V 主机上插件的最低安装和日志空间为 5GB
 +
 
-NOTE: 确保在 Hyper-V 主机上为日志文件夹分配足够的磁盘空间并定期监控其使用情况。所需空间取决于备份和数据保护操作发生的频率。如果空间不足，则不会生成日志。
+NOTE: 确保在 Hyper-V 主机上为日志文件夹分配足够的磁盘空间，并定期监视其使用情况。所需空间取决于备份和数据保护操作的发生频率。如果空间不足，则不会生成日志。
 
 
 
 .NetApp ONTAP 配置要求
-* 主 ONTAP 系统（ONTAP 9.14.1 或更高版本 - 需要 ONTAP 9.19.1 或更高版本才能支持跨不同云提供商每个系统超过 6 个存储桶；最多 100 个存储桶）
+* 主 ONTAP 系统（ONTAP 9.14.1 或更高版本 - 需要 ONTAP 9.19.1 或更高版本才能支持跨不同云提供商的每个系统超过六个存储桶；最多 100 个存储桶）
 * 对于使用 SMB 共享存储虚拟机数据的 Hyper-V 部署，请确保在 ONTAP 系统上启用连续可用性共享属性。有关说明，请参阅 https://docs.netapp.com/us-en/ontap/smb-hyper-v-sql/configure-shares-continuous-availability-task.html["ONTAP 文档"^]。
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-oracle-backup.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web Services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database, protection group 
-summary: 使用 NetApp Backup and Recovery 保护您的 Oracle Database 工作负载。 
+summary: 按需备份 Oracle 数据库保护组或单个数据库，通过 NetApp Backup and Recovery 保护您的数据。 
 ---
 = 使用 NetApp Backup and Recovery 备份 Oracle Database 工作负载
 :hardbreaks:

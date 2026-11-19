@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: prev-ontap-backup-cvo-gcp.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 卷备份到 Google Cloud Storage，包括准备控制台代理、权限和加密密钥。 
 ---
-= 使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 备份到 Google Cloud Storage
+= 使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 备份到 Google Cloud
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -24,7 +24,7 @@ NOTE: 要切换到NetApp Backup and Recovery工作负载，请参阅link:br-star
 [[verify-support-for-your-configuration]]
 == 验证对您的配置的支持
 
-在开始将卷备份到 Google Cloud Storage 之前，请阅读以下要求以确保您具有受支持的配置。
+在开始将卷备份到 Google Cloud Storage 之前，请验证您具有受支持的配置。
 
 下图显示了每个组件以及您需要在它们之间准备的连接。
 
@@ -34,7 +34,7 @@ image:diagram_cloud_backup_cvo_google.png["该图显示了NetApp Backup and Reco
 
 支持的 ONTAP 版本:: 最低版本为ONTAP 9.8；建议使用ONTAP 9.8P13 及更高版本。
 支持的 GCP 区域:: 所有 GCP 区域均支持NetApp Backup and Recovery。
-GCP 服务帐户:: 您需要在 Google Cloud 项目中拥有一个具有自定义角色的服务帐户。 https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-creating-gcp-service-account.html["了解如何创建服务帐号"^] 。
+GCP 服务帐户:: 您需要在 Google Cloud 项目中拥有一个具备自定义角色的服务帐户 https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-creating-gcp-service-account.html["了解如何创建服务帐号"^]。
 
 
 
@@ -146,7 +146,7 @@ link:prev-ontap-protect-journey.html["了解有关创建您自己的存储桶的
 * 如果集群位于本地，则您应该从公司网络连接到云提供商中的虚拟网络。这通常是 VPN 连接。
 * ONTAP集群必须满足额外的子网、端口、防火墙和集群要求。
 +
-由于您可以复制到Cloud Volumes ONTAP或本地系统，因此请查看本地ONTAP系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^] 。
+由于您可以复制到 Cloud Volumes ONTAP 或本地系统，因此请查看本地 ONTAP 系统的对等要求。 https://docs.netapp.com/us-en/ontap-sm-classic/peering/reference_prerequisites_for_cluster_peering.html["查看ONTAP文档中的集群对等前提条件"^]。
 
 
 
@@ -305,7 +305,7 @@ cloudkms.keyRings.setIamPolicy
 
 * 支持 HSM（硬件支持）和软件生成的密钥。
 * 支持新创建或导入的 Cloud KMS 密钥。
-* 仅支持区域密钥，不支持全局密钥。
+* 仅支持区域密钥。全局密钥不受支持。
 * 目前仅支持“对称加密/解密”目的。
 * NetApp Backup and Recovery为与存储帐户关联的服务代理分配了“CryptoKey Encrypter/Decrypter (roles/cloudkms.cryptoKeyEncrypterDecrypter)”IAM 角色。
 
@@ -369,7 +369,7 @@ cloudkms.keyRings.setIamPolicy
 
 ====
 .步骤
-请注意，如果您选择的卷已经应用了快照或复制策略，则稍后选择的策略将覆盖这些现有策略。
+如果选择的卷已经应用了快照或复制策略，则稍后选择的策略将覆盖这些现有策略。
 
 . 在“选择卷”页面中，选择要保护的一个或多个卷。
 +

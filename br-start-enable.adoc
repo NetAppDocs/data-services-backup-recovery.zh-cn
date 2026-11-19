@@ -43,7 +43,7 @@ summary: 在 NetApp Console 或 NetApp Console 本地部署的系统上启用备
 在 NetApp Console 本地部署中启用备份和恢复服务。
 
 .开始之前
-确保您已获得 NetApp Backup and Recovery 的许可证。有关详细信息，请参见 https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html#obtain-a-license-file["获取许可证"^]。
+确认您拥有 NetApp Backup and Recovery 许可证。有关详细信息，请参见 https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-services-licenses.html#obtain-a-license-file["获取许可证"^]。
 
 .步骤
 . 在 NetApp Console 菜单中，选择 *存储* > *队列*。

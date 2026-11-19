@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: br-use-restore-kubernetes-applications-cr.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: NetApp Backup and Recovery使您能够恢复已通过保护策略保护的应用程序。 
+summary: 使用自定义资源从快照或备份还原 Kubernetes 应用程序，包括还原到其他命名空间、原始命名空间或其他集群。 
 ---
-= 使用自定义资源恢复 Kubernetes 应用程序
+= 在 NetApp Backup and Recovery 中使用自定义资源还原 Kubernetes 应用程序
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -39,7 +39,7 @@ summary: NetApp Backup and Recovery使您能够恢复已通过保护策略保护
 
 ====
 .开始之前
-确保 AWS 会话令牌过期时间足以进行任何长期运行的 s3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
+确认 AWS 会话令牌的过期时间足以进行任何长期运行的 S3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
 
 * 有关检查当前会话令牌过期的详细信息，请参见 https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html["AWS API 文档"^]。
 * 有关 AWS 资源凭据的详细信息，请参见 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html["AWS IAM 文档"^]。
@@ -137,7 +137,7 @@ kubectl apply -f trident-protect-backup-restore-cr.yaml
 您可以随时将备份还原到原始命名空间。
 
 .开始之前
-确保 AWS 会话令牌过期时间足以进行任何长期运行的 s3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
+确认 AWS 会话令牌的过期时间足以进行任何长期运行的 S3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
 
 * 有关检查当前会话令牌过期的详细信息，请参见 https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html["AWS API 文档"^]。
 * 有关 AWS 资源凭据的详细信息，请参见 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html["AWS IAM 文档"^]。
@@ -243,7 +243,7 @@ kubectl apply -f trident-protect-backup-ipr-cr.yaml
 
 ====
 .开始之前
-确保满足以下先决条件：
+请确认您符合以下先决条件：
 
 * 目标集群已安装 Trident Protect。
 * 目标集群可以访问与源集群相同的 AppVault 存储桶路径，备份存储在该路径中。
@@ -341,7 +341,7 @@ kubectl apply -f trident-protect-backup-restore-cr.yaml
 [[restore-a-snapshot-to-a-different-namespace]]
 == 将快照还原到其他命名空间
 
-您可以使用自定义资源 (CR) 文件将数据从快照还原到不同的命名空间或原始源命名空间。使用 SnapshotRestore CR 将快照还原到其他命名空间时，Backup and Recovery 会在新的命名空间中还原应用程序，并为还原的应用程序创建应用程序 CR。要保护还原的应用程序，请创建按需备份或快照，或建立保护计划。
+您可以使用自定义资源（CR）文件将数据从快照还原到不同的命名空间或原始源命名空间。当您使用 SnapshotRestore CR 将快照还原到不同的命名空间时，Backup and Recovery 会在新的命名空间中还原应用程序，并为还原的应用程序创建一个应用程序 CR。要保护还原的应用程序，请创建按需备份或快照，或建立保护计划。
 
 [NOTE]
 ====
@@ -351,7 +351,7 @@ kubectl apply -f trident-protect-backup-restore-cr.yaml
 
 ====
 .开始之前
-确保 AWS 会话令牌过期时间足以进行任何长期运行的 s3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
+确认 AWS 会话令牌的过期时间足以进行任何长期运行的 S3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
 
 * 有关检查当前会话令牌过期的详细信息，请参见 https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html["AWS API 文档"^]。
 * 有关 AWS 资源凭据的详细信息，请参见 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html["AWS IAM 文档"^]。
@@ -449,7 +449,7 @@ kubectl apply -f trident-protect-snapshot-restore-cr.yaml
 NOTE: 当前不支持从本地快照进行基于 VM 的应用程序的就地还原（还原到原始命名空间和原始群集）。
 
 .开始之前
-确保 AWS 会话令牌过期时间足以进行任何长期运行的 s3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
+确认 AWS 会话令牌的过期时间足以进行任何长期运行的 S3 还原操作。如果令牌在还原操作期间过期，则操作可能会失败。
 
 * 有关检查当前会话令牌过期的详细信息，请参见 https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html["AWS API 文档"^]。
 * 有关 AWS 资源凭据的详细信息，请参见 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html["AWS IAM 文档"^]。

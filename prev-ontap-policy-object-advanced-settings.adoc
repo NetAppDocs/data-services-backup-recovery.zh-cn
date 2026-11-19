@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-ontap-policy-object-advanced-settings.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用 NetApp Backup and Recovery 保护您的 VMware 工作负载。 
+summary: 更改 NetApp Backup and Recovery 中的集群级备份到对象设置，包括带宽、历史快照导出、年度快照删除和勒索软件扫描。 
 ---
 = 在 NetApp Backup and Recovery 中管理备份到对象的高级设置
 :hardbreaks:
@@ -131,8 +131,8 @@ TIP: 根据云提供商的不同，启用勒索软件扫描将产生额外费用
 . 在出现的页面中，展开“*勒索软件扫描*”部分。
 . 启用或禁用*勒索软件扫描*。
 . 选择*计划勒索软件扫描*。
-. 或者，将每周默认扫描更改为几天或几周。
-. 设置扫描运行的频率（以天数或周数为单位）。
+. （可选）将默认的每周扫描更改为天或周。
+. 设置扫描运行的频率，以天或周为单位。
 . 选择*应用*。
 
 
@@ -150,8 +150,8 @@ TIP: 根据云提供商的不同，启用勒索软件扫描将产生额外费用
 . 展开“勒索软件扫描”部分。
 . 启用或禁用*勒索软件扫描*。
 . 选择*计划勒索软件扫描*。
-. 或者，将每周默认扫描更改为几天或几周。
-. 设置扫描运行的频率（以天数或周数为单位）。
+. （可选）将默认的每周扫描更改为天或周。
+. 设置扫描运行的频率，以天或周为单位。
 . 选择*应用*。
 
 

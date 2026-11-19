@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: br-use-dashboard.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery, backup, recovery, dashboard, view, health, status, alerts, notifications 
-summary: 监控工作负载的健康状况可确保您了解工作负载保护的问题并可以采取措施解决这些问题。查看备份和恢复的状态并对NetApp Backup and Recovery仪表板上出现的任何警报做出响应。您可以查看保护摘要、恢复摘要、系统摘要等。 
+summary: 监控工作负载的运行状况，查看备份和还原状态，并响应 NetApp Backup and Recovery 仪表板上的警报。 
 ---
-= 在 Backup and Recovery 仪表板上查看保护运行状况
+= 在 NetApp Backup and Recovery 仪表板上查看保护运行状况
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

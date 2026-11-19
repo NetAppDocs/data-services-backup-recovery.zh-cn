@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-kvm-restore.html 
 keywords: restore, vm, kvm, virtual machine, snapshots, object storage, cloud storage, backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 使用NetApp Backup and Recovery保护您的 KVM 工作负载。 
+summary: 使用 NetApp Backup and Recovery 将 KVM 虚拟机从本地快照、辅助存储或对象存储还原到原始位置或备用位置。 
 ---
 = 使用NetApp Backup and Recovery还原 KVM 虚拟机
 :hardbreaks:
@@ -42,7 +42,7 @@ TIP: 您将需要向云提供商支付额外的出口费用才能访问备份文
 [[how-restoring-virtual-machines-works]]
 == 虚拟机恢复的工作原理
 
-还原虚拟机时，以下内容适用：
+还原行为取决于源：
 
 * 当您从本地备份文件恢复工作负载时， NetApp Backup and Recovery会使用备份中的数据创建一个_新_资源。
 * 从复制的虚拟机还原时，您可以将其还原到原始系统或本地ONTAP系统。
@@ -66,7 +66,7 @@ TIP: 您将需要向云提供商支付额外的出口费用才能访问备份文
 . 从名称搜索字段右侧的下拉列表中，选择 *KVM*。
 . 请输入要还原的虚拟机的名称，或按虚拟机所在的虚拟机主机或存储池进行筛选。
 +
-出现符合您的搜索条件的快照列表。
+此时将显示符合搜索条件的快照列表。
 
 . 为要还原的快照选择*还原*。
 +
@@ -100,7 +100,7 @@ TIP: 您将需要向云提供商支付额外的出口费用才能访问备份文
 *** *Cluster* ：从列表中选择所选 pod 内的目标集群。
 *** *Host*：从列表中选择集群中的目标主机。
 *** *存储池*：从列表中选择一个目标存储池（目标卷应位于此处）。
-*** *网络*：选择恢复的虚拟机将连接到的网络。
+*** *网络*：选择要将还原的虚拟机连接到的网络。
 *** *VM name*：输入要恢复的 VM 的名称。
 *** *显示名称*：输入应在 Backup and Recovery 中为此虚拟机显示的名称。
 *** *Storage Pool Path*：输入将存储 VM 卷的存储池路径。
@@ -108,7 +108,7 @@ TIP: 您将需要向云提供商支付额外的出口费用才能访问备份文
 
 .. 从 *Select service offering* 列表中选择一个定义您首选资源分配级别的服务产品。
 .. 启用 *Forced* 选项以导入已还原的 VM，即使一个或多个 VM 的 NIC MAC 地址已存在。如果 MAC 地址已存在，则会为该 NIC 生成新的 MAC 地址。
-.. 在*还原后选项*部分中，请考虑以下选项：
+.. 在*恢复后选项*部分，配置这些选项：
 +
 *** *重新启动虚拟机*：启用此选项可在还原后启动新虚拟机。
 

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-discover-kvm.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, KVM, workloads, protect 
-summary: NetApp Backup and Recovery需要首先发现工作负载，以便您保护它们。 
+summary: 添加管理平台和 KVM 主机，以在 NetApp Backup and Recovery 中发现 KVM 工作负载，然后在仪表板上查看保护状态。 
 ---
 = 发现NetApp Backup and Recovery中的 KVM 工作负载
 :hardbreaks:
@@ -90,5 +90,5 @@ KVM 工作负载显示在“库存”页面的工作负载列表中。
 . 从NetApp Console菜单中，选择 *保护* > *备份和恢复*。
 . 选择 KVM 工作负载图块。
 . 从备份和恢复菜单中，选择*仪表板*。
-. 审查数据保护的健康状况。处于危险中或受保护的工作负载的数量会根据新发现、受保护和备份的工作负载而增加。
+. 查看数据保护的运行状况。根据新发现、受保护和备份的工作负载，高风险或受保护工作负载的数量会增加。
 

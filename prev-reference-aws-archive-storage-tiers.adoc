@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: prev-reference-aws-archive-storage-tiers.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: NetApp Backup and Recovery支持两种 S3 存档存储类和大多数区域。 
+summary: 选择 AWS S3 Glacier 或 S3 Glacier Deep Archive 层进行备份，并查看已存档数据的还原优先级、成本和检索时间。 
 ---
 = NetApp Backup and Recovery支持的 AWS 存档存储层
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: NetApp Backup and Recovery支持两种 S3 存档存储类和大多数�
 
 
 [role="lead"]
-使用此信息为 NetApp Backup and Recovery 备份选择 AWS S3 存档层。您还可以查看已存档备份的恢复成本和检索时间。
+为 NetApp Backup and Recovery 备份选择 AWS S3 归档层，并查看归档备份的还原成本和检索时间。
 
 
 
@@ -25,14 +25,14 @@ summary: NetApp Backup and Recovery支持两种 S3 存档存储类和大多数�
 
 如果您的源集群运行的是ONTAP 9.10.1 或更高版本，您可以选择在一定天数（通常超过 30 天）后将备份分层到 _S3 Glacier_ 或 _S3 Glacier Deep Archive_ 存储，以进一步优化成本。您可以将其设置为“0”或 1-999 天。如果将其设置为“0”天，则以后不能将其更改为1-999天。
 
-这些层中的数据在需要时无法立即访问，并且需要更高的检索成本，因此您需要考虑可能需要多久从这些存档的备份文件中恢复数据。请参阅此页面上有关从档案存储恢复数据的部分。
+这些层中的数据在需要时无法立即访问，并且检索成本较高，因此您需要考虑从这些已归档的备份文件中恢复数据的频率。请参阅有关从归档存储恢复数据的部分。
 
 * 如果您在激活NetApp Backup and Recovery时在第一个备份策略中未选择任何存档层，那么 _S3 Glacier_ 将是您未来策略的唯一存档选项。
 * 如果您在第一个备份策略中选择了“S3 Glacier”，那么您可以将该集群的未来备份策略更改为“S3 Glacier Deep Archive”层。
 * 如果您在第一个备份策略中选择“S3 Glacier Deep Archive”，则该层将是该集群未来备份策略唯一可用的存档层。
 
 
-请注意，当您使用此类生命周期规则配置NetApp Backup and Recovery时，在 AWS 帐户中设置存储桶时不得配置任何生命周期规则。
+当您使用此类生命周期规则配置 NetApp Backup and Recovery 时，在 AWS 帐户中设置存储桶时请勿配置任何生命周期规则。
 
 https://aws.amazon.com/s3/storage-classes/["了解 S3 存储类别"^]。
 
@@ -41,9 +41,9 @@ https://aws.amazon.com/s3/storage-classes/["了解 S3 存储类别"^]。
 [[restore-data-from-archival-storage]]
 == 从档案存储中恢复数据
 
-虽然将较旧的备份文件存储在档案存储中比标准或标准 IA 存储便宜得多，但从档案存储中的备份文件中访问数据进行恢复操作将花费更长的时间并且花费更多。
+虽然在归档存储中存储旧备份文件的成本远低于 Standard 或 Standard-IA 存储，但从归档存储中的备份文件访问数据以进行还原操作需要更长的时间和更高的成本。
 
-从 Amazon S3 Glacier 和 Amazon S3 Glacier Deep Archive 恢复数据需要多少费用？:: 从 Amazon S3 Glacier 检索数据时，您可以选择 3 个还原优先级；从 Amazon S3 Glacier Deep Archive 检索数据时，您可以选择 2 个还原优先级。  S3 Glacier Deep Archive 的成本低于 S3 Glacier：
+从 Amazon S3 Glacier 和 Amazon S3 Glacier Deep Archive 恢复数据需要多少费用？:: 从 Amazon S3 Glacier 检索数据时，您可以从三个恢复优先级中进行选择，从 Amazon S3 Glacier Deep Archive 检索数据时，您可以从两个恢复优先级中进行选择。S3 Glacier Deep Archive 的成本低于 S3 Glacier：
 +
 --
 [cols="25,25,25,25"]
@@ -62,10 +62,10 @@ https://aws.amazon.com/s3/storage-classes/["了解 S3 存储类别"^]。
 每种方法都有不同的每 GB 检索费用和每请求费用。有关 AWS 区域 S3 Glacier 的详细定价，请访问 https://aws.amazon.com/s3/pricing/["Amazon S3 定价页面"^]。
 
 --
-恢复存档在 Amazon S3 Glacier 中的对象需要多长时间？:: 总还原时间由两部分组成：
+恢复存档在 Amazon S3 Glacier 中的对象需要多长时间？:: 总还原时间分为两部分：
 +
 --
-* *检索时间*：从存档中检索备份文件并将其放置在标准存储中的时间。这有时被称为“补水”时间。检索时间根据您选择的恢复优先级而不同。
+* *检索时间*：从归档中检索备份文件并将其放置在标准存储中的时间。这有时称为“重新水化”时间。检索时间因您选择的还原优先级而异。
 +
 [cols="25,20,20,20"]
 |===
@@ -80,7 +80,7 @@ https://aws.amazon.com/s3/storage-classes/["了解 S3 存储类别"^]。
 
 | *S3 Glacier 深度存档* |  | 12 小时 | 48 小时 
 |===
-* *恢复时间*：从标准存储中的备份文件恢复数据的时间。这次与不使用存档层时直接从标准存储进行的典型恢复操作没有什么不同。
+* *还原时间*：从标准存储中的备份文件还原数据的时间。当您不使用归档层时，此时间与直接从标准存储执行的典型还原操作没有什么不同。
 +
 有关 Amazon S3 Glacier 和 S3 Glacier Deep Archive 检索选项的更多信息，请参阅 https://aws.amazon.com/s3/faqs/#Amazon_S3_Glacier["关于这些存储类别的 Amazon 常见问题解答"^]。
 

@@ -159,7 +159,7 @@ NOTE: Wasabi 目前是唯一符合条件的 S3 兼容对象存储提供商。其
 
 | S3 兼容对象存储（仅限 ONTAP 卷） | 本地ONTAP系统 | 本地ONTAP系统 
 |===
-请记住以下恢复注意事项：
+这些限制适用于还原：
 
 * 从 Cloud Volumes ONTAP （复制）的恢复只能恢复到 Cloud Volumes ONTAP。但是，AWS 中的 Cloud Volumes ONTAP 也支持恢复到 Amazon FSx for NetApp ONTAP。
 * 从本地 ONTAP（复制）的还原只能还原到本地 ONTAP。

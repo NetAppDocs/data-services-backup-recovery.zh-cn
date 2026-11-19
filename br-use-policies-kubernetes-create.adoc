@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-policies-kubernetes-create.html 
 keywords: backing up, back up, backup, backup on-premises ontap, policy, policies, backup policies, cloud backup, aws, aws s3, azure, google cloud 
-summary: 在NetApp Backup and Recovery中，创建您自己的策略来控制备份频率、备份时间以及保留的备份文件数量。 
+summary: 在 NetApp Backup and Recovery 中创建 Kubernetes 备份策略以控制备份频率、计划和保留，以及编辑或删除策略。 
 ---
 = 在 NetApp Backup and Recovery 中创建和管理 Kubernetes 备份策略
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 在NetApp Backup and Recovery中，创建您自己的策略来控制备
 
 如果从SnapCenter导入资源，您可能会发现SnapCenter中使用的策略与NetApp Backup and Recovery中使用的策略存在一些差异。看link:reference-policy-differences-snapcenter.html["SnapCenter与NetApp Backup and Recovery之间的策略差异"]。
 
-您可以实现以下与政策相关的目标：
+您可以执行以下策略任务：
 
 * 创建本地快照策略
 * 创建复制到辅助存储的策略

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-vmware-protection-groups.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, vmware, vm, virtual machines, workloads, volumes, snapshots 
-summary: 在NetApp Backup and Recovery中创建和管理 VMware 工作负载的保护组。 
+summary: 创建和管理 VMware 工作负载的保护组，包括基于标记的组，以便在 NetApp Backup and Recovery 中一起备份和还原虚拟机和数据存储。 
 ---
 = 管理 NetApp Backup and Recovery 中的 VMware 保护组
 :hardbreaks:
@@ -54,8 +54,8 @@ summary: 在NetApp Backup and Recovery中创建和管理 VMware 工作负载的�
 *必需的 NetApp Console 角色* 备份和恢复超级管理员或备份和恢复备份管理员角色 https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["了解所有服务的NetApp Console访问角色"^]。
 
 .开始之前
-* 确保您的环境正在使用受支持的 VMware vSphere 版本。
-* 在创建基于标签的保护组时，请确保要保护的虚拟机和数据存储已经在vCenter中关联了一个或多个vSphere标签。
+* 确认您的环境使用受支持的 VMware vSphere 版本。
+* 创建基于标记的保护组时，请确认要保护的虚拟机和数据存储已在 vCenter 中与一个或多个 vSphere 标记关联。
 * 对于 VMware 工作负载，计划备份时间使用管理主机的时区。有关详细信息，请参见 link:br-use-policies-vmware-create.html["在 NetApp Backup and Recovery 中创建和管理 VMware 备份策略"]。
 
 
@@ -77,9 +77,9 @@ IMPORTANT: 不支持混合资源类型（例如，将标记与同一保护组中
 . 完成后，选择 *下一步* 。
 . 选择保护组如何处理虚拟磁盘跨越多个数据存储库的 VM：
 +
-** *始终排除所有跨区数据存储库*：保护组将仅包括直接添加到其中的数据存储库，以及直接添加到保护组的任何 VM 的主数据存储库。
-** *始终包括所有跨区数据存储库*：保护组将包括所包括的 VM 所跨区的所有数据存储库。
-** *手动选择要包括的跨区数据存储库*：如果选择此选项，则需要从显示的列表中手动选择要包括到保护组中的跨区数据存储库。此选项是静态的；每次向组中添加新 VM 时，您都必须更新跨区数据存储库列表。
+** *始终排除所有跨区数据存储*：保护组仅包括直接添加到其中的数据存储，以及直接添加到保护组的任何虚拟机的主数据存储。
+** *始终包括所有跨区数据存储*：保护组包括所包含的虚拟机跨越的所有数据存储。
+** *手动选择要包含的跨区数据存储*：如果选择此选项，请从显示的列表中手动选择要包含在保护组中的跨区数据存储。此选择是静态的，因此每次向组中添加新虚拟机时，请更新跨区数据存储列表。
 
 
 . 选择“下一步”。
@@ -117,7 +117,7 @@ IMPORTANT: 不支持混合资源类型（例如，将标记与同一保护组中
 
 恢复已暂停的保护组将重新启动该保护组的计划备份。
 
-当您暂停保护组时，保护状态将从“维护中”更改为当您恢复保护组时“受保护”。您可以随时恢复备份计划。
+恢复保护组时，保护状态从“维护中”变为“受保护”。您可以随时恢复备份计划。
 
 .步骤
 . 从NetApp Backup and Recovery菜单中，选择 *Inventory*。
@@ -160,7 +160,7 @@ IMPORTANT: 不支持混合资源类型（例如，将标记与同一保护组中
 计划备份使用创建保护组计划时记录的 vCenter Server 时区。如果更改 vCenter Server 时区，现有保护组将继续按其原始时区（通常为 UTC）运行，直到更新其计划。
 
 
-NOTE: 只有在修改保护组名称、添加或删除虚拟机、更改分配的策略或更新前/后脚本时，才会重新创建计划。不做任何更改而保存将不会更新计划。此计划更新是每个保护组的一次性操作，不会立即启动备份。
+NOTE: 只有在修改保护组名称、添加或删除 VM、更改分配的策略或更新前/后脚本时，才会重新创建计划。不进行任何更改而保存不会更新计划。此计划更新是每个保护组的一次性操作，不会立即启动备份。
 
 .步骤
 . 刷新 vCenter 服务器，以便检索其当前时区。

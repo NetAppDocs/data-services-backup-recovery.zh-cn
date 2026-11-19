@@ -16,7 +16,7 @@ summary: 在NetApp Backup and Recovery中创建和管理 Hyper-V 工作负载的
 [role="lead"]
 创建保护组以共同保护相关 Hyper-V 虚拟机，并在 NetApp Backup and Recovery 中管理其备份操作。
 
-您可以执行与保护组相关的以下任务：
+您可以执行以下保护组任务：
 
 * 创建保护组。
 * 查看保护组详细信息。

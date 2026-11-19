@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-switch-ui.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: NetApp Backup and Recovery 支持多种工作负载类型，某些工作负载使用不同的 UI。使用工作负载切换器在它们之间切换。 
+summary: 使用工作负载切换器在 NetApp Backup and Recovery UI 中的工作负载之间切换。 
 ---
 = 切换到其他 NetApp Backup and Recovery 工作负载
 :hardbreaks:

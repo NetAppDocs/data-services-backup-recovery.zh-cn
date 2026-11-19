@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: br-start-setup.html 
 keywords: backup, back up, restore, recovery, aws, azure 
-summary: 准备异地位置（如 StorageGRID、AWS 或 Azure），并配置所需的权限，以便将其用作备份目标。 
+summary: 为 NetApp Backup and Recovery 设置备份目标并配置 S3 权限。 
 ---
-= 设置备份目标
+= 设置 NetApp Backup and Recovery 的备份目标
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
@@ -50,7 +50,7 @@ summary: 准备异地位置（如 StorageGRID、AWS 或 Azure），并配置所�
 
 
 
-在备份目标本身中配置选项后，您稍后将在 NetApp Backup and Recovery 中将其配置为备份目标。有关如何在 NetApp Backup and Recovery 中配置备份目标的详细信息，请参见 link:br-start-discover-backup-targets.html["发现备份目标"]。
+配置备份目标本身后，将其作为备份目标添加到 NetApp Backup and Recovery 中。有关如何在 NetApp Backup and Recovery 中配置备份目标的详细信息，请参见link:br-start-discover-backup-targets.html["发现备份目标"]。
 
 
 
@@ -64,12 +64,12 @@ summary: 准备异地位置（如 StorageGRID、AWS 或 Azure），并配置所�
 
 
 .步骤
-. 确保控制台代理具有所需的权限。有关详细信息，请参阅 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["NetApp Console策略权限"]。
+. 确认 Console 代理具有所需的权限。有关详细信息，请参见 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["NetApp Console策略权限"]。
 +
 
 NOTE: 在 AWS 中国区域创建备份时，您需要将 IAM 策略中所有_Resource_部分下的 AWS 资源名称“arn”从“aws”更改为“aws-cn”；例如 `arn:aws-cn:s3:::netapp-backup-*`。
 
-. 当您激活该服务时，备份向导将提示您输入访问密钥和密钥。这些凭证被传递到ONTAP集群，以便ONTAP可以将数据备份和恢复到 S3 存储桶。为此，您需要创建具有以下权限的 IAM 用户。
+. 当您激活服务时，备份向导会提示您输入访问密钥和机密密钥。这些凭据将传递到 ONTAP 集群，以便 ONTAP 可以将数据备份和还原到 S3 存储桶。为此，您需要创建具有以下权限的 IAM 用户。
 +
 请参见 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html["AWS 文档：创建角色以将权限委托给 IAM 用户"^]。
 

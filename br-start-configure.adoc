@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-configure.html 
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
-summary: 完成几个步骤来配置NetApp Backup and Recovery。 
+summary: 添加主机凭据、维护 VMware vCenter 设置、导入 SnapCenter 资源、添加 KVM 管理平台，以及在 NetApp Backup and Recovery 中创建模板。 
 ---
 = 配置NetApp Backup and Recovery设置
 :hardbreaks:
@@ -55,7 +55,7 @@ summary: 完成几个步骤来配置NetApp Backup and Recovery。
 ** *身份验证模式*：选择 *Windows*、*Microsoft SQL*、*Oracle Database* 或 *Linux*。
 +
 
-TIP: 对于 Microsoft SQL Server 工作负载，必须同时输入 Windows 和 Microsoft SQL Server 的凭据，需要两组凭据。
+TIP: 对于 Microsoft SQL Server 工作负载，必须输入两组凭据：一组用于 Windows，一组用于 Microsoft SQL Server。
 
 +
 [role="tabbed-block"]
@@ -182,7 +182,7 @@ TIP: 对于 Microsoft SQL Server 工作负载，必须同时输入 Windows 和 M
 第一步从SnapCenter导入主机资源并在NetApp Backup and Recovery清单页面中显示这些资源。此时，资源尚未由NetApp Backup and Recovery管理。
 
 
-TIP: 导入SnapCenter主机资源后， NetApp Backup and Recovery不会接管保护管理。为此，您必须明确选择在NetApp Backup and Recovery中管理这些资源。
+TIP: 导入 SnapCenter 主机资源后，NetApp Backup and Recovery 不会接管保护管理。要转移管理，请在 NetApp Backup and Recovery 中显式选择要管理的这些资源。
 
 .步骤
 . 从NetApp Backup and Recovery菜单中，选择 *设置*。
@@ -217,10 +217,10 @@ NOTE: 如果 SnapCenter 服务器已注册，您可以更新现有的注册详�
 [[manage-snapcenter-host-resources]]
 === 管理SnapCenter主机资源
 
-导入SnapCenter资源后，在NetApp Backup and Recovery中管理这些主机资源。在您选择管理这些导入的资源后， NetApp Backup and Recovery可以备份和恢复您从SnapCenter导入的资源。您不再需要在SnapCenter Server 中管理这些资源。
+导入 SnapCenter 资源后，在 NetApp Backup and Recovery 中管理这些主机资源。管理导入的资源后，NetApp Backup and Recovery 可以对其进行备份和恢复。您不再需要在 SnapCenter 服务器中管理这些资源。
 
 .步骤
-. 导入SnapCenter资源后，在出现的“清单”页面上，选择您导入的、希望从现在开始由NetApp Backup and Recovery管理的SnapCenter资源。
+. 导入 SnapCenter 资源后，在"清单"页面上，选择您希望 NetApp Backup and Recovery 管理的已导入 SnapCenter 资源。
 . 选择“操作”图标image:../media/icon-action.png["操作选项"]> *管理* 管理资源。
 . 选择“在NetApp Console中管理”*。
 +
@@ -307,7 +307,7 @@ NOTE: 此处创建的模板仅在保护 Kubernetes 工作负载时可用。
 . 展开*执行钩子模板*部分。
 . 选择*创建执行钩子模板*。
 . 输入执行挂钩的名称。
-. （可选）选择一种钩子类型。例如，还原后钩子会在还原操作完成后运行。
+. （可选）选择一种挂钩类型。例如，还原后挂钩在还原操作完成后运行。
 . 在 *Script* 文本框中，输入要作为执行挂钩模板的一部分运行的可执行 shell 脚本。或者，您可以选择*上传脚本*来上传脚本文件。
 . 选择“*创建*”。
 +

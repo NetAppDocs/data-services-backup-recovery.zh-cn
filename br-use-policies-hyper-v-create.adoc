@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-policies-hyper-v-create.html 
 keywords: backing up, back up, backup, backup on-premises ontap, policy, policies, backup policies, cloud backup, aws, aws s3, azure, google cloud 
-summary: 在NetApp Backup and Recovery中，创建您自己的策略来控制备份频率、备份时间以及保留的备份文件数量。 
+summary: 在 NetApp Backup and Recovery 中创建控制备份频率、计划和保留的 Hyper-V 备份策略，以及编辑或删除策略。 
 ---
 = 在 NetApp Backup and Recovery 中创建和管理 Hyper-V 备份策略
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 在NetApp Backup and Recovery中，创建您自己的策略来控制备
 
 如果从SnapCenter导入资源，您可能会发现SnapCenter中使用的策略与NetApp Backup and Recovery中使用的策略存在一些差异。看link:reference-policy-differences-snapcenter.html["SnapCenter与NetApp Backup and Recovery之间的策略差异"]。
 
-您可以实现以下与政策相关的目标：
+您可以执行以下策略任务：
 
 * 创建本地快照策略
 * 创建复制到辅助存储的策略
@@ -62,7 +62,7 @@ NOTE: 对于 Hyper-V 工作负载，备份计划使用 Hyper-V 主机的时区�
 如果要保护存储在 Cloud Volumes ONTAP 集群上的数据，则还需要 Cloud Volumes ONTAP 管理员角色。了解link:reference-roles.html["备份和恢复角色和权限"]。 https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["了解所有服务的NetApp Console访问角色"^]。
 
 .开始之前
-如果您计划复制到二级存储并希望在本地快照或远程ONTAP二级存储上使用快照锁定，则首先需要在集群级别初始化ONTAP合规时钟。这是在策略中启用快照锁定的要求。
+如果您计划复制到辅助存储，并希望在本地快照或远程 ONTAP 辅助存储上使用快照锁定，则首先需要在集群级别初始化 ONTAP 合规性时钟。这是在策略中启用快照锁定的要求。
 
 有关如何执行此操作的说明，请参阅 https://docs.netapp.com/us-en/ontap/snaplock/initialize-complianceclock-task.html["在ONTAP中初始化合规性时钟"^]。
 
