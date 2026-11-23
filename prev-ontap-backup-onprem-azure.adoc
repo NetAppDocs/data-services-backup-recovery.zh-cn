@@ -4,7 +4,7 @@ permalink: prev-ontap-backup-onprem-azure.html
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
 summary: 准备您的环境，并使用 NetApp Backup and Recovery 激活本地 ONTAP 卷到 Azure Blob 存储的备份。 
 ---
-= 使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Azure Blob 存储
+= 使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Azure Blob
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -59,6 +59,8 @@ image:diagram_cloud_backup_onprem_azure_private.png["该图显示了NetApp Backu
 
 如果没有，那么您需要在其中一个位置创建一个控制台代理，以将ONTAP数据备份到 Azure Blob 存储。您不能使用部署在其他云提供商的控制台代理。
 
+若要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，必须在标准模式下在 Azure 中国区域中部署控制台代理。您在本地、商业 Azure 区域或 Azure 政府中安装的控制台代理无法备份到 Azure 中国。
+
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["了解控制台代理"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["在 Azure 中安装控制台代理"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-on-prem.html["在您的场所安装控制台代理"^]
@@ -78,7 +80,7 @@ image:diagram_cloud_backup_onprem_azure_private.png["该图显示了NetApp Backu
 .步骤
 . 确保安装控制台代理的网络启用以下连接：
 +
-** 通过端口 443 建立到NetApp Backup and Recovery以及 Blob 对象存储的 HTTPS 连接(https://docs.netapp.com/us-en/console-setup-admin/task-set-up-networking-azure.html#endpoints-contacted-for-day-to-day-operations["查看端点列表"^]）
+** 通过端口 443 到 NetApp Backup and Recovery 以及到您的 Blob 对象存储的 HTTPS 连接(https://docs.netapp.com/us-en/console-setup-admin/task-set-up-networking-azure.html#endpoints-contacted-for-day-to-day-operations["查看端点列表"^]）。对于 Azure 中国，Console 代理还必须访问 `*.chinacloudapi.cn`，包括 `login.chinacloudapi.cn`和 `management.chinacloudapi.cn`。
 ** 通过端口 443 建立到ONTAP集群管理 LIF 的 HTTPS 连接
 ** 要使 NetApp Backup and Recovery 搜索和还原正常工作，必须打开端口 1433，以便在控制台代理与 Azure Synapse SQL 服务之间进行通信。
 ** Azure 和 Azure 政府部署需要额外的入站安全组规则。看 https://docs.netapp.com/us-en/console-setup-admin/reference-ports-azure.html["Azure 中的控制台代理规则"^]了解详情。
@@ -182,7 +184,9 @@ https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.ht
 
 *支持地区*
 
-您可以在所有区域（包括 Azure 政府区域）中创建从本地系统到 Azure Blob 的备份。您在设置服务时指定存储备份的区域。
+您可以在所有 Azure 商业区域和 Azure 政府区域中创建从本地系统到 Azure Blob 的备份。在设置服务时，您可以指定存储备份的区域。
+
+当控制台代理部署在 Azure 中国区域时，您还可以在 Azure 中国（21Vianet）区域（中国东部、中国东部 2、中国东部 3、中国北部、中国北部 2 和中国北部 3）中创建到 Azure Blob 的备份。控制台代理会根据其所在区域自动使用 Azure 中国终结点，并在控制台代理所在区域中创建备份存储帐户。
 
 
 
@@ -243,9 +247,9 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 
 需要满足以下ONTAP集群网络要求：
 
-* ONTAP集群通过端口 443 启动从集群间 LIF 到 Azure Blob 存储的 HTTPS 连接，以执行备份和还原操作。
+* ONTAP 集群通过端口 443 启动从集群间 LIF 到 Azure Blob 存储的 HTTPS 连接，用于备份和还原操作。对于 Azure 中国，集群间 LIF 需要在端口 443 上出站访问 `<storage_account>.blob.core.chinacloudapi.cn`。如果 LIF 没有出站路径，则在对象存储验证期间备份会失败并出现连接超时错误。
 +
-ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只是响应。
+ONTAP 从对象存储读取数据并向其写入数据。对象存储从不发起连接。它只进行响应。
 
 * ONTAP需要从控制台代理到集群管理 LIF 的入站连接。控制台代理可以驻留在 Azure VNet 中。
 * 每个托管要备份的卷的ONTAP节点上都需要一个集群间 LIF。  LIF 必须与ONTAP用于连接对象存储的 _IPspace_ 相关联。 https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["了解有关 IP 空间的更多信息"^] 。
@@ -508,7 +512,7 @@ TIP: 要在激活备份之前创建自定义策略，请参阅link:br-use-polici
 [[review-your-selections]]
 === 检查您的选择
 
-这是审查您的选择并在必要时进行调整的机会。
+请查看您的选择，并在必要时进行调整。
 
 .步骤
 . 在“审核”页面中，审核您的选择。

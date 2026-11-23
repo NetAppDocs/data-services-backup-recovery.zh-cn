@@ -14,7 +14,7 @@ summary: 查看搭配 ONTAP 卷的 NetApp Backup and Recovery 的已知限制。
 
 
 [role="lead"]
-在使用 NetApp Backup and Recovery 备份 ONTAP 卷之前，请查看这些限制。
+在为 ONTAP 卷使用 NetApp Backup and Recovery 之前，请查看影响备份、复制和恢复操作的已知限制。
 
 * NetApp Backup and Recovery可以将Cloud Volumes ONTAP备份到 AWS 中国区域（包括北京和宁夏）的对象存储；但是，您可能需要先手动修改身份和访问策略。
 +
@@ -23,7 +23,7 @@ summary: 查看搭配 ONTAP 卷的 NetApp Backup and Recovery 的已知限制。
 +
 有关更多详细信息，请参阅博客文章 https://community.netapp.com/t5/Tech-ONTAP-Blogs/BlueXP-Backup-and-Recovery-Feature-Blog-May-23-Updates/ba-p/444052["NetApp Backup and Recovery功能博客 2023 年 5 月"^]。
 
-* NetApp Backup and Recovery不支持 Microsoft Azure 中国区域。
+* 仅当 Console 代理部署在 Azure 中国区域时，NetApp Backup and Recovery 才能将 Cloud Volumes ONTAP 和本地 ONTAP 系统备份到 Microsoft Azure 中国（21Vianet）区域中的 Azure Blob 存储。Azure 商业区域、Azure 政府或您本地的 Console 代理无法备份到 Azure 中国。Console 代理还必须在标准模式下运行，而不是受限模式。
 +
 有关在 Azure 中创建控制台代理的详细信息，请参阅 https://docs.netapp.com/us-en/console-setup-admin/task-install-connector-azure-bluexp.html["在 Azure 中安装控制台代理"^]。
 
@@ -41,7 +41,7 @@ FlexVol 卷没有这样的限制：您可以选择系统中的所有 FlexVol 卷
 
 * 支持以下功能 https://docs.netapp.com/us-en/data-services-replication/index.html["NetApp Replication"]，但在使用NetApp Backup and Recovery的复制功能时则不然：
 +
-** 不支持从卷 A 到卷 B 以及从卷 B 到卷 C 的级联配置复制。支持从卷 A 到卷 B 的复制。
+** 不支持从卷 A 复制到卷 B 以及从卷 B 复制到卷 C 的级联配置。支持从卷 A 复制到卷 B。
 ** 不支持在 FSx for ONTAP系统之间复制数据。
 ** 不支持创建卷的一次性复制。
 
@@ -56,7 +56,7 @@ FlexVol 卷没有这样的限制：您可以选择系统中的所有 FlexVol 卷
 == ONTAP卷的备份到对象限制
 
 * 在适用于 NetApp Console 本地部署的 Backup and Recovery 预览版本中，仅 ONTAP S3 和 StorageGRID 目标支持备份到对象存储。此预览版本不支持备份归档。
-* 备份数据时， NetApp Backup and Recovery将不会维护NetApp卷加密 (NVE)。这意味着 NVE 卷上的加密数据将在数据传输到目标时被解密，并且加密将无法维持。
+* 备份数据时，NetApp Backup and Recovery 不会保留 NetApp 卷加密（NVE）。NVE 卷上的加密数据在传输到目标时会被解密，并且不会保留加密状态。
 +
 有关这些加密类型的说明，请参阅https://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["配置NetApp卷加密概述"^]。
 

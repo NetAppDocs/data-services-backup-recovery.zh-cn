@@ -349,19 +349,16 @@
   <block id="4e69be20405025b3c646d8500efa2d1b" category="paragraph">有关在 AWS 中创建控制台代理的详细信息，请参阅<block ref="faab5e2f0edd338d700e3f66193d79cc" category="inline-link-rx"></block>。</block>
   <block id="1bf8fbc0cb0e033ecf9b07ea0039e165" category="inline-link">NetApp Backup and Recovery功能博客 2023 年 5 月</block>
   <block id="f0772f99efac13786eabc71ff657227c" category="paragraph">有关更多详细信息，请参阅博客文章<block ref="ca2bde5ba8c2bfa7fcfd262a9ba49b66" category="inline-link-rx"></block>。</block>
-  <block id="02780e379a2dabb98bdc99c7fda3bcea" category="list-text">NetApp Backup and Recovery不支持 Microsoft Azure 中国区域。</block>
   <block id="765e34ac1754f1657d34edb386acb690" category="inline-link">在 Azure 中安装控制台代理</block>
   <block id="d13aaa20cb991d422323052ee4f0a476" category="paragraph">有关在 Azure 中创建控制台代理的详细信息，请参阅<block ref="da07eca50d6db76a150911ab72473ee2" category="inline-link-rx"></block>。</block>
   <block id="f6cc9ee766f8fd9f53bd87f3caa49fff" category="list-text">NetApp Backup and Recovery不支持FlexCache卷的备份。</block>
   <block id="a8a0607f859b592d67071c436d8a3293" category="section-title">ONTAP卷的复制限制</block>
   <block id="a5db9212acd617412153fca9cdf5d9d7" category="inline-link">NetApp Replication</block>
   <block id="7d9b5071b293a2ab2e21750b9effaf27" category="list-text">支持以下功能<block ref="356880875ef4bae2b42c114b4a36f64f" category="inline-link-rx"></block>，但在使用NetApp Backup and Recovery的复制功能时则不然：</block>
-  <block id="27c6b4b9b51b34d742cb3f51782e8bd8" category="list-text">不支持从卷 A 到卷 B 以及从卷 B 到卷 C 的级联配置复制。支持从卷 A 到卷 B 的复制。</block>
   <block id="ae23bee4c78e8568b6dddf5191feac02" category="list-text">不支持在 FSx for ONTAP系统之间复制数据。</block>
   <block id="0c23616cc33d59b54422397ae3ade277" category="list-text">不支持创建卷的一次性复制。</block>
   <block id="21d64258a41a5b12606a567cacffa6cc" category="list-text">从本地ONTAP系统创建复制时，如果目标Cloud Volumes ONTAP系统上的ONTAP版本为 9.8、9.9 或 9.11，则只允许镜像保管库策略。</block>
   <block id="9ce8ee2150db1faf27c57c358f33b1a8" category="section-title">ONTAP卷的备份到对象限制</block>
-  <block id="baab0bf328a764b384d4ecab2375f4fa" category="list-text">备份数据时， NetApp Backup and Recovery将不会维护NetApp卷加密 (NVE)。这意味着 NVE 卷上的加密数据将在数据传输到目标时被解密，并且加密将无法维持。</block>
   <block id="c638f77e97a62d0d11f775816222d62a" category="inline-link">配置NetApp卷加密概述</block>
   <block id="3553f96cf9281793975488d9cea2ab17" category="paragraph">有关这些加密类型的说明，请参阅<block ref="4e5be28408ee7dfd001133bf87f0a28f" category="inline-link-rx"></block>。</block>
   <block id="3a3d9f6ee5fa05f3aa042e0258eebf58" category="list-text">当您创建或编辑备份策略但未向该策略分配任何卷时，保留的备份数量最多可以为 1018。将卷分配给策略后，您可以编辑该策略以创建最多 4000 个备份。</block>
@@ -1536,7 +1533,6 @@
   <block id="aeca4594f6e55fcbfbfb9d9afb369365" category="list-text">要将命令复制到剪贴板，请选择*复制*图标。</block>
   <block id="72d36f035030892bb9ec47d7087d0a31" category="paragraph"><block ref="72d36f035030892bb9ec47d7087d0a31" category="inline-image-macro-rx" type="image"></block></block>
   <block id="455aadf3bd22f71973763b3cdc7db550" category="list-text">支持的 Azure 区域</block>
-  <block id="79e9b30c82dffd47c798aea3942a38aa" category="list-text">所有 Azure 区域（包括 Azure 政府区域）都支持NetApp Backup and Recovery。</block>
   <block id="95fa16fe802a71eca4c0ade2049c7325" category="inline-link">更改存储帐户的复制方式</block>
   <block id="0d41426b51861f181e462e3410ed4a2e" category="paragraph">默认情况下， NetApp Backup and Recovery为 Blob 容器提供本地冗余 (LRS) 以优化成本。如果您想确保数据在不同区域之间复制，则可以在激活NetApp Backup and Recovery后将此设置更改为区域冗余 (ZRS)。请参阅 Microsoft 说明<block ref="c549763665cfbb93dbccfdbf667aa0f2" category="inline-link-rx"></block>。</block>
   <block id="5befa7486c8d00eaafce2041341f9c2e" category="list-text">在不同的 Azure 订阅中创建备份所需的设置</block>
@@ -1583,7 +1579,6 @@
   <block id="88a7904e700f31e4cf7bb57f46eb7a09" category="list-text">当您想要启动备份时，请继续<block ref="cf0309d29ec4628c69a24a15a021ad35" category="inline-xref-macro-rx"></block>。</block>
   <block id="b96778e4cd2c48436423057f2b9568a3" category="paragraph">如果备份的 Azure 目标作为系统存在于 *系统* 页面上，则可以将ONTAP集群拖到 Azure Blob 对象存储上。</block>
   <block id="a2b724613c39ef29deebeb977e432480" category="list-text">在备份和恢复栏中选择*卷*。从卷选项卡中，选择*操作*<block ref="29668165f4efcae1e525eece87489e44" category="inline-image-macro-rx" type="image"></block>图标并选择单个卷（尚未启用复制或备份到对象存储）的*激活备份*。</block>
-  <block id="c3694a048dbc829bb10fdffdf4d06cfe" category="list-text">选择第一个卷后，您可以选择所有FlexVol卷。 （一次只能选择一个FlexGroup卷。）要备份所有现有的FlexVol卷，请先选中一个卷，然后选中标题行中的框。</block>
   <block id="421239975ac0190f099c7d9e7999845f" category="list-text">您是否需要一个或所有备份选项：本地快照、复制和备份到对象存储</block>
   <block id="c261701c0a638fff16b256b7172f9ad8" category="list-text">*本地快照*：选择现有的快照策略或创建一个。</block>
   <block id="b18210e92f4a87b1f7c6722188562864" category="admonition">要在激活复制之前创建自定义策略，请参阅<block ref="d9904d3bd7927987056edc09c02007e9" category="inline-link-macro-rx"></block>。</block>
@@ -1904,7 +1899,6 @@
   <block id="7da78d28f4669d299817775a1035d272" category="list-text"><block ref="7da78d28f4669d299817775a1035d272" category="inline-link-rx"></block></block>
   <block id="96fe77e6e2cd8589ca112918c9a04ec6" category="section-title">为控制台代理准备网络</block>
   <block id="8544a73c8f1ed9d1174487e7b7fa086b" category="paragraph">确保控制台代理具有所需的网络连接。</block>
-  <block id="15427d0a2840aa09c27fa15b5a2886f3" category="list-text">通过端口 443 建立到NetApp Backup and Recovery以及 Blob 对象存储的 HTTPS 连接<block ref="a7858263bce6ec9551f5c1d76a8113be" category="inline-link-rx"></block>）</block>
   <block id="c8a6f5b35623034a3b81bd2fc65c5050" category="inline-link">Azure 中的控制台代理规则</block>
   <block id="ea98085d9c8873d99f99f5a8a1ed80cc" category="list-text">Azure 和 Azure 政府部署需要额外的入站安全组规则。看<block ref="f5e2689734fd64ad5e48acbcc4fcc6c5" category="inline-link-rx"></block>了解详情。</block>
   <block id="8240150c9129fb5bbd345db1d278bce1" category="list-text">启用 VNet 专用终结点到 Azure 存储。如果您有从ONTAP集群到 VNet 的 ExpressRoute 或 VPN 连接，并且希望控制台代理和 Blob 存储之间的通信保持在虚拟专用网络（*专用*连接）中，则需要这样做。</block>
@@ -1915,8 +1909,6 @@
   <block id="99502accd75b1c001f0d4173b25e6554" category="inline-link">Azure 市场提供的NetApp Console</block>
   <block id="38b11d9697757c33227037f48357f555" category="list-text">对于NetApp Backup and RecoveryBYOL 许可，您需要NetApp提供的序列号，以便您在许可证的有效期和容量内使用该服务。<block ref="706a4c6b2a498be3949e082e6d4f63b6" category="inline-link-macro-rx"></block>。</block>
   <block id="39476a4d8825e098719d72ca18619ed8" category="list-text">您需要对用于存储备份的对象存储空间进行 Azure 订阅。</block>
-  <block id="a2dc9a4fb704e8ca875a1a77d909ba7d" category="paragraph">您可以在所有区域（包括 Azure 政府区域）中创建从本地系统到 Azure Blob 的备份。您在设置服务时指定存储备份的区域。</block>
-  <block id="e205929749fe8da699042c6ba176c09f" category="list-text">ONTAP集群通过端口 443 启动从集群间 LIF 到 Azure Blob 存储的 HTTPS 连接，以执行备份和还原操作。</block>
   <block id="92cc6f012ccda72f0aac6364e38469e9" category="paragraph">ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只是响应。</block>
   <block id="e683c8d17cee340e56653758650f3736" category="list-text">ONTAP需要从控制台代理到集群管理 LIF 的入站连接。控制台代理可以驻留在 Azure VNet 中。</block>
   <block id="b04d41e3b51c1f118a8384301436e19a" category="list-text">每个托管要备份的卷的ONTAP节点上都需要一个集群间 LIF。  LIF 必须与ONTAP用于连接对象存储的 _IPspace_ 相关联。<block ref="0edb32ced43734581c082142ee8a87a9" category="inline-link-rx"></block> 。</block>
@@ -2465,7 +2457,6 @@
   <block id="d1e78885195470cf33cb8f9291c0bba6" category="list-text">对于 AWS，您必须使用 30 天的保留期在存储桶上启用对象锁定。</block>
   <block id="bc8f2392396da79157f4c431c6896bbc" category="list-text">对于 Azure，您需要创建具有版本级不变性支持的存储类。</block>
   <block id="80ce2cedb0425adf0c19e467f3b5d08f" category="section-title">您正在使用哪种控制台代理部署模式</block>
-  <block id="c2bb04382ff014dac3da6a200f29a092" category="paragraph">NetApp Console提供多种部署模式，使您能够以满足业务和安全要求的方式使用控制台。  _标准模式_利用控制台 SaaS 层提供全部功能，而_限制模式_和_私人模式_适用于有连接限制的组织。</block>
   <block id="87fc1df694d240556b315b5a66ddab48" category="inline-link">了解有关NetApp Console部署模式的更多信息</block>
   <block id="cb4eb4bfd5e8b0d2810ce42aa2349cb8" category="paragraph"><block ref="a9f1702e0ab2d23396c3d8966ac018c9" category="inline-link-rx"></block>。</block>
   <block id="b41bae1862cc28338655904ad32e407e" category="section-title">支持具有完整互联网连接的网站</block>
@@ -2562,7 +2553,6 @@
   <block id="9336df9a96bed9adb0f67170b2dad2b3" category="inline-image-macro">该图显示了使用浏览和还原执行卷还原操作的流程。</block>
   <block id="38aad7ac8bd6898064d142472e3e7624" category="paragraph"><block ref="7d27a3070fb1dce60f7cb72cb7d60b55" category="inline-image-macro-rx" type="image"></block></block>
   <block id="00e49e17372cc54391186a012dcec566" category="list-text">从“浏览和恢复”部分，选择“恢复卷”。</block>
-  <block id="7eccde2a14cd84f78dde1af09cf04af9" category="list-text">在“选择源”页面中，导航到要恢复的卷的备份文件。选择具有要恢复的日期/时间戳的*系统*、*卷*和*备份*文件。</block>
   <block id="ec4f513ca338429ab9e381b2d0283d04" category="list-text">在“选择目标”页面中，选择要恢复卷的*系统*。</block>
   <block id="4f77ec7cb4d938e815d515d86daf431e" category="list-text">从对象存储还原备份文件时，如果您选择本地ONTAP系统并且尚未配置与对象存储的集群连接，系统将提示您输入其他信息：</block>
   <block id="51610f62d18ca7d65b1b6ede56b0ec28" category="list-text">从 Azure Blob 还原时，选择目标卷所在的ONTAP集群中的 IP 空间，选择用于访问对象存储的 Azure 订阅，并通过选择 VNet 和子网来选择用于安全数据传输的私有端点。</block>
@@ -2592,8 +2582,6 @@
   <block id="7f3b049ad5900157b661c3f11e45c18c" category="section-title">还原文件夹和文件</block>
   <block id="a6d15ed479d88aab273727debe09b199" category="paragraph">按照以下步骤将文件夹或文件从ONTAP卷备份还原到卷。您应该知道要用于还原文件夹或文件的卷的名称和备份文件的日期。此功能使用实时浏览，以便您可以查看每个备份文件中的目录和文件列表。</block>
   <block id="a19213459f6819b386fb315d0d0a38f3" category="list-text">从“浏览和恢复”部分，选择“恢复文件或文件夹”。</block>
-  <block id="8dae1c1faacbe2a68a103e4d19abbda1" category="list-text">在“选择源”页面中，导航到包含要还原的文件夹或文件的卷的备份文件。选择具有要从中恢复文件的日期/时间戳的*系统*、*卷*和*备份*。</block>
-  <block id="a4d28c95dc9a398dc52d0e10b7e6526a" category="list-text">选择“*下一步*”，将显示卷备份中的文件夹和文件列表。</block>
   <block id="cbb08f72335795850ccfc691c171d12b" category="paragraph">如果您要从位于档案存储层的备份文件还原文件夹或文件，则可以选择还原优先级。</block>
   <block id="85a7bc53afc77150588eb7e96fff336f" category="paragraph"><block ref="ee2d4c64a4d42f71a3357c6cd2b7b94b" category="inline-link-macro-rx"></block>。<block ref="bf09a0f29ffa1dc0ee63da51e58f16ef" category="inline-link-macro-rx"></block>。<block ref="9220ac6939e2eccbf843225c6d0eb5f6" category="inline-link-macro-rx"></block>。Google Archive 存储层中的备份文件几乎可以立即恢复，并且不需要恢复优先级。</block>
   <block id="fa7edcf4876f70f9cdbd4ded39683873" category="list-text">在“选择项目”页面中，选择要恢复的文件夹或文件，然后选择“继续”。为了帮助您找到该物品：</block>
@@ -4608,7 +4596,6 @@
   <block id="d3a956cbe0bf78268d257899952f08c7" category="list-text">*Organization admin* 和 *Backup and Recovery super admin*：具有这些角色的用户可以查看组织中的所有资源，并可以发现 Backup and Recovery 工作负载并将其分配给项目（例如，美国东部或美国西部）。</block>
   <block id="57b7754010d1d0d98e95e4196832fff4" category="list-text">*文件夹或项目管理员*和 *Backup and Recovery super admin*：具有这些角色的用户只能查看其分配的文件夹或项目中的资源，但可以发现 Backup and Recovery 工作负载并将其分配给该项目。</block>
   <block id="3b4277556de7d3613194280e020b6065" category="paragraph">组织管理员或文件夹或项目管理员将 NetApp Console 用户添加到具有工作负载的项目。根据用户的访问需求，为其分配组织查看者角色和 Backup and Recovery 角色。具有适当 Backup and Recovery 角色的用户会自动获得对这些项目中新工作负载的访问权限。</block>
-  <block id="88fc0613362536e4ff2a625c2d60a42f" category="paragraph">在使用 NetApp Backup and Recovery 备份 ONTAP 卷之前，请查看这些限制。</block>
   <block id="d04c100aa8e9be0aa91497c899b0ae70" category="list-text">您一次只能选择一个 FlexGroup 卷进行复制。您需要为每个 FlexGroup 卷分别激活备份。</block>
   <block id="0a1be80c0c91abdd10a795c65987cc4c" category="paragraph">FlexVol 卷没有这样的限制：您可以选择系统中的所有 FlexVol 卷并分配相同的备份策略。</block>
   <block id="8e46cbca822594e1ba592a2db6c34e21" category="list-text">具有 SnapMirror 标签<block ref="b17c9a947d4e38d7975718380fab6b7a" prefix=" " category="inline-code"></block>和<block ref="02d69a40f5f4cdc817176fabd085b511" prefix=" " category="inline-code"></block>的关系将不会备份到云。</block>
@@ -5301,7 +5288,6 @@
   <block id="d4c627b86ea7fcc97aab9ca0d343fcbe" category="inline-link">使用 ONTAP CLI 创建快照策略</block>
   <block id="4171790834a17f92e35176a29fd09458" category="paragraph"><block ref="244560fcf5d380e290ecd4b178a412c9" category="inline-link-rx"></block> <block ref="d8ea6acc45a89d2ab361031769419dd5" category="inline-link-rx"></block> <block ref="6a671fae687ae09ed6ec2eb759a70329" category="inline-link-rx"></block> <block ref="76f9b86225921137bc166f71caebf3f1" category="inline-link-rx"></block> <block ref="ab2445e139747cf732d46d877cc62a64" category="inline-link-rx"></block> <block ref="9c225a8772c7b3c40b62701739b123cf" category="inline-link-rx"></block></block>
   <block id="32fe9a563ca84556ad18ae2933089bed" category="admonition">这些设置仅适用于备份到对象存储。这些设置都不会影响您的快照或复制设置。</block>
-  <block id="3853002b75aefc21d388f510cae8f516" category="paragraph">*位置*列显示备份文件（快照）是*本地*（源系统上的快照）、*辅助*（辅助 ONTAP 系统上的复制卷）还是*对象存储*（对象存储中的备份文件）。选择要还原的文件。</block>
   <block id="bf550c792f32f60cca4d833c734e3139" category="paragraph">如果将 PDB 或表空间恢复到特定时间点或 SCN：</block>
   <block id="6d26fc4748876aad896b3483365ea28f" category="list-text"><block ref="d77f3c9db249e472a92ac4b41ecc4805" prefix="" category="inline-code"></block> 不能选择用于时间点恢复。</block>
   <block id="bba24b3818e297fabc67f6f7560b0988" category="list-text">控制文件还原不能与 PDB 或 PDB 表空间的时间点恢复相结合。</block>
@@ -5586,7 +5572,6 @@
   <block id="a48a0937fc12df9714feb4f90708686d" category="cell">9.17.1 或更高版本</block>
   <block id="33bb0fb1eb1d7544e65ed467aa0cf274" category="cell">9.19.1 或更高版本</block>
   <block id="9ca7107af6688cc44a1bcc2ce2046b03" category="cell"><block ref="85f823e464828e8803d4ef0669c47bde" prefix="" category="inline-code"></block></block>
-  <block id="abe72bc586e5883f1af04cf80727dc68" category="list-text">最低要求为 ONTAP 9.8；建议使用 ONTAP 9.8P13 及更高版本。如果对 Azure 对象存储使用 Microsoft Entra ID 身份验证，则需要 ONTAP 9.16.1 或更高版本。</block>
   <block id="0c4cf99159d4cd1b532e2ab5e24174cb" category="section-title">在 Azure 对象存储中使用 Microsoft Entra ID 身份验证的要求</block>
   <block id="42920e377000a5bd5c1d6ca781abb0d8" category="paragraph">如果不想将存储帐户访问密钥用于 Azure 身份验证，则可以在创建 Azure 对象存储桶或编辑现有 Azure 存储桶配置时为 Azure 对象存储启用 Microsoft Entra ID 身份验证。此选项适用于运行 ONTAP 9.16.1 或更高版本的 Azure 系统中的 Cloud Volumes ONTAP。</block>
   <block id="19491804ac62048a8e851071df62ae81" category="admonition">您可以为同一 Cloud Volumes ONTAP 系统中的不同对象存储配置使用不同的身份验证方法，但在将对象存储配置切换为使用 Microsoft Entra ID 后，您无法将其切换回使用存储帐户密钥。</block>
@@ -5890,7 +5875,6 @@
   <block id="4673e46faba78d14200a232a440349f4" category="cell">Google Cloud NetApp Volumes Flex （仅限 Oracle 数据库和 VMware 工作负载）</block>
   <block id="13b13feeb79c410e7ea4bc459d2d8402" category="cell">Google Cloud NetApp Volumes Flex</block>
   <block id="3569ba028d06272de9c6ad7b95cc26a3" category="cell">Amazon FSx for NetApp ONTAP（仅限 Microsoft SQL Server、Oracle Database 和 VMware 工作负载）</block>
-  <block id="5ac62c42b8923cbbcf88a944aa9e62b6" category="cell">Amazon S3（仅来自 Cloud Volumes ONTAP）</block>
   <block id="4aae266054b7913b4a49b5bba6b2cb50" category="paragraph">您可以将驻留在辅助系统（复制卷）或对象存储（备份文件）中的备份文件、虚拟机、数据库或 Kubernetes 资源中的数据还原到以下系统。快照驻留在源系统上，只能还原到同一系统。</block>
   <block id="9765ad2ecfd61a46ff868e7596bf496d" category="cell">备份位置（对象存储）</block>
   <block id="989d412f8649103b82711fd2a6496fb7" category="cell">从对象存储还原时的目标系统（备份）</block>
@@ -6208,7 +6192,6 @@
   <block id="2ba14c31a5cd1dcfcf78ba9dd0b173ea" category="list-text">您可以在激活向导中选择自己的客户管理密钥进行数据加密，而不是使用默认的 Amazon S3 加密密钥。在此情况下，您必须已设置客户管理的密钥<block ref="bfab1fe336406f519c233add80b595e0" category="inline-link-rx"></block>。</block>
   <block id="1a573cf6c5b90e5234648544f637c007" category="paragraph">对于使您能够捆绑 Cloud Volumes ONTAP 和 NetApp Backup and Recovery 的年度合同，您必须在创建 Cloud Volumes ONTAP 系统时设置年度合同。此选项不允许备份本地数据。</block>
   <block id="6ac43c9fe45432435d11754f7b1babda" category="summary">使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 卷备份到 Azure Blob 存储，验证要求，启用服务，并在卷上激活备份。</block>
-  <block id="0a8461b58da7ccc36b3bc75d5030787c" category="doc">使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 备份到 Azure Blob 存储</block>
   <block id="0adefc171c98e2ac46b7ef622d5fb68c" category="paragraph">在开始将卷备份到 Azure Blob 存储之前，请确保具有受支持的配置。</block>
   <block id="fd6f6cfbcc0f027a5ca4938551521483" category="paragraph">图片显示了每个组件以及您需要在它们之间准备的连接。</block>
   <block id="e4f2cf3e78109b76607eefab66233fee" category="paragraph">您可以在激活向导中使用自己的客户托管密钥进行数据加密，而不是使用默认的 Microsoft 托管加密密钥。在此情况下，您需要 Azure 订阅、密钥保管库名称和密钥<block ref="50f2f49feb0afd07f1969b5faf2ca775" category="inline-link-rx"></block>。</block>
@@ -6241,7 +6224,6 @@
   <block id="aed6081e6b39b0f616e97e05abde6070" category="list-text">如果已有 Console 代理，请继续。选择*下一步*。</block>
   <block id="875377740ffdb9fd65883d8f5f95f8a2" category="paragraph">如有必要，请查看您的选择并进行调整。</block>
   <block id="401c59f52c47c3c4b984bfc788839dfe" category="summary">准备您的环境，并使用 NetApp Backup and Recovery 激活本地 ONTAP 卷到 Azure Blob 存储的备份。</block>
-  <block id="d72ef1702405f2f64b59cc8391f6dc18" category="doc">使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Azure Blob 存储</block>
   <block id="b1f63824a1523dc4f50c45ba64cbf3bc" category="paragraph">在 NetApp Backup and Recovery 中，您可以将卷数据从本地 ONTAP 系统备份到二级存储系统和 Azure Blob 存储。准备好您的环境，然后激活备份以保护您的卷。</block>
   <block id="ba6e8196539afe3c8d483bc06ae08171" category="list-text">要使 NetApp Backup and Recovery 搜索和还原正常工作，必须打开端口 1433，以便在控制台代理与 Azure Synapse SQL 服务之间进行通信。</block>
   <block id="a43704ace6b36177b1a3b4122d1f532f" category="paragraph">NetApp Backup and Recovery 支持 _Azure 访问策略_ 作为权限模型。当前不支持 _Azure 基于角色的访问控制_（Azure RBAC）权限模型。</block>
@@ -6380,4 +6362,46 @@
   <block id="6520af307bf6809e056c119993409d88" category="paragraph">*示例*：如果您有一个 SnapCenter 每小时策略，从凌晨 1:00 开始每 5 小时重复一次，则 NetApp Backup and Recovery（迁移后）会将计划设置为每天，以 5 小时为间隔，时间分别为凌晨 1:00、早上 6:00、上午 11:00、下午 4:00 和晚上 9:00。有些小时会被跳过。晚上 9:00 之后，下一个快照应该在凌晨 2:00 进行，以实现每 5 小时重复一次，但它始终在凌晨 1:00 进行。</block>
   <block id="b3fc5c8e269244553faa46f55c0d5afd" category="summary">使用适用于您部署类型的 Docker 或 Podman 命令，从控制台代理主机重新启动 NetApp Backup and Recovery。</block>
   <block id="a1d1c459bfe9fc7ab52f461d8eb57876" category="summary">查找控制每个用户可以访问哪些 NetApp Backup and Recovery 功能和操作的 IAM 角色。</block>
+  <block id="fe137bb7e7054941bc9c91c50085f74f" category="list-text">*Amazon FSx for NetApp ONTAP 支持磁盘到磁盘备份架构*：您现在可以在相同的 AWS 区域或不同的 AWS 区域中创建 Kubernetes 保护策略，该策略使用磁盘到磁盘备份架构，其中 Amazon FSx for NetApp ONTAP 作为主存储，另一个 FSx for NetApp ONTAP 文件系统作为辅助存储。您还可以将 Cloud Volumes ONTAP 作为主存储，将 FSx for NetApp ONTAP 作为辅助存储。</block>
+  <block id="f0fe6c245af38530401dcf0ad8dfed35" category="list-text">*修复了 qtree 还原问题*：ontap-nas-economy 卷还原以前还原的 qtree 目录的所有者和权限不正确。此问题已在此版本中得到解决。</block>
+  <block id="28a7fe5c0d3dddc8f87571ff9c276c1d" category="paragraph">有关创建 Kubernetes 保护策略的详细信息，请参阅<block ref="bfe6c4e3e3b18b6562d50ee9cf2c4f82" category="inline-link-rx"></block>。</block>
+  <block id="04df59aebaa27ff65cee06cd27064bff" category="list-text">*还原界面改进*：ONTAP 卷的还原向导采用了全新的布局并改进了导航：</block>
+  <block id="335272593837dc282e2df95a4a0177c6" category="list-text">*改进的选择表*：选择表一次显示更多行和列。还原屏幕使用精细的间距和面包屑，因此您可以查看自己在工作流中的位置。</block>
+  <block id="f0e5c0e1059e3a13f23bf2b09cc506f2" category="list-text">*分步导航*：*下一步*和*继续*按钮功能已得到改进，因此您不会不小心跳到下一个主要步骤。*上一步*按钮将返回到您完成的最后一个屏幕，并保留您之前的选择，因此您无需重新启动该步骤。</block>
+  <block id="e32f3db58cd6a52e42519a253337192b" category="list-text">*选择源卷时的更多详细信息*：卷列表现在显示卷类型、卷样式、SnapLock 类型、现有保护和保护运行状况。现有保护列更宽，因此您可以看到所有保护指标（快照、复制和备份）。</block>
+  <block id="da6b444d508815a1ee28ad87ca1663f9" category="list-text">*支持保护 Azure 中国区域中托管的卷*：您现在可以将 ONTAP 卷备份到 Azure 中国（世纪互联）中的 Azure Blob 存储。此支持适用于 Cloud Volumes ONTAP 和本地 ONTAP 系统。商业 Azure 和 Azure 政府区域保持不变。</block>
+  <block id="14416421c32790bf85fab615846254ca" category="paragraph">在为 ONTAP 卷使用 NetApp Backup and Recovery 之前，请查看影响备份、复制和恢复操作的已知限制。</block>
+  <block id="fdaca2afe78b2cea2e2f9c64c7edcb19" category="list-text">仅当 Console 代理部署在 Azure 中国区域时，NetApp Backup and Recovery 才能将 Cloud Volumes ONTAP 和本地 ONTAP 系统备份到 Microsoft Azure 中国（21Vianet）区域中的 Azure Blob 存储。Azure 商业区域、Azure 政府或您本地的 Console 代理无法备份到 Azure 中国。Console 代理还必须在标准模式下运行，而不是受限模式。</block>
+  <block id="e88a36fd67132b05254981c68926aab6" category="list-text">不支持从卷 A 复制到卷 B 以及从卷 B 复制到卷 C 的级联配置。支持从卷 A 复制到卷 B。</block>
+  <block id="c861d15f37332a4a81b2f76e51b35a84" category="list-text">备份数据时，NetApp Backup and Recovery 不会保留 NetApp 卷加密（NVE）。NVE 卷上的加密数据在传输到目标时会被解密，并且不会保留加密状态。</block>
+  <block id="72bdf8f4dafb7832ebc8e2b3d79633e4" category="list-text">Amazon FSx for NetApp ONTAP（仅限 Kubernetes 工作负载）</block>
+  <block id="f1fe406d251959b551346911bb9e70eb" category="cell">Amazon FSx for NetApp ONTAP（仅限 Microsoft SQL Server、Oracle Database、VMware 和 Kubernetes 工作负载）</block>
+  <block id="186470bf0d26e8e5ab1ee24f2acbb926" category="list-text">同一或不同 AWS 区域中的 Amazon FSx for NetApp ONTAP（仅限 Kubernetes 工作负载）</block>
+  <block id="02b36d5d2867083e930cd24a7ec2004f" category="cell">Amazon S3（仅来自 Cloud Volumes ONTAP；不适用于 Kubernetes 工作负载）</block>
+  <block id="227450ed1235c305581924d014ebf3e3" category="list-text">*磁盘到磁盘*：主存储（磁盘）到辅助存储（磁盘）。ONTAP 到 ONTAP 数据保护策略在两个 ONTAP 系统之间复制数据，以确保高可用性和灾难恢复。这通常使用 SnapMirror 来实现，它支持同步和异步复制。此方法可使您的数据在不同位置保持更新和可用，从而实现强大的数据保护。对于 Amazon FSx for NetApp ONTAP，您可以将此选项与作为主存储的一个 FSx for NetApp ONTAP 文件系统和作为辅助存储的另一个 FSx for NetApp ONTAP 文件系统一起使用，这两个文件系统可以位于同一个 AWS 区域，也可以位于不同的 AWS 区域。您还可以使用 Cloud Volumes ONTAP 作为主存储，使用 FSx for NetApp ONTAP 作为辅助存储。</block>
+  <block id="48d0ab545e0e4640a771800e57203914" category="list-text">采用磁盘到磁盘备份架构时，支持将 Amazon FSx for NetApp ONTAP 作为主存储或二级存储。Kubernetes 集群必须是在 AWS 上运行的自我管理集群。</block>
+  <block id="2093b28ab56b30de9a797c9c2153efc2" category="doc">使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 备份到 Azure Blob</block>
+  <block id="988ec48b0201495ae885d2069c5c039e" category="list-text">最低要求为 ONTAP 9.8；建议使用 ONTAP 9.8P13 及更高版本。如果您对 Azure 对象存储使用 Microsoft Entra ID 身份验证，则需要 ONTAP 9.16.1 或更高版本。</block>
+  <block id="24d0c1000735c07c100643dfd2c657a5" category="list-text">所有 Azure 商业区域和 Azure 政府区域均支持 NetApp Backup and Recovery。</block>
+  <block id="4b7f7241adc0866f93f6b5c5efe51116" category="paragraph">当 Console 代理部署在 Azure 中国区域（中国东部、中国东部 2、中国东部 3、中国北部、中国北部 2 或中国北部 3）时，Azure 中国（世纪互联）区域也支持 NetApp Backup and Recovery。Console 代理会根据其所在区域自动使用 Azure 中国管理、登录和 Blob 存储端点。其他 Azure 云中的 Console 代理无法备份到 Azure 中国。有关 Azure 中国中 Console 代理要求的详细信息，请参阅 <block ref="9fa9ecad0fff4855b8674bbd19f98b10" category="inline-xref-macro-rx"></block>。</block>
+  <block id="f0d95de32c66af67d2001f5de2d918ea" category="paragraph">要备份到 Azure 中国，请在 Azure 中国区域以标准模式部署 Console 代理（不支持受限模式）。允许从 Console 代理到<block ref="c47032ae4cfd6c7a16fbace8a91861b3" prefix=" " category="inline-code"></block>的出站 HTTPS（端口 443），包括<block ref="3bfccc2d6d33c6f24783c29a56602fbd" prefix=" " category="inline-code"></block>和<block ref="14392ea92ffddff9801ea7a9f0f2f86f" prefix=" " category="inline-code"></block>，以及 Console 代理所需的其他端点。</block>
+  <block id="102036d1d4f838cf832b1a662ee0517e" category="list-text">在备份和恢复栏中选择*卷*。从卷选项卡中，选择*操作* <block ref="29668165f4efcae1e525eece87489e44" category="inline-image-macro-rx" type="image"></block> 图标，然后为单个卷（尚未启用复制或备份到对象存储）选择*激活备份*。</block>
+  <block id="f9e82c6f2854f301e4c58181c4eee10b" category="list-text">选择第一个卷后，您可以选择所有 FlexVol 卷。（一次只能选择一个 FlexGroup 卷。）要备份所有现有 FlexVol 卷，请先选中一个卷，然后选中标题行中的复选框。</block>
+  <block id="dddd7d1da656de63ec6e7d5042bff42c" category="list-text">*本地快照*：如果您正在执行复制或备份到对象存储，则必须创建本地快照。</block>
+  <block id="f3fb5f9a87aeb5359c71827c1f2d8202" category="list-text">*加密密钥*：如果您创建了新的 Azure 存储帐户，请输入提供商提供给您的加密密钥信息。选择是使用默认 Azure 加密密钥，还是从 Azure 帐户中选择自己的客户托管密钥来管理数据加密。</block>
+  <block id="2a2cdc5cb95060a92466fc8878e6847d" category="list-text">（可选）选中该框以*自动将快照策略标签与复制和备份策略标签同步*。这将创建带有与复制和备份策略中的标签相匹配的标签的快照。</block>
+  <block id="8b741c2a741d1d766a67affa55e3ef6c" category="doc">使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Azure Blob</block>
+  <block id="abb4cff70bb4b1b1c967ffb03681289b" category="paragraph">若要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，必须在标准模式下在 Azure 中国区域中部署控制台代理。您在本地、商业 Azure 区域或 Azure 政府中安装的控制台代理无法备份到 Azure 中国。</block>
+  <block id="3d78cd61a91d4674e9ff79cf574244ca" category="list-text">通过端口 443 到 NetApp Backup and Recovery 以及到您的 Blob 对象存储的 HTTPS 连接<block ref="a7858263bce6ec9551f5c1d76a8113be" category="inline-link-rx"></block>）。对于 Azure 中国，Console 代理还必须访问<block ref="c47032ae4cfd6c7a16fbace8a91861b3" prefix=" " category="inline-code"></block>，包括<block ref="3bfccc2d6d33c6f24783c29a56602fbd" prefix=" " category="inline-code"></block>和<block ref="14392ea92ffddff9801ea7a9f0f2f86f" prefix=" " category="inline-code"></block>。</block>
+  <block id="69ef1149b2b0a97a52355790598221e1" category="paragraph">您可以在所有 Azure 商业区域和 Azure 政府区域中创建从本地系统到 Azure Blob 的备份。在设置服务时，您可以指定存储备份的区域。</block>
+  <block id="b016245f5251d8fa6cf9fd728e2f5341" category="paragraph">当控制台代理部署在 Azure 中国区域时，您还可以在 Azure 中国（21Vianet）区域（中国东部、中国东部 2、中国东部 3、中国北部、中国北部 2 和中国北部 3）中创建到 Azure Blob 的备份。控制台代理会根据其所在区域自动使用 Azure 中国终结点，并在控制台代理所在区域中创建备份存储帐户。</block>
+  <block id="8a2074fc72f565c72e00f3f82188f6f4" category="list-text">ONTAP 集群通过端口 443 启动从集群间 LIF 到 Azure Blob 存储的 HTTPS 连接，用于备份和还原操作。对于 Azure 中国，集群间 LIF 需要在端口 443 上出站访问<block ref="098b00a80d1d110eeab1824e05fa9c62" prefix=" " category="inline-code"></block>。如果 LIF 没有出站路径，则在对象存储验证期间备份会失败并出现连接超时错误。</block>
+  <block id="dd2a99115a39a73e0bfc6691b1b8a202" category="paragraph">ONTAP 从对象存储读取数据并向其写入数据。对象存储从不发起连接。它只进行响应。</block>
+  <block id="0048efd63afc8fc2c207259db9eb706e" category="paragraph">NetApp Console 提供多种部署模式，使您能够以满足业务和安全要求的方式使用 Console。_标准模式_使用 Console SaaS 层提供全部功能，而_受限模式_和_私有模式_适用于有连接限制的组织。</block>
+  <block id="fb515af606b4ad6dec3b59a0287b4cae" category="paragraph">要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，请以标准模式在 Azure 中国区域中部署控制台代理。有关详细信息，请参阅上面列出的 Azure 备份过程。</block>
+  <block id="b97d3217cda156b35d7550657e198f11" category="list-text">在 _Select Source_ 页面中，导航到要还原的卷的备份文件。选择具有要从中还原的日期/时间戳的*系统*、*卷*和*快照*。进行选择后，您将自动进入向导中的下一个子步骤。</block>
+  <block id="162b7a075ce1777720bbfe981dc2d0b4" category="paragraph">*位置*列显示快照是*本地*（源系统上的快照）、*辅助*（辅助 ONTAP 系统上的复制卷）还是*对象存储*（对象存储中的备份文件）。选择要还原的文件。</block>
+  <block id="99507a0ea5e9c66da18a8b9e395857a3" category="list-text">在 _Select Source_ 页面中，导航到包含要还原的文件夹或文件的卷的备份文件。选择具有要从中还原文件的日期/时间戳的*系统*、*卷*和*快照*。进行选择后，您将自动进入向导中的下一个子步骤。</block>
+  <block id="520d1813f543362134c5608776ef99ae" category="list-text">选择快照后，选择 *下一步*，将显示卷备份中的文件夹和文件列表。</block>
+  <block id="915ff3f4971afffdc671ac4bb1e52630" category="section-title">2026年11月23日</block>
 </blocks>

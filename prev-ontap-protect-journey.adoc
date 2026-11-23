@@ -258,7 +258,7 @@ NOTE: 在 Azure 中创建用作备份目标的容器时，请确保创建的容�
 
 如果已在使用控制台管理存储，则已安装控制台代理。如果您计划将同一个控制台代理与 NetApp Backup and Recovery 一起使用，则一切就绪。如果需要使用其他控制台代理，请在启动备份和恢复实施之前安装它。
 
-NetApp Console提供多种部署模式，使您能够以满足业务和安全要求的方式使用控制台。  _标准模式_利用控制台 SaaS 层提供全部功能，而_限制模式_和_私人模式_适用于有连接限制的组织。
+NetApp Console 提供多种部署模式，使您能够以满足业务和安全要求的方式使用 Console。_标准模式_使用 Console SaaS 层提供全部功能，而_受限模式_和_私有模式_适用于有连接限制的组织。
 
 https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["了解有关NetApp Console部署模式的更多信息"^]。
 
@@ -280,6 +280,8 @@ https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["了解有�
 * link:prev-ontap-backup-onprem-storagegrid.html["将本地ONTAP数据备份到StorageGRID"]
 * link:prev-ontap-backup-onprem-ontaps3.html["将本地ONTAP备份到ONTAP S3"]
 
+
+要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，请以标准模式在 Azure 中国区域中部署控制台代理。有关详细信息，请参阅上面列出的 Azure 备份过程。
 
 
 
