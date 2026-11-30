@@ -59,7 +59,7 @@ image:diagram_cloud_backup_onprem_azure_private.png["该图显示了NetApp Backu
 
 如果没有，那么您需要在其中一个位置创建一个控制台代理，以将ONTAP数据备份到 Azure Blob 存储。您不能使用部署在其他云提供商的控制台代理。
 
-若要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，必须在标准模式下在 Azure 中国区域中部署控制台代理。您在本地、商业 Azure 区域或 Azure 政府中安装的控制台代理无法备份到 Azure 中国。
+要备份到 Azure China（21Vianet）中的 Azure Blob 存储，必须在标准模式下在华北 3 区域部署控制台代理。您在本地、商业 Azure 区域或 Azure Government 中安装的控制台代理无法备份到 Azure China。
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["了解控制台代理"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["在 Azure 中安装控制台代理"^]
@@ -186,7 +186,7 @@ https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-azure.ht
 
 您可以在所有 Azure 商业区域和 Azure 政府区域中创建从本地系统到 Azure Blob 的备份。在设置服务时，您可以指定存储备份的区域。
 
-当控制台代理部署在 Azure 中国区域时，您还可以在 Azure 中国（21Vianet）区域（中国东部、中国东部 2、中国东部 3、中国北部、中国北部 2 和中国北部 3）中创建到 Azure Blob 的备份。控制台代理会根据其所在区域自动使用 Azure 中国终结点，并在控制台代理所在区域中创建备份存储帐户。
+当 Console 代理部署在中国北部 3 区域时，您还可以在 Azure China （21Vianet）北部 3 区域中创建到 Azure Blob 的备份。不支持其他 Azure China 区域。Console 代理会根据其所在区域自动使用 Azure China 终结点，并在 Console 代理所在区域中创建备份存储帐户。
 
 
 

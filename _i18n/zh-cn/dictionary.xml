@@ -6369,9 +6369,7 @@
   <block id="335272593837dc282e2df95a4a0177c6" category="list-text">*改进的选择表*：选择表一次显示更多行和列。还原屏幕使用精细的间距和面包屑，因此您可以查看自己在工作流中的位置。</block>
   <block id="f0e5c0e1059e3a13f23bf2b09cc506f2" category="list-text">*分步导航*：*下一步*和*继续*按钮功能已得到改进，因此您不会不小心跳到下一个主要步骤。*上一步*按钮将返回到您完成的最后一个屏幕，并保留您之前的选择，因此您无需重新启动该步骤。</block>
   <block id="e32f3db58cd6a52e42519a253337192b" category="list-text">*选择源卷时的更多详细信息*：卷列表现在显示卷类型、卷样式、SnapLock 类型、现有保护和保护运行状况。现有保护列更宽，因此您可以看到所有保护指标（快照、复制和备份）。</block>
-  <block id="da6b444d508815a1ee28ad87ca1663f9" category="list-text">*支持保护 Azure 中国区域中托管的卷*：您现在可以将 ONTAP 卷备份到 Azure 中国（世纪互联）中的 Azure Blob 存储。此支持适用于 Cloud Volumes ONTAP 和本地 ONTAP 系统。商业 Azure 和 Azure 政府区域保持不变。</block>
   <block id="14416421c32790bf85fab615846254ca" category="paragraph">在为 ONTAP 卷使用 NetApp Backup and Recovery 之前，请查看影响备份、复制和恢复操作的已知限制。</block>
-  <block id="fdaca2afe78b2cea2e2f9c64c7edcb19" category="list-text">仅当 Console 代理部署在 Azure 中国区域时，NetApp Backup and Recovery 才能将 Cloud Volumes ONTAP 和本地 ONTAP 系统备份到 Microsoft Azure 中国（21Vianet）区域中的 Azure Blob 存储。Azure 商业区域、Azure 政府或您本地的 Console 代理无法备份到 Azure 中国。Console 代理还必须在标准模式下运行，而不是受限模式。</block>
   <block id="e88a36fd67132b05254981c68926aab6" category="list-text">不支持从卷 A 复制到卷 B 以及从卷 B 复制到卷 C 的级联配置。支持从卷 A 复制到卷 B。</block>
   <block id="c861d15f37332a4a81b2f76e51b35a84" category="list-text">备份数据时，NetApp Backup and Recovery 不会保留 NetApp 卷加密（NVE）。NVE 卷上的加密数据在传输到目标时会被解密，并且不会保留加密状态。</block>
   <block id="72bdf8f4dafb7832ebc8e2b3d79633e4" category="list-text">Amazon FSx for NetApp ONTAP（仅限 Kubernetes 工作负载）</block>
@@ -6383,25 +6381,27 @@
   <block id="2093b28ab56b30de9a797c9c2153efc2" category="doc">使用 NetApp Backup and Recovery 将 Cloud Volumes ONTAP 备份到 Azure Blob</block>
   <block id="988ec48b0201495ae885d2069c5c039e" category="list-text">最低要求为 ONTAP 9.8；建议使用 ONTAP 9.8P13 及更高版本。如果您对 Azure 对象存储使用 Microsoft Entra ID 身份验证，则需要 ONTAP 9.16.1 或更高版本。</block>
   <block id="24d0c1000735c07c100643dfd2c657a5" category="list-text">所有 Azure 商业区域和 Azure 政府区域均支持 NetApp Backup and Recovery。</block>
-  <block id="4b7f7241adc0866f93f6b5c5efe51116" category="paragraph">当 Console 代理部署在 Azure 中国区域（中国东部、中国东部 2、中国东部 3、中国北部、中国北部 2 或中国北部 3）时，Azure 中国（世纪互联）区域也支持 NetApp Backup and Recovery。Console 代理会根据其所在区域自动使用 Azure 中国管理、登录和 Blob 存储端点。其他 Azure 云中的 Console 代理无法备份到 Azure 中国。有关 Azure 中国中 Console 代理要求的详细信息，请参阅 <block ref="9fa9ecad0fff4855b8674bbd19f98b10" category="inline-xref-macro-rx"></block>。</block>
-  <block id="f0d95de32c66af67d2001f5de2d918ea" category="paragraph">要备份到 Azure 中国，请在 Azure 中国区域以标准模式部署 Console 代理（不支持受限模式）。允许从 Console 代理到<block ref="c47032ae4cfd6c7a16fbace8a91861b3" prefix=" " category="inline-code"></block>的出站 HTTPS（端口 443），包括<block ref="3bfccc2d6d33c6f24783c29a56602fbd" prefix=" " category="inline-code"></block>和<block ref="14392ea92ffddff9801ea7a9f0f2f86f" prefix=" " category="inline-code"></block>，以及 Console 代理所需的其他端点。</block>
   <block id="102036d1d4f838cf832b1a662ee0517e" category="list-text">在备份和恢复栏中选择*卷*。从卷选项卡中，选择*操作* <block ref="29668165f4efcae1e525eece87489e44" category="inline-image-macro-rx" type="image"></block> 图标，然后为单个卷（尚未启用复制或备份到对象存储）选择*激活备份*。</block>
   <block id="f9e82c6f2854f301e4c58181c4eee10b" category="list-text">选择第一个卷后，您可以选择所有 FlexVol 卷。（一次只能选择一个 FlexGroup 卷。）要备份所有现有 FlexVol 卷，请先选中一个卷，然后选中标题行中的复选框。</block>
   <block id="dddd7d1da656de63ec6e7d5042bff42c" category="list-text">*本地快照*：如果您正在执行复制或备份到对象存储，则必须创建本地快照。</block>
   <block id="f3fb5f9a87aeb5359c71827c1f2d8202" category="list-text">*加密密钥*：如果您创建了新的 Azure 存储帐户，请输入提供商提供给您的加密密钥信息。选择是使用默认 Azure 加密密钥，还是从 Azure 帐户中选择自己的客户托管密钥来管理数据加密。</block>
   <block id="2a2cdc5cb95060a92466fc8878e6847d" category="list-text">（可选）选中该框以*自动将快照策略标签与复制和备份策略标签同步*。这将创建带有与复制和备份策略中的标签相匹配的标签的快照。</block>
   <block id="8b741c2a741d1d766a67affa55e3ef6c" category="doc">使用 NetApp Backup and Recovery 将本地 ONTAP 数据备份到 Azure Blob</block>
-  <block id="abb4cff70bb4b1b1c967ffb03681289b" category="paragraph">若要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，必须在标准模式下在 Azure 中国区域中部署控制台代理。您在本地、商业 Azure 区域或 Azure 政府中安装的控制台代理无法备份到 Azure 中国。</block>
   <block id="3d78cd61a91d4674e9ff79cf574244ca" category="list-text">通过端口 443 到 NetApp Backup and Recovery 以及到您的 Blob 对象存储的 HTTPS 连接<block ref="a7858263bce6ec9551f5c1d76a8113be" category="inline-link-rx"></block>）。对于 Azure 中国，Console 代理还必须访问<block ref="c47032ae4cfd6c7a16fbace8a91861b3" prefix=" " category="inline-code"></block>，包括<block ref="3bfccc2d6d33c6f24783c29a56602fbd" prefix=" " category="inline-code"></block>和<block ref="14392ea92ffddff9801ea7a9f0f2f86f" prefix=" " category="inline-code"></block>。</block>
   <block id="69ef1149b2b0a97a52355790598221e1" category="paragraph">您可以在所有 Azure 商业区域和 Azure 政府区域中创建从本地系统到 Azure Blob 的备份。在设置服务时，您可以指定存储备份的区域。</block>
-  <block id="b016245f5251d8fa6cf9fd728e2f5341" category="paragraph">当控制台代理部署在 Azure 中国区域时，您还可以在 Azure 中国（21Vianet）区域（中国东部、中国东部 2、中国东部 3、中国北部、中国北部 2 和中国北部 3）中创建到 Azure Blob 的备份。控制台代理会根据其所在区域自动使用 Azure 中国终结点，并在控制台代理所在区域中创建备份存储帐户。</block>
   <block id="8a2074fc72f565c72e00f3f82188f6f4" category="list-text">ONTAP 集群通过端口 443 启动从集群间 LIF 到 Azure Blob 存储的 HTTPS 连接，用于备份和还原操作。对于 Azure 中国，集群间 LIF 需要在端口 443 上出站访问<block ref="098b00a80d1d110eeab1824e05fa9c62" prefix=" " category="inline-code"></block>。如果 LIF 没有出站路径，则在对象存储验证期间备份会失败并出现连接超时错误。</block>
   <block id="dd2a99115a39a73e0bfc6691b1b8a202" category="paragraph">ONTAP 从对象存储读取数据并向其写入数据。对象存储从不发起连接。它只进行响应。</block>
   <block id="0048efd63afc8fc2c207259db9eb706e" category="paragraph">NetApp Console 提供多种部署模式，使您能够以满足业务和安全要求的方式使用 Console。_标准模式_使用 Console SaaS 层提供全部功能，而_受限模式_和_私有模式_适用于有连接限制的组织。</block>
-  <block id="fb515af606b4ad6dec3b59a0287b4cae" category="paragraph">要备份到 Azure 中国（世纪互联）中的 Azure Blob 存储，请以标准模式在 Azure 中国区域中部署控制台代理。有关详细信息，请参阅上面列出的 Azure 备份过程。</block>
   <block id="b97d3217cda156b35d7550657e198f11" category="list-text">在 _Select Source_ 页面中，导航到要还原的卷的备份文件。选择具有要从中还原的日期/时间戳的*系统*、*卷*和*快照*。进行选择后，您将自动进入向导中的下一个子步骤。</block>
   <block id="162b7a075ce1777720bbfe981dc2d0b4" category="paragraph">*位置*列显示快照是*本地*（源系统上的快照）、*辅助*（辅助 ONTAP 系统上的复制卷）还是*对象存储*（对象存储中的备份文件）。选择要还原的文件。</block>
   <block id="99507a0ea5e9c66da18a8b9e395857a3" category="list-text">在 _Select Source_ 页面中，导航到包含要还原的文件夹或文件的卷的备份文件。选择具有要从中还原文件的日期/时间戳的*系统*、*卷*和*快照*。进行选择后，您将自动进入向导中的下一个子步骤。</block>
   <block id="520d1813f543362134c5608776ef99ae" category="list-text">选择快照后，选择 *下一步*，将显示卷备份中的文件夹和文件列表。</block>
   <block id="915ff3f4971afffdc671ac4bb1e52630" category="section-title">2026年11月23日</block>
+  <block id="5215ae7f44a396a4e65eaec77c33e34a" category="list-text">*支持保护 Azure China North 3 区域中托管的卷*：您现在可以将 ONTAP 卷备份到 Azure China North 3 区域（21Vianet）中的 Azure Blob 存储。此支持适用于 Cloud Volumes ONTAP 和本地 ONTAP 系统。商业 Azure 和 Azure Government 区域保持不变。</block>
+  <block id="dacb50a4b13801b8bab2a597450d8d16" category="list-text">仅当控制台代理部署在中国北部 3 区域时，NetApp Backup and Recovery 才能将 Cloud Volumes ONTAP 和本地 ONTAP 系统备份到 Microsoft Azure China （21Vianet） North 3 区域中的 Azure Blob 存储。不支持其他 Azure 中国区域。位于商业 Azure 区域、Azure Government 或本地的控制台代理无法备份到 Azure 中国。控制台代理还必须在标准模式下运行，而不是受限模式。</block>
+  <block id="f4e2e8fa54c3b81b04d89e012fdc13d1" category="paragraph">当控制台代理部署在中国北部 3 区域时，Azure 中国（世纪互联）北部 3 区域也支持 NetApp Backup and Recovery。不支持其他 Azure 中国区域。控制台代理会根据其所在区域自动使用 Azure 中国管理、登录和 Blob 存储端点。其他 Azure 云中的控制台代理无法备份到 Azure 中国。有关 Azure 中国中控制台代理要求的详细信息，请参阅 <block ref="9fa9ecad0fff4855b8674bbd19f98b10" category="inline-xref-macro-rx"></block>。</block>
+  <block id="7001dcb8f0a24fc8da887c9f41c816f2" category="paragraph">若要备份到 Azure China，请以标准模式在 China North 3 区域部署控制台代理（不支持受限模式）。允许从控制台代理到<block ref="c47032ae4cfd6c7a16fbace8a91861b3" prefix=" " category="inline-code"></block>的出站 HTTPS（端口 443），包括<block ref="3bfccc2d6d33c6f24783c29a56602fbd" prefix=" " category="inline-code"></block>和<block ref="14392ea92ffddff9801ea7a9f0f2f86f" prefix=" " category="inline-code"></block>，以及控制台代理所需的其他端点。</block>
+  <block id="04a35b1151917e6e2edf6c0a9f15a50d" category="paragraph">要备份到 Azure China（21Vianet）中的 Azure Blob 存储，必须在标准模式下在华北 3 区域部署控制台代理。您在本地、商业 Azure 区域或 Azure Government 中安装的控制台代理无法备份到 Azure China。</block>
+  <block id="0d991b21e1577bb99e1584cb4d19c7e7" category="paragraph">当 Console 代理部署在中国北部 3 区域时，您还可以在 Azure China （21Vianet）北部 3 区域中创建到 Azure Blob 的备份。不支持其他 Azure China 区域。Console 代理会根据其所在区域自动使用 Azure China 终结点，并在 Console 代理所在区域中创建备份存储帐户。</block>
+  <block id="b22f8f87a6f84f08822d17cd0f7f7bd3" category="paragraph">要备份到 Azure China （21Vianet） 中的 Azure Blob 存储，请以标准模式在中国北部 3 区域部署控制台代理。有关详细信息，请参阅上面列出的 Azure 备份过程。</block>
 </blocks>
