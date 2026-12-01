@@ -5722,7 +5722,6 @@
   <block id="6a7f754508a8fb3edc36ceea8e5e0f16" category="paragraph">使用这些链接从您的云提供商市场订阅 NetApp Backup and Recovery 的 PAYGO 合同：</block>
   <block id="3dcc2cff1325fa45f3613070f1f47a6e" category="list-text">AWS：<block ref="7d77183d47fc238159401936ca96f618" category="inline-link-rx"></block>。</block>
   <block id="7945b9fc604677278d548a3a38504fec" category="list-text">Azure：<block ref="f0627eda93081ce953d010046cf8afbf" category="inline-link-rx"></block>。</block>
-  <block id="08180337150969aadc51bb456b5663e8" category="paragraph">超出您授权的对象存储保护容量会触发 PAYGO 费率。如果没有 PAYGO 订阅，您将无法创建对象存储的新备份，尽管您仍然可以在没有服务保证的情况下还原现有备份。本地快照和到 ONTAP 辅助存储的复制不受影响。在许可证过期之前续订许可证，因为过期的许可证会阻止对象存储的新备份并中断服务。</block>
   <block id="f50493384a5f82c0fac4229971f740de" category="list-text">您无法创建保护到对象存储的新备份策略，也无法将对象存储保护扩展到其他工作负载和数据存储。</block>
   <block id="703fc342d19d078ecce4313d081687fe" category="list-text">您仍然可以创建和管理不使用对象存储的策略，例如本地快照和复制到 ONTAP 辅助存储的策略。</block>
   <block id="6f670a73ee49a6dfcf21622bd5479b42" category="list-text">创建和修改保护到对象存储的备份策略，包括数据库、虚拟机和 Kubernetes 工作负载的应用程序一致性备份策略。</block>
@@ -6532,4 +6531,12 @@
   <block id="5d4fdb9c414ef0c6e2850e812741b1ca" category="summary">按发布日期查看 NetApp Backup and Recovery 的新功能、增强功能和修复。</block>
   <block id="ec6d9e81bff17ab38a80d5f456223f4a" category="section-title">2026 年 12 月 01 日</block>
   <block id="002e74123ace499e5181ca250c11455e" category="sidebar">Kubernetes 工作负载的已知限制</block>
+  <block id="423272bd14b7307851f576456d499302" category="paragraph">超出您授权的对象存储保护容量会触发 PAYGO 费率。接下来会发生什么取决于您的许可证类型：</block>
+  <block id="71a22a374b404a87adc270ca9983d4b9" category="list-text">*带有 PAYGO 订阅的 BYOL*：备份和还原操作不会中断。超出您的 BYOL 许可证的容量将通过您的 PAYGO 订阅收费。例如，如果您拥有 10 TiB 的 BYOL 许可证，则 10 TiB 以上的所有容量均按 PAYGO 费率收费。</block>
+  <block id="ec115cd8daa64b12cf52fc5ea4996705" category="list-text">*没有 PAYGO 订阅的 BYOL*：您无法向对象存储创建新备份，但您仍然可以在没有服务保证的情况下还原现有备份。</block>
+  <block id="eafc763e6bc52af96035a3a96ba7d07c" category="list-text">*PAYGO订阅*：没有可超出的许可容量。您需要为备份到对象存储的数据按小时付费。</block>
+  <block id="471b6bd0b9d08495b079d5c895ae82de" category="paragraph">本地快照和到 ONTAP 辅助存储的复制不受影响。在许可证过期之前续订许可证，因为过期的许可证会阻止对象存储的新备份并中断服务。</block>
+  <block id="5843de4f6940da18327285ce4753bacd" category="paragraph">当您的 BYOL 许可证到期时，具体情况取决于您是否同时拥有 PAYGO 订阅：</block>
+  <block id="a6ff3a7bdb0c46eb0d2ac6510c62b3fb" category="list-text">*使用 PAYGO 订阅*：继续保护对象存储，不会中断服务，您保护的容量按 PAYGO 费率收费。</block>
+  <block id="e5ea4919b8d9fba04f0f1e3789bd742d" category="list-text">*没有 PAYGO 订阅*：服务中断。有关继续工作和停止工作的内容，请参阅以下列表。</block>
 </blocks>
