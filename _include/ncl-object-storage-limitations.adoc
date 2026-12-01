@@ -1,0 +1,12 @@
+= 
+:allow-uri-read: 
+
+
+在 NetApp Console 本地部署中，您可以将工作负载备份到 Amazon S3、Azure Blob 存储、StorageGRID、ONTAP S3 和兼容 S3 的对象存储。适用以下对象存储限制：
+
+* 不支持将 Google Cloud Storage 作为备份目标。
+* 仅 ONTAP 卷和 Kubernetes 工作负载支持 S3 兼容的对象存储。
+* DataLock 和归档不支持用于备份到 S3 兼容的对象存储。
+* 对于与 S3 兼容的对象存储，Backup and Recovery 会创建存储桶。您不能使用现有存储桶或设置存储桶级加密选项。
+* S3 兼容的对象存储不支持 MetroCluster 配置。
+

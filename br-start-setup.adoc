@@ -14,7 +14,7 @@ summary: 为 NetApp Backup and Recovery 设置备份目标并配置 S3 权限。
 [role="lead"]
 准备异地位置（如 StorageGRID、AWS 或 Azure），并配置所需的权限，以便将其用作备份目标。
 
-在开始之前，请查看link:concept-start-prereq.html["前提条件"]以确保您的环境已准备就绪。
+在开始之前，请查看link:concept-start-prereq.html["前提条件"]并确认您的环境已准备就绪。
 
 
 
@@ -59,17 +59,22 @@ summary: 为 NetApp Backup and Recovery 设置备份目标并配置 S3 权限。
 
 您需要配置两组 AWS S3 权限：
 
-* 控制台代理创建和管理 S3 存储桶的权限。
+* 创建和管理 S3 存储桶的权限。在 NetApp Console 中，这些权限属于控制台代理。在不使用控制台代理的 NetApp Console 本地部署中，这些权限属于您添加到 NetApp Console 本地部署的 AWS 凭据。
 * 本地ONTAP集群的权限，以便它可以读取和写入 S3 存储桶的数据。
 
 
 .步骤
-. 确认 Console 代理具有所需的权限。有关详细信息，请参见 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["NetApp Console策略权限"]。
+. 确认创建和管理 S3 存储桶的权限已到位：
++
+** *NetApp Console*：确认 Console 代理具有所需的权限。有关详细信息，请参见 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["NetApp Console策略权限"]。
+** *NetApp Console 本地部署*：将您的 AWS 凭据添加到 NetApp Console 本地部署，并确认 AWS 用户具有所需的权限。有关权限列表，请参见 link:prev-ontap-backup-onprem-aws.html#requirements-for-netapp-console-local-deployment["NetApp Console 本地部署的要求"]。
 +
 
 NOTE: 在 AWS 中国区域创建备份时，您需要将 IAM 策略中所有_Resource_部分下的 AWS 资源名称“arn”从“aws”更改为“aws-cn”；例如 `arn:aws-cn:s3:::netapp-backup-*`。
 
-. 当您激活服务时，备份向导会提示您输入访问密钥和机密密钥。这些凭据将传递到 ONTAP 集群，以便 ONTAP 可以将数据备份和还原到 S3 存储桶。为此，您需要创建具有以下权限的 IAM 用户。
+
+
+. 激活服务时，备份向导会提示您输入访问密钥和机密密钥。这些凭据将传递到 ONTAP 集群，以便 ONTAP 可以将数据备份和还原到 S3 存储桶。要提供这些凭据，请创建具有以下权限的 IAM 用户。
 +
 请参见 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html["AWS 文档：创建角色以将权限委托给 IAM 用户"^]。
 

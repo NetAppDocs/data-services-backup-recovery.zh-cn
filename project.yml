@@ -30,6 +30,8 @@ sidebar:
       url: "/br-limitations-kvm.html"
     - title: Oracle 数据库工作负载的已知限制
       url: "/br-limitations-oracle.html"
+    - title: Kubernetes 工作负载的已知限制
+      url: "/br-limitations-kubernetes.html"
   - title: 开始使用
     entries:
     - title: 了解NetApp Backup and Recovery

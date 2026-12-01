@@ -304,7 +304,6 @@
   <block id="ca73b42f56baa81e1c83e31ee5c53d42" category="list-text">保护应用程序</block>
   <block id="2fbb28a0f1560254b88f56b3632cf88b" category="list-text">创建用户定义的备份（仅支持从NetApp Console启动的备份）</block>
   <block id="b26873df0260bdc332a7511f6823cf63" category="section-title">不支持的配置</block>
-  <block id="f19c49e2c5af4fdef9d76da8243928b8" category="paragraph">不支持以下配置：</block>
   <block id="cdb8862d9056a26b77659ff387a78a8a" category="list-text">基于角色的访问控制 (RBAC)</block>
   <block id="1b4b2f6cde4b6c047886b1173a267e75" category="list-text">直接连接到 KVM 主机的磁盘</block>
   <block id="5131ec6f366fecc1e6e217f1cd4771d5" category="list-text">跨多个 NFS 挂载点或共享的磁盘</block>
@@ -318,8 +317,6 @@
   <block id="610c4dda883be7c31ce2aa927e41cbf3" category="list-text">按需克隆不支持批量克隆操作。</block>
   <block id="48eb10e94e95a9b97e6adf2461bb2f4c" category="list-text">不支持选择 I 组。</block>
   <block id="1a06992a918d8a2b5f17099991e12bd8" category="list-text">不支持选择 QOS（最大吞吐量）选项。</block>
-  <block id="c9d65fa763d2cc6b7d1ec6b2064173f1" category="section-title">仅限标准部署模式</block>
-  <block id="049741838f023fe517d56fb49fca4bf4" category="paragraph">此NetApp Backup and Recovery版本仅在标准部署模式下有效，不适用于受限或私有模式。</block>
   <block id="69f00f13235458fdbc6a24bbd1a8f61f" category="section-title">Windows 群集名称限制</block>
   <block id="0f67c893fd78ba8f688aa9f30f974cfa" category="paragraph">Windows 集群名称不能包含下划线 (_) 字符。</block>
   <block id="a37e6d42b388990856e2147bf78f7db9" category="section-title">SnapCenter迁移问题</block>
@@ -487,7 +484,6 @@
   <block id="96a0097e03f12f94f7a956e1aa64c55f" category="list-text">*合规模式*：选择此选项可为 S3 对象锁定存储桶启用合规模式。合规模式可防止任何用户（包括根用户）在保留期到期之前更改保留设置或删除对象。</block>
   <block id="13564c74a155e253acf588af7b41c080" category="list-text">*版本控制*：选择此选项可为 S3 存储桶启用版本控制。版本控制使您能够在存储桶中保留对象的多个版本，这对于备份和恢复目的很有用。</block>
   <block id="7db92dd7efdf06d451de19b3781f8e9c" category="list-text">*标签*：选择 S3 存储桶的标签。标签是可用于组织和管理 S3 资源的键值对。</block>
-  <block id="2e0fcab1edb478e0ed60f14f18213876" category="list-text">*加密*：选择 S3 存储桶的加密类型。选项是 AWS S3 管理密钥或 AWS 密钥管理服务密钥。如果您选择 AWS Key Management Service 密钥，则必须提供密钥 ID。</block>
   <block id="041e82a49e6bf584cd99d83e1bafb066" category="list-text">*资源组*：选择 Azure 资源组的名称。</block>
   <block id="b4f88e9494ba01afc4abc87164a307eb" category="section-title">更改备份目标的凭据</block>
   <block id="784e8d94d56b7cca4512442d67485233" category="paragraph">输入访问备份目标所需的凭据。</block>
@@ -590,7 +586,6 @@
   <block id="8ea9fd29df4eb58092d8258c6ccf3ad8" category="inline-link-macro">发现 Hyper-V 工作负载</block>
   <block id="e902bc2010ef35580633bf1114aee5b3" category="doc">在使用NetApp Backup and Recovery之前设置备份目标</block>
   <block id="b5b8e67d6a37d24ad73c89e4c7ac8c9e" category="inline-link-macro">前提条件</block>
-  <block id="1ee0b624eb9dbd226bf2ec0c999c84a7" category="paragraph">在开始之前，请查看<block ref="2eebb303c5f465d9ddee1afb9c070240" category="inline-link-macro-rx"></block>以确保您的环境已准备就绪。</block>
   <block id="7fada33e4007d6c45f21f39f8f564f62" category="section-title">准备备份目标</block>
   <block id="5c3d455cdbdf9bcbee2d91ce05026e60" category="paragraph">准备以下一个或多个备份目标：</block>
   <block id="eb81063ae61d5b5a3059af16143055a7" category="list-text">NetAppStorageGRID。</block>
@@ -1351,7 +1346,6 @@
   <block id="f723331d05dbed04295347d7edb73fa3" category="paragraph">Microsoft Windows 有关受支持版本的最新信息，请参阅<block ref="c2340f294ea0edd3eaa143337cddb591" category="inline-link-rx"></block>。</block>
   <block id="8040b4fad513368a5669f3681d48b011" category="cell">Microsoft SQL Server 版本</block>
   <block id="77a4e05884d218396859b076fe873ecf" category="cell">SnapCenter服务器版本</block>
-  <block id="f96c66a1ee22ab4b67bcd6c5fd09d7ea" category="admonition">如果您已经拥有SnapCenter，请先检查以确保在从SnapCenter导入之前已满足先决条件。看<block ref="29f325191bf25e28eb924274ef794dd1" category="inline-link-macro-rx"></block>。</block>
   <block id="377d7f3bdbb0ca541cd20063d3b8fd91" category="cell">SQL Server 主机上插件的最小 RAM</block>
   <block id="0d642755e7f12f7563e3db33bd0c39cb" category="paragraph">1 GB</block>
   <block id="e186bfe968ef996cc7833e82e8f16ae2" category="cell">SQL Server 主机上插件的最小安装和日志空间</block>
@@ -1838,7 +1832,6 @@
   <block id="c9a5ba4e4e25e36ee27ac853cc6ccad9" category="paragraph">需要满足以下ONTAP集群网络要求：</block>
   <block id="7a4cd48d2556ab6a4d68a5f982dd96ec" category="list-text">集群需要从控制台代理到集群管理 LIF 的入站 HTTPS 连接。</block>
   <block id="b3351de0bd12665c9ae1483f66b4c092" category="list-text">每个托管要备份的卷的ONTAP节点上都需要一个集群间 LIF。这些集群间 LIF 必须能够访问对象存储。</block>
-  <block id="ba19de110cf302cad348741e35238b97" category="paragraph">集群通过端口 443 启动从集群间 LIF 到 Amazon S3 存储的出站 HTTPS 连接，以执行备份和还原操作。ONTAP从对象存储读取和写入数据 - 对象存储从不启动，它只是响应。</block>
   <block id="15791d531460b4c275e03017399fcd1a" category="inline-link">了解有关 IP 空间的更多信息</block>
   <block id="c96f0b5929f61d63c7ae3512d00fb22b" category="list-text">集群间 LIF 必须与ONTAP用于连接对象存储的 _IPspace_ 相关联。<block ref="0edb32ced43734581c082142ee8a87a9" category="inline-link-rx"></block> 。</block>
   <block id="d23d9fa8bc8aada34e7bfaf673a1e1d7" category="paragraph">当您设置NetApp Backup and Recovery时，系统会提示您输入要使用的 IP 空间。您应该选择与这些 LIF 关联的 IP 空间。这可能是“默认” IP 空间或您创建的自定义 IP 空间。</block>
@@ -1861,7 +1854,6 @@
   <block id="13cd6093990a3e2c61bd412a51d79d85" category="list-text">使用 Amazon VPC 控制台或命令行创建接口终端节点配置。<block ref="305e52fbffac106a7d23bf32a329bc5d" category="inline-link-rx"></block> 。</block>
   <block id="4adab5b6b391c43cf0cfd73c09d5bdf8" category="inline-xref">从备份策略添加 S3 权限</block>
   <block id="69edd5cf99ad52d9b232d589e3bac915" category="list-text">修改与控制台代理关联的安全组配置。您必须将策略更改为“自定义”（从“完全访问”），并且您必须<block ref="52cd24ecfd99d5b16a10d03c54f9d16b" category="inline-xref-macro-rx"></block>如前所示。</block>
-  <block id="41e9463232a3a509ddf5815706788caa" category="paragraph">如果您使用端口 443（HTTPS）与私有端点通信，则必须从 VPC S3 端点复制证书并将其添加到您的ONTAP集群，如接下来的 4 个步骤所示。</block>
   <block id="39bab378d876d4ae9f917360ff7b633a" category="list-text">从 AWS 控制台获取端点的 DNS 名称。</block>
   <block id="5e292f93383a4d6087ce597649046c8e" category="inline-link">登录到托管控制台代理的虚拟机</block>
   <block id="3bff19ae7d277770ae3dbdc76ef590e1" category="list-text">从 VPC S3 端点获取证书。你可以通过以下方式做到这一点<block ref="0258d4e9486ca15370cfef9df4576fba" category="inline-link-rx"></block>并运行以下命令。输入端点的 DNS 名称时，在开头添加“bucket”，替换“*”：</block>
@@ -1909,11 +1901,9 @@
   <block id="99502accd75b1c001f0d4173b25e6554" category="inline-link">Azure 市场提供的NetApp Console</block>
   <block id="38b11d9697757c33227037f48357f555" category="list-text">对于NetApp Backup and RecoveryBYOL 许可，您需要NetApp提供的序列号，以便您在许可证的有效期和容量内使用该服务。<block ref="706a4c6b2a498be3949e082e6d4f63b6" category="inline-link-macro-rx"></block>。</block>
   <block id="39476a4d8825e098719d72ca18619ed8" category="list-text">您需要对用于存储备份的对象存储空间进行 Azure 订阅。</block>
-  <block id="92cc6f012ccda72f0aac6364e38469e9" category="paragraph">ONTAP从对象存储中读取和写入数据。对象存储从不启动，它只是响应。</block>
   <block id="e683c8d17cee340e56653758650f3736" category="list-text">ONTAP需要从控制台代理到集群管理 LIF 的入站连接。控制台代理可以驻留在 Azure VNet 中。</block>
   <block id="b04d41e3b51c1f118a8384301436e19a" category="list-text">每个托管要备份的卷的ONTAP节点上都需要一个集群间 LIF。  LIF 必须与ONTAP用于连接对象存储的 _IPspace_ 相关联。<block ref="0edb32ced43734581c082142ee8a87a9" category="inline-link-rx"></block> 。</block>
   <block id="352e593026b22ecd240cab27c36a6aa8" category="paragraph">当您设置NetApp Backup and Recovery时，系统会提示您输入要使用的 IP 空间。您应该选择与每个 LIF 关联的 IP 空间。这可能是“默认” IP 空间或您创建的自定义 IP 空间。</block>
-  <block id="4ac800b4e5d934f314da963c023ec8e3" category="list-text">节点和集群间 LIF 能够访问对象存储。</block>
   <block id="cf4f978809886b33abb134b8d95a53fa" category="list-text">已为卷所在的存储虚拟机配置 DNS 服务器。了解如何<block ref="f1c08d303d78e879204468f0ff96d977" category="inline-link-rx"></block>。</block>
   <block id="c6ab18cd48dd0f412dee7654780c4eef" category="list-text">如有必要，请更新防火墙规则，以允许NetApp Backup and Recovery服务通过端口 443 从ONTAP连接到对象存储，并通过端口 53（TCP/UDP）从存储虚拟机到 DNS 服务器的名称解析流量。</block>
   <block id="dc6287483bb6663eb24a6b4a97292566" category="section-title">准备 Azure Blob 作为备份目标</block>
@@ -1942,11 +1932,9 @@
   <block id="697b9d2300ad9e2f011376f9c9a30392" category="inline-link">私人服务连接</block>
   <block id="9e732328224283a367589142fc3fe33e" category="list-text">在您计划部署控制台代理的子网上启用私有 Google Access（或私有服务连接）。<block ref="befc9e6419c4dc26dd25bf8222d3c172" category="inline-link-rx"></block>或者<block ref="d4dc822b3b70edddfbd179916941cf96" category="inline-link-rx"></block>如果您有从ONTAP集群到 VPC 的直接连接，并且希望控制台代理和 Google Cloud Storage 之间的通信保持在虚拟专用网络（*专用*连接）中，则需要。</block>
   <block id="a4cee2fc0fbf35cc350b6c809b0fde73" category="paragraph">按照 Google 说明设置这些私人访问选项。确保您的 DNS 服务器已配置为指向<block ref="473b30be766431f8982e4e0c5267a321" prefix=" " category="inline-code"></block>和<block ref="3f4ca1d8ed90e1a3c0451eb42e58e5ef" prefix=" " category="inline-code"></block>到正确的内部（私有）IP 地址。</block>
-  <block id="9bf928433eca6445ba8c673bbd9a593f" category="paragraph">要使用NetApp Backup and Recovery的“搜索和恢复”功能，您需要在控制台代理的角色中拥有特定权限，以便它可以访问 Google Cloud BigQuery 服务。查看以下权限，如果需要修改策略，请按照以下步骤操作。</block>
   <block id="ffbf3706aaca917bb444c0e043b76242" category="list-text">在为集群激活NetApp Backup and Recovery之前，您需要订阅 Google 提供的即用即付 (PAYGO) 控制台市场，或者从NetApp购买并激活NetApp Backup and Recovery BYOL 许可证。这些许可证适用于您的帐户，可以在多个系统中使用。</block>
   <block id="790d26489c45997a21657e1032ef8a80" category="inline-link">Google Marketplace 提供的NetApp Console</block>
   <block id="567eebb2c8dcb84a58c141c34281c85c" category="list-text">对于NetApp Backup and Recovery PAYGO 许可，您需要订阅<block ref="fc23619b3d94dc329159dcc3a978d6af" category="inline-link-rx"></block>。  NetApp Backup and Recovery的计费通过此订阅完成。</block>
-  <block id="a6dcd23c3ac238175abaf161ac1ebec0" category="list-text">您需要向 Google 订阅用于存储备份的对象存储空间。</block>
   <block id="ad6104adc661a5f0a3b5810ddf2ab7de" category="paragraph">您可以从本地系统创建备份到所有地区的 Google Cloud Storage。您在设置服务时指定存储备份的区域。</block>
   <block id="3ef411ac53cdbf757b909d3733a52078" category="list-text">ONTAP集群通过端口 443 启动从集群间 LIF 到 Google Cloud Storage 的 HTTPS 连接，以进行备份和还原操作。</block>
   <block id="12b49f489ea72468724070c09fc7f45d" category="list-text">ONTAP需要从控制台代理到集群管理 LIF 的入站连接。控制台代理可以驻留在 Google Cloud Platform VPC 中。</block>
@@ -2617,7 +2605,6 @@
   <block id="9bb2a93d78300596cc163d7db6b3b9df" category="list-text">必须将特定的 Google BigQuery 权限添加到为NetApp Console提供权限的用户角色。<block ref="9c7ade8ea91ab46bd1070a55533599e2" category="inline-link-macro-rx"></block>。</block>
   <block id="8135b39070095e44ab3dd987121eb987" category="paragraph">如果您已经使用NetApp Backup and Recovery以及您过去配置的控制台代理，则现在需要将 BigQuery 权限添加到控制台用户角色。它们是搜索和恢复所必需的。</block>
   <block id="6f09a8c8e8b4f8b3acf1f96e43dca354" category="list-text">StorageGRID和ONTAP S3 要求：</block>
-  <block id="2372538267040a6e644c149e870e7242" category="paragraph">根据您的配置，有两种方法可以实现“搜索和还原”：</block>
   <block id="af3ebce56fa0a5a35a7cf28c6a856df6" category="list-text">如果您的帐户中没有云提供商凭据，则索引目录信息将存储在控制台代理上。</block>
   <block id="f92649b1217dc96d6552e63d3b09c966" category="paragraph">有关索引目录 v2 的信息，请参阅下面有关如何启用索引目录的部分。</block>
   <block id="a012283ea8d95b01145d9cf40ed732a2" category="list-text">如果您在私人（暗）站点中使用控制台代理，则索引目录信息将存储在控制台代理上（需要控制台代理版本 3.9.25 或更高版本）。</block>
@@ -2643,7 +2630,6 @@
   <block id="4300f04b3b246dc89c6ca5cb70a34ae8" category="list-text">如果至少有一个系统已被索引，请在“搜索和恢复”下的“恢复仪表板”上选择“索引设置”。</block>
   <block id="171864fee506c24e95b7adac40adf8f2" category="list-text">为系统选择*启用索引*。</block>
   <block id="d2495309d4c9f49400b1ac11f74d0726" category="paragraph">在所有服务都配置完毕并且索引目录被激活后，系统将显示为“活动”状态。</block>
-  <block id="ff16636545f34f569480118350496efa" category="paragraph">根据系统中卷的大小以及所有 3 个备份位置的备份文件数量，初始索引过程可能需要长达一个小时。此后，它会每小时透明地更新，并进行增量更改以保持最新状态。</block>
   <block id="2a35c64a629740823e349ab7d8194529" category="section-title">使用“搜索和还原”功能还原卷、文件夹和文件</block>
   <block id="7c6af367e4bdf86dd3785aace1789c9e" category="inline-xref">为您的系统启用索引</block>
   <block id="de3d19c77cb360691c924a85eb9b5af2" category="list-text">从“搜索和恢复”部分，选择“搜索和恢复”。</block>
@@ -2849,7 +2835,6 @@
   <block id="d695edb19e936217c197c4df1f739de8" category="section-title">为ONTAP和StorageGRID创建证书</block>
   <block id="017050da36669c0fe1d6ef36a222f1fb" category="paragraph">如果您需要为ONTAP和StorageGRID启用证书，则配置文件如下所示：</block>
   <block id="956f7db1760826e0d78fce0504e6bc36" category="paragraph">ONTAP和StorageGRID的配置文件</block>
-  <block id="6787850a4ea9b3a4dba07fdb711fb596" category="summary">了解NetApp Backup and Recovery的新功能。</block>
   <block id="441af08fd33d210b079342896edf5070" category="doc">NetApp Backup and Recovery的新功能</block>
   <block id="b3f4950f8261377915f43d28700ec58c" category="paragraph">此NetApp Backup and Recovery版本包括以下更新。</block>
   <block id="bef219d35a4468480b0ce759221cdceb" category="sidebar">NetApp Backup and Recovery文档</block>
@@ -2987,7 +2972,6 @@
   <block id="9c01aed76561204d094a863f38d38ad2" category="paragraph">显示卷的详细信息，您可以选择*快照*、*复制*或*备份*来查看该卷的所有备份文件的列表。默认情况下，会显示可用的快照。</block>
   <block id="d525060e9ad215c3aa2a00862d266e25" category="list-text">*将现有快照导出到对象存储作为备份副本*：如果此系统中存在与您刚刚为此系统选择的备份计划标签（例如，每日、每周等）匹配的卷的本地快照，则会显示此附加提示。选中此框可将所有历史快照复制到对象存储作为备份文件，以确保对您的卷进行最全面的保护。</block>
   <block id="7c5de50c41f0a8634817597808c6df4b" category="paragraph">NetApp Backup and Recovery开始对您的卷进行初始备份。复制卷和备份文件的基线传输包括主存储系统数据的完整副本。后续传输包含快照中所含主数据的差异副本。</block>
-  <block id="d35a77cfe575d13394b221b746fe1f0b" category="paragraph">在为集群激活NetApp Backup and Recovery之前，您需要从NetApp购买并激活NetApp Backup and Recovery BYOL 许可证。该许可证用于备份和恢复对象存储 - 创建快照或复制卷不需要许可证。此许可证适用于该帐户，可跨多个系统使用。</block>
   <block id="4ae0ae424ac8104b3b6379720f5d11c7" category="list-text">*本地快照*：创建本地快照。</block>
   <block id="3a4f7228272f3d796e47dc3105df1408" category="paragraph">NetApp Backup and Recovery开始对您的卷进行初始备份。复制卷和备份文件的基线传输包括源数据的完整副本。后续传输包含快照中包含的主存储数据的差异副本。</block>
   <block id="33b4029bcdc81d3d05791f1403584ca0" category="paragraph">您可以创建策略来管理对象存储的快照、复制和备份：</block>
@@ -3025,7 +3009,6 @@
   <block id="67e93e04234f9801960d3d563faf4619" category="list-title">启用索引的步骤</block>
   <block id="7c8150e957629e4f178e1453b244de4e" category="paragraph">NetApp Backup and Recovery提供免费试用，允许您在限定时间内无需许可证密钥即可使用。</block>
   <block id="38791ac6dfcab3a4a150d9b40eb83c4b" category="paragraph">您可以从三种授权选项中进行选择：</block>
-  <block id="24a3699faa66664ca496b9a5bd124662" category="list-text">*自带许可证 (BYOL)*：从NetApp购买基于期限（1 年、2 年或 3 年）和容量（以 1-TiB 为增量）的许可证。在NetApp Console中输入提供的序列号进行激活。该许可证涵盖您组织中的所有源系统。当期限或容量达到限制时，需要续约。</block>
   <block id="248848332301b53df791d76f885827be" category="inline-link">使用NetApp Backup and Recovery按需付费订阅</block>
   <block id="56a16935ca4475c6ad8f6940bbbaa577" category="list-text">*云备份*：备份Cloud Volumes ONTAP和本地ONTAP数据。</block>
   <block id="5051cac88a3b9ad2e2baad101b5e4862" category="list-text">*CVO 专业版*：捆绑了Cloud Volumes ONTAP和NetApp Backup and Recovery， Cloud Volumes ONTAP卷可进行无限备份（备份容量不计入许可证）。</block>
@@ -3058,7 +3041,6 @@
   <block id="a8c20c3f2c501cda4b216ab5d3a59157" category="list-text"><block ref="f9cc88ea2514d9b9242d31770690af88" category="inline-link-macro-rx"></block></block>
   <block id="5e763606a0239729deac991a560d57c0" category="list-text"><block ref="34e43cfade3963995cc048abf44b0989" category="inline-link-macro-rx"></block></block>
   <block id="b72cbffce68718636e4f9c2f1c2a8173" category="list-text"><block ref="f0a1a1822bca6dd563c941cbc831d447" category="inline-link-macro-rx"></block></block>
-  <block id="4db9a239be0f58f8e4742665ad2371e2" category="paragraph">启用搜索和恢复功能前，请确保您的环境满足以下要求：</block>
   <block id="d0320c3b870d5944eb8c31ee83638872" category="paragraph">以下是使用传统索引时搜索和恢复功能的要求：</block>
   <block id="9078cbf758e0949f0dca426e9aa6c0ce" category="list-text">使用NetApp NFS 卷</block>
   <block id="063090df0880212c0ba8eec878096a21" category="doc">VMware 工作负载预览增强功能</block>
@@ -3111,7 +3093,6 @@
   <block id="28a03a8c8c98d85d8de8ad54702a82fa" category="list-text">从复制的工作负载恢复时，您可以将工作负载恢复到原始的本地ONTAP系统，也可以恢复到不同的本地ONTAP系统。</block>
   <block id="7580e90069a8f15fc27aabfe1ca9e800" category="list-text">在出现的菜单中，选择“恢复虚拟机”。</block>
   <block id="17f7a448c0fdbce6c9a45d289bcf9e83" category="list-text">*数据存储*：从下拉列表中，选择要将快照还原到的数据存储的名称。</block>
-  <block id="92ef4bdfd24483ff1f89cbc83ac91ce5" category="list-text">您可以将虚拟机恢复到与备份完全相同的位置或其他位置。</block>
   <block id="8e357ee9c7f7033fb2069bec01bfa7b5" category="paragraph">备份生命周期作业跟踪所有已删除或正在排队等待删除的快照。从ONTAP 9.13 开始，您可以在“作业监控”页面上查看所有名为“保留”的作业类型。</block>
   <block id="192bfa3d569dc6662018c9e874cd07e8" category="paragraph">“保留”作业类型捕获在受NetApp Backup and Recovery保护的卷上启动的所有快照删除作业。</block>
   <block id="81f2ef03318777ac36a4a73237288610" category="paragraph">通知中心会显示大量的快照、复制、云备份和恢复事件，但只有某些事件会触发电子邮件警报：</block>
@@ -3548,7 +3529,6 @@
   <block id="3573adc4fce66bc7bb13c8f35b9d7e90" category="list-text">如果需要，请更改与保护组关联的策略。</block>
   <block id="1d30989467a5dda6a77c2158034a190b" category="paragraph">KVM 工作负载支持现已在 NetApp Backup and Recovery 中正式提供（GA）。</block>
   <block id="403eb7104337d3b7cb0c9cbd6a28b588" category="section-title">一般可用性 (GA) 中支持的 Kubernetes 工作负载</block>
-  <block id="3103a41775992118299ff5a989897ac4" category="paragraph">不支持以下操作：</block>
   <block id="6a4470b3ca7a52803928f40d397b0521" category="list-text">*KVM 工作负载*：</block>
   <block id="c4d36d8f4f3b72c9d5cac59995049781" category="list-text">*Hyper-V 工作负载*：</block>
   <block id="b6178e1ff85723d95932c36399cc61c2" category="list-text">*Kubernetes 工作负载*：</block>
@@ -3877,7 +3857,6 @@
   <block id="3e843348ced3f9e4c35fbe2e1319ecf5" category="paragraph"><block ref="b167760d93d5326c0be83a7248a528cb" prefix="" category="inline-code"></block></block>
   <block id="18925d044201253060ba6dfa01ea5700" category="paragraph">如果使用的 IPspace 不同于"Default"，则可能需要创建静态路由才能访问对象存储。</block>
   <block id="fb7c7bf4cc7539dceb5fac958b277143" category="list-text">如果使用的 IPspace 与默认 IPspace 不同，则可能需要创建静态路由才能访问对象存储。</block>
-  <block id="2947f85112e3c257c3ac83e6fbdafb4e" category="list-text">如果使用的 IPspace 不同于 Default，则可能需要创建静态路由才能访问对象存储。</block>
   <block id="fcfda8ebf2d138d3fcac111b9373c707" category="paragraph">要使用归档存储，需要管理节点 IP 访问。</block>
   <block id="432eebe4a7604b59dce3cc920c1188ae" category="list-text">您的集群必须运行 ONTAP 9.11.1 或更高版本</block>
   <block id="39e9a2df2a2b2ec0f86c3e48b198f446" category="list-text">您的集群必须运行 ONTAP 9.12.1 或更高版本</block>
@@ -4167,12 +4146,10 @@
   <block id="b263d5ca79e3126d53a51eb3fd03ecac" category="list-title">NetApp ONTAP 配置要求</block>
   <block id="b7d0815f0ec0cd041cfc786c3cfad8b3" category="list-text">需要最低 ONTAP 版本 9.17.1。</block>
   <block id="9e3bfb50997093a7d84dc23aa0af7c64" category="section-title">支持的操作</block>
-  <block id="9a6bb04c2b277b55faab469f2d04692b" category="paragraph">以下是备份到 S3 兼容存储时支持的操作：</block>
   <block id="1588002f4465aee8a1e35fc95dbebabd" category="list-text">将崩溃一致性和应用一致性快照从本地 ONTAP 备份到第三方 S3 兼容对象存储</block>
   <block id="00de0e91b8bfb37d4831f3333b8df9fa" category="list-text">核心数据保护工作流：备份、还原和备份删除</block>
   <block id="21e1cea657da329388848ff59f3eea5d" category="list-text">NetApp 支持接受和分类涉及第三方 S3 兼容对象存储的所有支持请求</block>
   <block id="a368c9277e64abd2f91bd6fdc8cafbda" category="section-title">不支持的功能和配置</block>
-  <block id="ad8f08e5de0a588e08fde1c710915292" category="paragraph">备份到 S3 兼容存储时不支持以下功能和配置：</block>
   <block id="14c4b12c16f639eb6666730b4697ce83" category="list-text">不支持自带存储桶 (BYOB)</block>
   <block id="8aece3bac78e537459c41a699e7accbf" category="list-text">备份策略中的 DataLock 启用不受支持</block>
   <block id="ad5d6d9517bd22f4e85d3889ae15dfbc" category="list-text">备份策略中不支持启用存档模式</block>
@@ -4180,7 +4157,6 @@
   <block id="f24ed73a450b9830eed5bd72f8f99e5d" category="list-text">不支持 MetroCluster 配置</block>
   <block id="9190a06f227ac08e35f52b77ca071df6" category="list-text">不支持基于云的 ONTAP 环境—仅支持本地 ONTAP</block>
   <block id="b22e25eb401508f6e5d8658dc96e1743" category="section-title">注意事项</block>
-  <block id="fa7023792107a645d43e3fe6b861b948" category="paragraph">备份到 S3 兼容存储时，请记住以下几点：</block>
   <block id="0d73a47a2cdaa77e5fe1479284fcc8ba" category="list-text">*性能无法保证*：NetApp 产品对 S3 API 延迟和 IOPS 敏感。第三方对象存储必须提供 AWS S3 等效延迟和 IOPS，以实现可比性能。NetApp 不对对象存储性能进行故障排除。</block>
   <block id="4ac196401fdad84265362b1b0e047ea0" category="list-text">*对数据损坏或丢失不承担任何责任*：NetApp 对第三方 S3 对象存储问题导致的数据丢失或服务停机不承担任何责任。</block>
   <block id="f8e460b636103f574efa0d2b39500fdc" category="list-text">*有限功能支持*：第三方 S3 兼容目标支持的功能集是本机目标（AWS S3、Azure Blob、GCP、ONTAP S3、StorageGRID）可用功能的子集。</block>
@@ -4248,7 +4224,6 @@
   <block id="2b33678c8eba4dacaa294cad350a79f8" category="list-text">刷新 vCenter 服务器，以便检索其当前时区。</block>
   <block id="9044dfb75ff38841e5c3112d327e52cf" category="admonition">Verda GitHub 存储库中的脚本按原样提供，不受 NetApp 的官方支持。只有 Trident Protect 和 Backup and Recovery 中的执行挂钩框架才受 NetApp 的官方支持。</block>
   <block id="ea5b48c7d3f8b0a9e0a12672ffc2b29a" category="list-text">选择工作负载行项目的*View*以查看 Kubernetes 资源。</block>
-  <block id="a7ffc4809e4a33a20f30769fc3e62703" category="list-text">S3 兼容存储（仅限 ONTAP Volumes 工作负载）</block>
   <block id="7229e78ecf33d07a5618d54695f22e2b" category="list-text">Microsoft Azure Blob Storage</block>
   <block id="746c4e9758e4e986d2c5f289c1d7e4ed" category="list-text">已使用 Wasabi 对象存储进行测试和验证；客户还报告了使用 MinIO 和 IBM Cloud Object Storage 的成功部署</block>
   <block id="6e61da6259c2e5766003325feb7a477a" category="list-text">在选择要保护的源卷时，只能选择具有匹配 SnapLock 设置的卷。您选择的卷必须全部启用 SnapLock 功能，或者全部禁用 SnapLock 功能。</block>
@@ -4304,8 +4279,6 @@
   <block id="c67660fa166ae58260874bbf6f9c5e4a" category="list-text">*预览对气隙资源的支持*：如果在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，您可以发现、保护和还原气隙 Kubernetes 资源。此功能在此版本中处于预览状态。</block>
   <block id="d1c241263c19a21db56b6d9aaeb83ca1" category="paragraph">在此版本中，ONTAP Volumes 工作负载引入了以下增强功能：</block>
   <block id="3c8fad259371a43b707a7a3c64b147f6" category="list-text">*在不激活 Backup and Recovery 的情况下发现 ONTAP 系统和卷*：您现在可以在不激活 Backup and Recovery 的情况下发现系统和卷。</block>
-  <block id="2c6cc6886b730f35083997c1321dcc78" category="list-text">在适用于 NetApp Console 本地部署的 Backup and Recovery 预览版本中，仅 ONTAP S3 和 StorageGRID 目标支持备份到对象存储。此预览版本不支持备份归档。</block>
-  <block id="5c09edc1ed9afb140af2607f91da29e1" category="section-title">NetApp Console 本地部署限制的 Backup and Recovery 预览版</block>
   <block id="32e1c572f7e144c1646e5a596a5a1451" category="admonition">NetApp Console 使用项目来组织文件夹中的资源，而 NetApp Console 本地部署将项目称为舰队。</block>
   <block id="c9f1fbd3541e041c7aefce17e569d706" category="list-text">请选择一种安装类型，以查看在 Kubernetes 集群上安装 Trident Protect 的说明：</block>
   <block id="c81c81c33dcdd7c4d24b501795cfae12" category="open-title">已连接发现</block>
@@ -4365,7 +4338,6 @@
   <block id="232ad6d71a356fe268501304d4498151" category="section-title">准备在 NetApp Console 本地部署上使用备份和恢复</block>
   <block id="0ba77f30bb461b885a18b790dc1c7fed" category="paragraph">要准备在 NetApp Console 本地部署上使用 NetApp Backup and Recovery，您必须：</block>
   <block id="5fb18472c65b22e6aed72da32e038aec" category="list-text">完成初始 NetApp Console 本地部署设置</block>
-  <block id="1a990df39107b1e639f4fd55a4b39ac5" category="list-text">注册预览版注册</block>
   <block id="568f1f6b8bbc4b5eee65743da6e30afb" category="list-text">授予用户对资源的访问权限</block>
   <block id="5d65636e37c16188531efc5248b04ea4" category="paragraph">您需要 NetApp Console 本地部署中的组织管理员或超级管理员角色才能完成此准备工作。</block>
   <block id="ac2d7625e323010740bb75ef56225b3d" category="inline-link">了解 NetApp Console 本地部署</block>
@@ -4373,10 +4345,6 @@
   <block id="df25e49020c58ef73da6befa0eb72dd2" category="paragraph">如果您尚未完成 NetApp Console 本地部署的初始设置，请完成初始设置。完成初始设置包括添加数据服务（包括 Backup and Recovery）的许可证。</block>
   <block id="6c67e4958bd3ecc4ebc2486fe40c9fb6" category="inline-link">开始使用 NetApp Console 本地部署</block>
   <block id="2c6df80c002181573883566420c83445" category="paragraph"><block ref="2c6df80c002181573883566420c83445" category="inline-link-rx"></block></block>
-  <block id="33dff0ff51e9773f32a9999496de90ea" category="section-title">注册 NetApp Backup and Recovery 预览版注册</block>
-  <block id="1081e691742befdfc0131302b893d29c" category="paragraph">注册 NetApp Console 本地部署的 NetApp Backup and Recovery 预览：</block>
-  <block id="29baeb7c31a3e708d97805f86fcb505a" category="inline-link">填写预览登记表</block>
-  <block id="4d405e082b9036b99ea8ef4d4c6b3cae" category="paragraph"><block ref="570de0e604bd7f8002cc6704e0146ea7" category="inline-link-rx"></block></block>
   <block id="a3b49aeb70a4060b1c36c4a694debc5c" category="inline-link">在 NetApp Console 本地部署中添加存储</block>
   <block id="5867ad8a560196a64df2278876df70c2" category="paragraph"><block ref="fd61760e9709a64e2426151a909b6045" category="inline-link-macro-rx"></block>。</block>
   <block id="83524f1d1d58a585ea5008790d8e85cf" category="paragraph">了解身份和访问管理，然后使用执行任务所需的适当权限配置用户。</block>
@@ -4567,22 +4535,16 @@
   <block id="c234b1583acaea4fed0749d70c41d549" category="listing-title">监控，直至&lt;code&gt;状态&lt;/code&gt;为&lt;code&gt;COMPLETED&lt;/code&gt;：</block>
   <block id="6dee314e5a8212befbbb5550bcd8c82f" category="paragraph">查看 NetApp Backup and Recovery 中 Hyper-V 工作负载的当前限制和不支持的操作。</block>
   <block id="38ac42adbbba8d3dccfd49459843843b" category="paragraph">查看 NetApp Backup and Recovery 中 Kubernetes 工作负载的当前限制和解决方法。</block>
-  <block id="c5e627d3d20d62858bf75231e8a6b069" category="section-title">NetApp Console 本地部署的 Backup and Recovery 预览版限制</block>
   <block id="e5d90e82b6c24e7b1bf837dd1bcb3d30" category="paragraph">如果将应用程序的保护策略更改为使用其他存储区或辅助复制目标，则保护可能会失败。</block>
   <block id="bc6179de7a8daf3527ebf9b0cb22813f" category="paragraph">*解决方法*：删除应用程序并重新添加。</block>
   <block id="ff153db4f04eca4f7c9d23cbf24832ca" category="paragraph">如果创建 3-2-1 保护策略，将对象存储备份与复制到辅助存储分开安排，则保护可能会挂起。</block>
   <block id="d3b7bd6b9f8e43ffaeabd7657a2f3cbf" category="paragraph">*Workaround*：删除应用程序并重新添加，然后使用不同的保护策略对其进行保护。</block>
   <block id="3ef0d14dd5ba3893ba5ae4cc69c94cc1" category="paragraph">查看 NetApp Backup and Recovery 中 KVM 工作负载的当前限制。</block>
-  <block id="798ac9b16d850b63c695a19211c095a2" category="paragraph">以下不受支持的操作和配置适用于 NetApp Backup and Recovery 中的 KVM 工作负载：</block>
-  <block id="8acb5e0d0dc309e88b026f4f7f1e2d6e" category="paragraph">当您将 KVM 工作负载与 NetApp Backup and Recovery 一起使用时，请注意以下几点。</block>
   <block id="789a2f873b0793ecf5e90a772caa8f5a" category="list-text">如果 QEMU Guest Agent 未在受保护的虚拟机中运行，则备份可能会失败。要避免此问题，请确保在启动备份之前，<block ref="c17d9742912ea08e0cfecda90a08c954" prefix=" " category="inline-code"></block>守护程序正在虚拟机上运行。</block>
   <block id="b75d58390eb409a382b3ead59bb76e1b" category="paragraph">查看 NetApp Backup and Recovery 中 Oracle 数据库工作负载的当前限制和不支持的操作。</block>
   <block id="ec144d60491c9b7494b24fab22346ba5" category="paragraph">NetApp Backup and Recovery 预览版中的 Oracle 数据库工作负载不支持以下操作：</block>
   <block id="1e59d3c74d22d3e5d64384e705814972" category="list-text">脱机备份</block>
   <block id="c728b6398b0adc1c246c74777c851609" category="doc">VMware 工作负载在 NetApp Backup and Recovery 中的已知限制</block>
-  <block id="8ac8c02c11eaa1d9959766cce1976a17" category="paragraph">在使用适用于 VMware 工作负载的 NetApp Backup and Recovery 之前，请查看这些限制。</block>
-  <block id="110a38fe4e1b5c163030972dc1e6fcb1" category="paragraph">NetApp Backup and Recovery 不支持对 VMware 工作负载执行以下操作：</block>
-  <block id="6fe822c21d3327b6f8a50b4706d29750" category="paragraph">在使用 NetApp Backup and Recovery 处理 SQL Server 工作负载之前，请查看这些限制。</block>
   <block id="ec7b6aa75e20b6c1f98b90eaa91956dd" category="paragraph">不能将使用相同计划层（例如，按小时、按天或按周）的多个策略分配给资源。NetApp Backup and Recovery 不会从 SnapCenter 导入这些资源。</block>
   <block id="790e45bee6b9b2722c8890f6609e65dc" category="paragraph">如果 SnapCenter 策略在天和月间隔内重复，NetApp Backup and Recovery 将不会导入该策略。</block>
   <block id="9d7c966e226b2e5b8c254f831350fd73" category="paragraph">例如，您不能将每日策略（间隔为 7 天或更短，或超过 7 天）附加到资源，也不能将每月策略附加到同一资源。</block>
@@ -4740,8 +4702,6 @@
   <block id="8a71a8b10a9a32997f519e79e760688c" category="paragraph">在进行系统更改之前，请使用按需备份来保护您的数据。</block>
   <block id="6c7f786a585215a0972dba032e54e883" category="list-text">选择*保护组*、*数据存储区*或*虚拟机*选项卡。</block>
   <block id="d112fdc953015b9428df6fb4b0d292e2" category="list-text">选择要备份的保护组或虚拟机。</block>
-  <block id="95be69974cb6ceeee9b82d51d01ea71b" category="doc">通过 NetApp Backup and Recovery 保护 Hyper-V 工作负载</block>
-  <block id="2ffb298144dea264e23cf17896e69764" category="paragraph">您可以将 Hyper-V 工作负载备份到 Amazon S3 或 StorageGRID，并将其还原到本地 Hyper-V 主机。</block>
   <block id="1d7d9d286a1119ddef4be36aa4acd70a" category="list-text">现场副本可帮助您快速还原数据，如果现场副本受损，您可以使用非现场副本。</block>
   <block id="81d5467da5a0a78bc785f60e25a7e9ab" category="paragraph">添加 Hyper-V 主机并发现资源时，NetApp Backup and Recovery 会在每个 Hyper-V 主机上安装 NetApp Hyper-V 插件和 NetApp SnapCenter Windows FileSystem 插件，以帮助管理和保护虚拟机。</block>
   <block id="0fd6babba68d2fd4448e2638ab09f251" category="paragraph">创建保护组以共同保护相关 Hyper-V 虚拟机，并在 NetApp Backup and Recovery 中管理其备份操作。</block>
@@ -4779,7 +4739,6 @@
   <block id="6fb77b3a96aeb26b1b213a3ee9f43489" category="doc">使用 NetApp Backup and Recovery 的 KVM 保护工作流</block>
   <block id="4c15fb9f539297abd9ea7ba6f1dd828e" category="paragraph">使用 NetApp Backup and Recovery 保护您的托管 KVM 虚拟机和存储池。该服务提供快速、节省空间、崩溃一致性和虚拟机一致性的备份和还原操作。</block>
   <block id="804ab46b786355e6ef77bb380bb9ef5b" category="paragraph">您的 KVM 主机和虚拟机必须由 Apache CloudStack 等平台进行管理，然后才能通过 NetApp Backup and Recovery 对其进行保护。</block>
-  <block id="cf624f445f5139e603793f5a607cba50" category="list-text">使用不同的介质类型有助于在某种类型发生故障时进行恢复。</block>
   <block id="6a4312949d972ebb1ee14e7a69b92e9f" category="paragraph">您可以使用 NetApp Backup and Recovery 为 KVM 工作负载执行以下任务：</block>
   <block id="46db08abf554ebd12bcca03685205f9f" category="paragraph">创建和管理保护组，以便可以一起备份相关的 KVM 虚拟机和存储池。</block>
   <block id="b08729fd9df8ccd245408059c34e83d3" category="paragraph">将要保护的虚拟机和存储池分组到一个保护组中。</block>
@@ -5052,7 +5011,6 @@
   <block id="9dcb610eb7fc1df99b44186a98fc4b5e" category="paragraph">使用还原选项还原 VMware 工作负载。您可以按名称或使用过滤器搜索快照。</block>
   <block id="d2c13a5475419a2bdefba9441d23d69e" category="paragraph">恢复到原始位置时，无法更改目标 vCenter、ESXi 主机、数据存储区或 VM 的名称。还原操作将覆盖原始 VM。</block>
   <block id="a458030d19e46f0a0116b661602e322c" category="list-text">*虚拟机名称*：输入要恢复快照的虚拟机的名称。如果名称与数据存储区中已存在的虚拟机匹配，则 NetApp Backup and Recovery 会通过附加当前时间戳使名称唯一。</block>
-  <block id="0211e2d732bb838737c6766f16eba00d" category="paragraph">所有 ONTAP 系统都内置了对备份和恢复的支持，因此无需额外的硬件或媒体网关。这使得备份操作简单且经济高效。NetApp Console 简化了任何备份策略的实施，包括全方位的 3-2-1 备份变体，无需多个资源管理员或专业人员。</block>
   <block id="44fda381215ef5661f32dc1e699061e5" category="list-text">在 Azure 中，NetApp Console 使用具有 Blob 容器存储帐户的新资源组或现有资源组。Console<block ref="a7068b8d2b60241ce77a1051f3a66ed5" category="inline-link-rx"></block>（默认情况下）。</block>
   <block id="d41d1b7af0b8dc5788dd05c499e6f2b1" category="section-title">NetApp 备份和恢复条款</block>
   <block id="2e9b961b339a75ec4a5e5ef4d6bed819" category="section-title">确保满足 SnapCenter 插件的主机要求</block>
@@ -5648,7 +5606,6 @@
   <block id="74fbbc0e09dfc08bd2ae9fa2fa257555" category="list-text">确保为用于发现 ONTAP 系统的 ONTAP 用户启用 AMQP 应用程序作为<block ref="dc647eb65e6711e155375218212b3964" prefix=" " category="inline-code"></block>登录方法。这使得计划的备份作业能够显示在 Job Monitor 中。有关用户管理说明，请参阅<block ref="08349f0e2e31cf6e59517a8789874b25" category="inline-link-rx"></block>。</block>
   <block id="2a6990e4544c8a19dcf0e20cd83f5c68" category="paragraph">某些 ONTAP 功能需要特定的 ONTAP 版本：</block>
   <block id="b81cecd98ea4b4f80df7b99bd8f7480e" category="paragraph">*Oracle Data Guard 支持*：NetApp Backup and Recovery 现在支持使用保护组来保护使用 Oracle Data Guard 实现高可用性的主数据库和备用数据库。</block>
-  <block id="a1f64a2f11ad0edebf465c430dceffb3" category="list-text">NetApp Backup and Recovery 当前不支持保护托管在 FlexGroup 卷上的 Hyper-V LUN。</block>
   <block id="2ff849b2bfb227ca5861a726eac745c4" category="list-text">无法使用来自多个 Hyper-V 主机的虚拟机创建资源组。</block>
   <block id="d4877862cff89c6cc177b4a6402a008d" category="paragraph">Oracle 数据库主机显示在“清单”页面的工作负载列表中。</block>
   <block id="0b988f352bf3178a56bb9dbb7aa6f591" category="section-title">查看 Oracle 数据库清单</block>
@@ -5868,7 +5825,6 @@
   <block id="bc6d0492c51401fb2dbf19ed1efdf743" category="cell">云凭据管理</block>
   <block id="a37f9043116c528dc094be8481838512" category="cell">发现和配置</block>
   <block id="92c0342f0088c494151781581cdebf28" category="sidebar">创建和管理报告</block>
-  <block id="bc5bcedf77e0acce66a279cb724dbd32" category="summary">NetApp Backup and Recovery 支持跨一系列源系统、辅助系统和对象存储目标备份和恢复数据。</block>
   <block id="c90a5bc7bdea22a409b45cfcf459d7b3" category="doc">NetApp Backup and Recovery 中支持的备份和还原目标</block>
   <block id="e1fa663563aa2eaa5720a18bc3040672" category="paragraph">查看 NetApp Backup and Recovery 在跨工作负载的备份和恢复操作中所支持的源系统、辅助系统和对象存储目标。</block>
   <block id="a2664c8fe75ba35451cda6d3d76c3887" category="paragraph">NetApp Backup and Recovery 使您能够将数据从以下源系统备份到公有云和私有云提供商中的以下辅助系统和对象存储。快照驻留在源系统上。</block>
@@ -5879,7 +5835,6 @@
   <block id="9765ad2ecfd61a46ff868e7596bf496d" category="cell">备份位置（对象存储）</block>
   <block id="989d412f8649103b82711fd2a6496fb7" category="cell">从对象存储还原时的目标系统（备份）</block>
   <block id="a7ddc86f51fb1ec04d01ddbf0495d81b" category="cell">从二级系统还原时的目标系统（复制）</block>
-  <block id="5b60dfac2d8db5a3a94b2b467544d041" category="cell">S3 兼容对象存储（仅限 ONTAP 卷）</block>
   <block id="539cc010bb759ffe50564a29f6fbef9c" category="list-text">从 Cloud Volumes ONTAP （复制）的恢复只能恢复到 Cloud Volumes ONTAP。但是，AWS 中的 Cloud Volumes ONTAP 也支持恢复到 Amazon FSx for NetApp ONTAP。</block>
   <block id="51ae9820c23af6e8cd2cff960227905e" category="list-text">从本地 ONTAP（复制）的还原只能还原到本地 ONTAP。</block>
   <block id="626e006ac8db6b446207138d5cf010ce" category="list-text">从第一方 Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes（复制）的还原只能对各自的第一方系统进行。</block>
@@ -5888,7 +5843,6 @@
   <block id="02b9e49eaf4bb33c44ac78f611508983" category="list-text">请参阅 <block ref="8a2e9895a1e6d62dcba998de2a0437b9" category="inline-link-macro-rx"></block>。</block>
   <block id="2c5bb5704ae86803ccb12c75db519684" category="list-text">如果您计划在恢复卷数据的过程中扫描备份文件中的勒索软件（如果您为云备份启用了 DataLock 和勒索软件保护），则您还需要向云提供商支付额外费用。</block>
   <block id="365539ae3de2669e3c6cab548aad4d26" category="list-text">*随用随付（PAYGO）*：通过云提供商的市场订阅，并按每月计费的每 GiB 备份数据付费。无需预先付款。首次注册即可免费试用 30 天。有关详细信息，请参阅<block ref="8edaf8cd3966d935673fb34ac864f172" category="inline-link-rx"></block>。</block>
-  <block id="8d6692eb9790529eb1ce2fbbddff6c35" category="list-text">*基于期限的合同*：通过 AWS 和 Azure 市场提供，期限为 6 个月或按年递增。有两种年度合同可供选择：</block>
   <block id="59f6f208376adf1bce2f536112cf63ef" category="list-text">在 Google Cloud 中，控制台为 Google Cloud 存储桶使用具有存储帐户的新项目或现有项目。</block>
   <block id="80943c1097ace1bb4d5af4689cf9afcf" category="admonition">如果直接从云提供商环境中管理或更改云备份文件，则可能会损坏文件并导致不支持的配置。</block>
   <block id="9c6ba850dbc3d9fcb476c9a213b67c23" category="inline-link-macro">使用 NetApp Backup and Recovery 保护 ONTAP 卷工作负载</block>
@@ -5950,8 +5904,6 @@
   <block id="84618cfc7eb2bbb4efbbd7209a02b83b" category="list-text"><block ref="84618cfc7eb2bbb4efbbd7209a02b83b" category="inline-link-macro-rx"></block></block>
   <block id="37f041132ba68784c19dbe8a3c6a5d54" category="list-text"><block ref="37f041132ba68784c19dbe8a3c6a5d54" category="inline-link-macro-rx"></block></block>
   <block id="dbc0ac8fb1f3ed243ea3e89e9cfc4781" category="sidebar">支持的备份和还原目标</block>
-  <block id="e92c60b9dce59b8a708c12a44c8cd00c" category="list-text">当前不支持将 Oracle Data Guard 配置中当前处于备用状态的数据库还原到原始位置。请改为将其还原到其他位置。</block>
-  <block id="d0ea0d089a51f4912e025340deac9c94" category="list-text">不支持使用 RAC 的 Oracle Data Guard 配置和 Oracle Active Data Guard 配置。</block>
   <block id="8ead40bfdf058563a49a6088340c0a5e" category="admonition">如果您的数据库处于 Oracle Data Guard 配置中，请将主主机和备用主机添加为单独的主机。</block>
   <block id="cb3202cc77d4d07b32f7413c59f5764b" category="paragraph">您可以使用此视图查看详细信息，例如每个主机名、每个主机托管的数据库数量、部署模型（例如集群、Data Guard 或独立）以及其他信息。</block>
   <block id="024c370a5e2df8680dde3adb456bc63b" category="paragraph">Oracle Data Guard 数据库标记为 *Data Guard Primary* 或 *Data Guard Standby*。默认情况下，备用数据库是隐藏的。要显示它们，请在 *Type* 筛选器中选择 *Data Guard Standby*。每个 Oracle Data Guard 数据库名称都显示为 Oracle SID，后跟括号中的数据库名称，例如，<block ref="6a829caf0294d3176c613fc594dbcc91" prefix=" " category="inline-code"></block>。</block>
@@ -6045,8 +5997,6 @@
   <block id="af5b92864ee19a6046f44a4dcbeff412" category="summary">为 NetApp Backup and Recovery 设置备份目标并配置 S3 权限。</block>
   <block id="5b0f91c8c1044fb8beeec5b242cbb8f4" category="doc">设置 NetApp Backup and Recovery 的备份目标</block>
   <block id="2610c32b02b1aa22c851190258c0a9f8" category="paragraph">配置备份目标本身后，将其作为备份目标添加到 NetApp Backup and Recovery 中。有关如何在 NetApp Backup and Recovery 中配置备份目标的详细信息，请参见<block ref="e9d8a620d44cb7462f7f9f0445b961ce" category="inline-link-macro-rx"></block>。</block>
-  <block id="35688f7abd03ab84440a1f17987ed44a" category="list-text">确认 Console 代理具有所需的权限。有关详细信息，请参见<block ref="786337a6c3f652bea37da7603d8e4b64" category="inline-link-rx"></block>。</block>
-  <block id="66fa99e99b0f64517ed9eb1d0350e9d4" category="list-text">当您激活服务时，备份向导会提示您输入访问密钥和机密密钥。这些凭据将传递到 ONTAP 集群，以便 ONTAP 可以将数据备份和还原到 S3 存储桶。为此，您需要创建具有以下权限的 IAM 用户。</block>
   <block id="433ade732ec646e469426cd3c852d024" category="paragraph">这些限制适用于还原：</block>
   <block id="720216d3ffa8ba897d3e52c4b59e9b35" category="summary">使用工作负载切换器在 NetApp Backup and Recovery UI 中的工作负载之间切换。</block>
   <block id="3dd5087c729eafb34a6f91eebdb419c9" category="summary">使用自定义资源创建 Kubernetes 应用程序的按需快照、对象存储备份和 3-2-1 扇出备份，并查看支持的备份注释。</block>
@@ -6075,9 +6025,7 @@
   <block id="96a0b58ae66c294f1e4106e8cde65005" category="summary">使用注释、命名空间设置和存储选项自定义 Kubernetes CR 还原操作。</block>
   <block id="5c45292b77004dabd2c0561d38498526" category="paragraph">还原操作支持这些附加字段。</block>
   <block id="d0a8364865304e376250b1dc9020c077" category="paragraph">使用这些注释来配置系统行为。如果未设置注释，系统将使用默认值。</block>
-  <block id="ba681af86d32b5260b2a4415a82cdb45" category="summary">将 Kubernetes 应用程序和应用程序数据从本地 ONTAP 系统保护至 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和 StorageGRID。</block>
   <block id="6b0edff1b90aee096a21fcc897184dad" category="paragraph">该图显示了 Kubernetes 备份和恢复的组件和基本架构，以及如何将数据副本存储在不同位置：</block>
-  <block id="a2964cb94ab1ce8eb4bd93eb0737bb48" category="summary">使用 NetApp Backup and Recovery 将 KVM 虚拟机从本地 ONTAP 系统保护到 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和 StorageGRID。</block>
   <block id="1a6fc1a2851ff8b39a2024d12d77f9e7" category="paragraph">使用 NetApp Backup and Recovery 实施 3-2-1 保护策略，即在两个不同的存储系统上保留三个源数据副本，并在云中保留一个副本。3-2-1 方法的优势包括：</block>
   <block id="453329b8e2d180af3284725fb294605d" category="paragraph">可以使用保护组执行以下任务：</block>
   <block id="d6ffcc7ce2f7550460c3be2c99183527" category="paragraph">编辑保护组以更改其详细信息，而无需删除并重新创建它。</block>
@@ -6169,7 +6117,6 @@
   <block id="4dc64963128ba9d5cbabb06f9097b4e0" category="paragraph">NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保护您的 ONTAP 工作负载。了解它支持哪些工作负载和备份目标，以及许可和成本的运作方式。</block>
   <block id="3d1386809818477693c4ea4d06f9fda5" category="list-text">使用 3-2-1 备份体系结构保护数据库</block>
   <block id="dc873a4b7af5f586bee70a2c7f740079" category="paragraph">此图显示了组件之间的关系。</block>
-  <block id="27f342b435806a9d84ce4e8c8ecc787b" category="paragraph">备份副本存储在 NetApp Console 在您的云帐户中创建的对象存储中。每个集群或系统都有一个对象存储，Console 将对象存储命名如下：<block ref="395f30b009fd80d4c1cba9bc07db445d" prefix=" " category="inline-code"></block>。请勿删除此对象存储。</block>
   <block id="03cec2dd90c3effcc9187681f30f671d" category="summary">通过添加系统、检查主机要求和禁用 UAC 远程限制，准备将 SnapCenter Microsoft SQL Server 资源导入 NetApp Backup and Recovery。</block>
   <block id="c24c3eda4858a8e29034eacba18e0de1" category="paragraph">通过将系统添加到控制台、确认主机要求并禁用用户帐户控制远程限制，准备将资源从 SnapCenter Plug-in for Microsoft SQL Server 导入到 NetApp Backup and Recovery。</block>
   <block id="dc4de08025fe9f1f6e718780a4ee3d84" category="paragraph">在从 SnapCenter 导入资源之前，请将所有本地 SnapCenter 集群存储添加到控制台 *系统* 页面，以便控制台可以正确发现和导入主机资源。</block>
@@ -6371,7 +6318,6 @@
   <block id="e32f3db58cd6a52e42519a253337192b" category="list-text">*选择源卷时的更多详细信息*：卷列表现在显示卷类型、卷样式、SnapLock 类型、现有保护和保护运行状况。现有保护列更宽，因此您可以看到所有保护指标（快照、复制和备份）。</block>
   <block id="14416421c32790bf85fab615846254ca" category="paragraph">在为 ONTAP 卷使用 NetApp Backup and Recovery 之前，请查看影响备份、复制和恢复操作的已知限制。</block>
   <block id="e88a36fd67132b05254981c68926aab6" category="list-text">不支持从卷 A 复制到卷 B 以及从卷 B 复制到卷 C 的级联配置。支持从卷 A 复制到卷 B。</block>
-  <block id="c861d15f37332a4a81b2f76e51b35a84" category="list-text">备份数据时，NetApp Backup and Recovery 不会保留 NetApp 卷加密（NVE）。NVE 卷上的加密数据在传输到目标时会被解密，并且不会保留加密状态。</block>
   <block id="72bdf8f4dafb7832ebc8e2b3d79633e4" category="list-text">Amazon FSx for NetApp ONTAP（仅限 Kubernetes 工作负载）</block>
   <block id="f1fe406d251959b551346911bb9e70eb" category="cell">Amazon FSx for NetApp ONTAP（仅限 Microsoft SQL Server、Oracle Database、VMware 和 Kubernetes 工作负载）</block>
   <block id="186470bf0d26e8e5ab1ee24f2acbb926" category="list-text">同一或不同 AWS 区域中的 Amazon FSx for NetApp ONTAP（仅限 Kubernetes 工作负载）</block>
@@ -6404,4 +6350,186 @@
   <block id="04a35b1151917e6e2edf6c0a9f15a50d" category="paragraph">要备份到 Azure China（21Vianet）中的 Azure Blob 存储，必须在标准模式下在华北 3 区域部署控制台代理。您在本地、商业 Azure 区域或 Azure Government 中安装的控制台代理无法备份到 Azure China。</block>
   <block id="0d991b21e1577bb99e1584cb4d19c7e7" category="paragraph">当 Console 代理部署在中国北部 3 区域时，您还可以在 Azure China （21Vianet）北部 3 区域中创建到 Azure Blob 的备份。不支持其他 Azure China 区域。Console 代理会根据其所在区域自动使用 Azure China 终结点，并在 Console 代理所在区域中创建备份存储帐户。</block>
   <block id="b22f8f87a6f84f08822d17cd0f7f7bd3" category="paragraph">要备份到 Azure China （21Vianet） 中的 Azure Blob 存储，请以标准模式在中国北部 3 区域部署控制台代理。有关详细信息，请参阅上面列出的 Azure 备份过程。</block>
+  <block id="6981a7ac76beef64571ed0df6ed45985" category="paragraph">在 NetApp Console 本地部署中，您可以将工作负载备份到 Amazon S3、Azure Blob 存储、StorageGRID、ONTAP S3 和兼容 S3 的对象存储。适用以下对象存储限制：</block>
+  <block id="3b27f57239150e45aa9c107ed2ee3300" category="list-text">不支持将 Google Cloud Storage 作为备份目标。</block>
+  <block id="30e7893bff9b5a5b6e39d087327a4e1d" category="list-text">仅 ONTAP 卷和 Kubernetes 工作负载支持 S3 兼容的对象存储。</block>
+  <block id="603c34e31d18bf5e00fb46faa7f2471c" category="list-text">DataLock 和归档不支持用于备份到 S3 兼容的对象存储。</block>
+  <block id="9b9421493704e6a411135c28f11bb3ac" category="list-text">对于与 S3 兼容的对象存储，Backup and Recovery 会创建存储桶。您不能使用现有存储桶或设置存储桶级加密选项。</block>
+  <block id="b788a46b34a22e91244c3a27c1b050e6" category="list-text">S3 兼容的对象存储不支持 MetroCluster 配置。</block>
+  <block id="67ca9a0fbdb1bf4175c95f742faa5f47" category="doc">NetApp Console 本地部署 GA 版本支持</block>
+  <block id="098339c27d0be5b3f8fd9993cd80e708" category="paragraph">在此版本中，NetApp Backup and Recovery 现在支持所有工作负载的 NetApp Console 本地部署 GA 版本。NetApp Console 本地部署是 NetApp Console 的独立部署，您可以将其安装在自己的基础架构上。GA 版本带来了以下新功能：</block>
+  <block id="b91f291cb8c976137f88609b9cc73450" category="list-text">*Amazon S3 作为备份目标*：您现在可以将本地 ONTAP 卷（包括 FlexGroup 卷）备份到 Amazon S3 并从这些备份还原。您可以创建新存储桶或使用现有存储桶，并使用 DataLock 来保护备份免遭删除和修改。</block>
+  <block id="144e2fcf20ec794a4782201b99ebe190" category="list-text">*Azure Blob 存储作为备份目标*：您现在可以将本地 ONTAP 卷（包括 FlexGroup 卷）备份到 Azure Blob 存储并从这些备份还原。您可以创建新的存储帐户或使用现有的存储帐户。</block>
+  <block id="434903ff47fd7731f2f6f83c72de31b6" category="list-text">*将兼容 S3 的对象存储作为备份目标*：除了 StorageGRID 和 ONTAP S3 之外，您现在还可以将本地 ONTAP 卷备份到第三方兼容 S3 的对象存储（例如 Wasabi 或 MinIO）。兼容 S3 的对象存储不支持 DataLock、归档和 MetroCluster 配置。</block>
+  <block id="793163208af6ed49102342cc707d204d" category="list-text">*将 StorageGRID 归档到 AWS 或 Azure*：您现在可以将较旧的 StorageGRID 备份分层到 Amazon S3（S3 Glacier 或 S3 Glacier Deep Archive）或 Azure Blob 存储，以实现低成本的长期保留。</block>
+  <block id="a2d6553cbd29fbce765f60dd1752c33f" category="list-text">*AWS PrivateLink 支持*：您现在可以通过 VPC 中的专用 S3 接口端点（而不是公共 S3 端点）将备份流量发送到 Amazon S3。</block>
+  <block id="35b5807bec4382aaf4dbf481f0f91b54" category="list-text">*Azure Private Link 支持*：NetApp Backup and Recovery 现在可以为您选择的子网中的存储帐户创建 Azure 专用终结点，以便备份流量保留在您的专用网络上。</block>
+  <block id="1226814803f16fd6fa267c1b385b3e70" category="list-text">*代理支持*：NetApp Backup and Recovery 现在可以通过您在 NetApp Console 本地部署中配置的代理发送云流量。支持需要或不需要登录的显式代理，以及使用您的 CA 证书检查 TLS 流量的显式代理。不支持透明代理。</block>
+  <block id="1f6abd17810c5eb72945cc33eeb38a8b" category="list-text">*ONTAP NFS 卷上的索引目录*：您现在可以将 ONTAP Volumes Search &amp; Restore 使用的索引目录存储在您选择的 ONTAP NFS 卷上，而不是 NetApp Console 本地部署集群的本地存储上。</block>
+  <block id="1fb13f11d46975ea7eb501507d354153" category="paragraph">NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标。</block>
+  <block id="559d912b44ff1cafa5bcdee1d3a05238" category="inline-link">NetApp Console 本地部署文档</block>
+  <block id="5ee6a785963193c89bfa43f16cf1e165" category="paragraph">有关 NetApp Console 本地部署的详细信息，请参阅<block ref="e835725378f44b4c4e32afb093ffbc5e" category="inline-link-rx"></block>。</block>
+  <block id="7d044ca02faad5d4a4e7a3b6689c21d9" category="section-title">Kubernetes 工作负载增强</block>
+  <block id="a2b9ddf2f00935d4a0fcd2a956396492" category="paragraph">在本版本中，NetApp Backup and Recovery 为 Kubernetes 工作负载引入了以下增强功能：</block>
+  <block id="e969e03f44a9ab7c8313029a3a6f165d" category="list-text">*对 air-gapped 资源的 GA 支持*：如果在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，则可以发现、保护和恢复 air-gapped Kubernetes 资源。此功能不再处于预览状态，现已在此版本中正式可用。</block>
+  <block id="6aa3584ec49d8aec9b2d24e1be9590af" category="list-text">NetApp Backup and Recovery 不支持保护托管在 FlexGroup 卷上的 Hyper-V LUN。</block>
+  <block id="c29ea94a61f6c135906c8c5e6bf86a8f" category="list-text">Hyper-V 工作负载不支持 S3 兼容对象存储。</block>
+  <block id="78044c50998585c46d7f4ec86d8fc0b2" category="section-title">NetApp Console 本地部署中的对象存储限制</block>
+  <block id="03f7b5c7c70113e013946a43e0d1aa7f" category="paragraph">这些不受支持的操作和配置适用于 NetApp Backup and Recovery 中的 KVM 工作负载。</block>
+  <block id="f186a0f525159af32aa0d9edbac6eefe" category="paragraph">不支持以下操作：</block>
+  <block id="6bdfa5e00736b29e6ff0b93f7b9ad85f" category="paragraph">不支持以下配置：</block>
+  <block id="29fc78ad7b30ceab82a6fad5327f5e05" category="list-text">S3 兼容对象存储</block>
+  <block id="7ede5e789c63d065af5c7578cd906baf" category="paragraph">当您将 KVM 工作负载与 NetApp Backup and Recovery 一起使用时，请记住这些注意事项。</block>
+  <block id="f4d4adaabd0d37038a8ccd4764cb7c57" category="list-text">不支持将 Oracle Data Guard 配置中的备用数据库还原到原始位置。请改为将其还原到其他位置。</block>
+  <block id="386e0dee67849dbb2aeb43570d70c555" category="list-text">不支持使用 RAC 的 Oracle Data Guard 配置以及 Oracle Active Data Guard 配置。</block>
+  <block id="29b209bf09d9dc6ec232cac11a975c5a" category="list-text">Oracle Database 工作负载不支持 S3 兼容对象存储。</block>
+  <block id="c76cb6edf872b1b22e1f82ea2f3dbb0b" category="paragraph">在保护虚拟机之前，请了解 NetApp Backup and Recovery 对 VMware 工作负载不支持的操作和配置。</block>
+  <block id="310af4228bfcf7c35e2c4092f726489d" category="paragraph">NetApp Backup and Recovery 不支持 VMware 工作负载的以下操作和配置：</block>
+  <block id="4212a56f9ad9a7b3075833acf1a04ac8" category="paragraph">在保护数据之前，请查看 SQL Server 工作负载的 NetApp Backup and Recovery 对象存储、克隆和 SnapCenter 迁移限制。</block>
+  <block id="dc4a7f35d91a219e75ecaad9eece5340" category="section-title">对象存储限制</block>
+  <block id="7a4da803ad435d25b3fd6e3f86b216fe" category="list-text">SQL Server 工作负载不支持 S3 兼容对象存储。</block>
+  <block id="baab0bf328a764b384d4ecab2375f4fa" category="list-text">备份数据时，NetApp Backup and Recovery 将不会保留 NetApp 卷加密（NVE）。这意味着在将数据传输到目标时，NVE 卷上的加密数据将被解密，并且不会保留加密。</block>
+  <block id="dfcc5638b052ba9e395a0479e9683d00" category="admonition">NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标。*GCP* 选项在 Console 本地部署中不可用。</block>
+  <block id="add39b344107e6b91198d386347885ef" category="list-text">*加密*：选择 S3 存储桶的加密类型。选项可以是 AWS S3 托管密钥，也可以是 AWS Key Management Service 密钥。如果您选择 AWS Key Management Service 密钥，则必须提供密钥 ID。</block>
+  <block id="9c045ccbeced14aae1f1a50ce09ab434" category="paragraph">在开始之前，请查看<block ref="2eebb303c5f465d9ddee1afb9c070240" category="inline-link-macro-rx"></block>并确认您的环境已准备就绪。</block>
+  <block id="b1f6c913f614580bab77183f35d00579" category="list-text">创建和管理 S3 存储桶的权限。在 NetApp Console 中，这些权限属于控制台代理。在不使用控制台代理的 NetApp Console 本地部署中，这些权限属于您添加到 NetApp Console 本地部署的 AWS 凭据。</block>
+  <block id="66399edccda6ddf28b4d1f2a4f92e7a7" category="list-text">确认创建和管理 S3 存储桶的权限已到位：</block>
+  <block id="fd88ad6c365f411c5eaaf6a47df2b3c3" category="list-text">*NetApp Console*：确认 Console 代理具有所需的权限。有关详细信息，请参见<block ref="786337a6c3f652bea37da7603d8e4b64" category="inline-link-rx"></block>。</block>
+  <block id="752f698733006599b0d0a19cdbebb442" category="inline-link-macro">NetApp Console 本地部署的要求</block>
+  <block id="0253c88f4baec8c45cf432bef7130102" category="list-text">*NetApp Console 本地部署*：将您的 AWS 凭据添加到 NetApp Console 本地部署，并确认 AWS 用户具有所需的权限。有关权限列表，请参见 <block ref="12fa8dd10b7c68a0f19135ef779a93ef" category="inline-link-macro-rx"></block>。</block>
+  <block id="219918d5b4b004209866693ffc822de1" category="list-text">激活服务时，备份向导会提示您输入访问密钥和机密密钥。这些凭据将传递到 ONTAP 集群，以便 ONTAP 可以将数据备份和还原到 S3 存储桶。要提供这些凭据，请创建具有以下权限的 IAM 用户。</block>
+  <block id="a05518ab5ea3f4f9d64621771a70c573" category="summary">查找 NetApp Backup and Recovery 中备份和恢复操作支持的源系统、辅助系统、对象存储目标以及还原目标。</block>
+  <block id="aa31b8a3eed9326532e88f77b4a21f85" category="paragraph">有关 NetApp Console 本地部署中支持的源、辅助和目标对象存储的说明：</block>
+  <block id="72e5866896c633dd9f7915b09023d7e7" category="list-text">NetApp Console 本地部署仅支持本地 ONTAP 系统作为源系统和二级系统。不支持 Cloud Volumes ONTAP、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes 系统。</block>
+  <block id="c9a1cb10c77985f0d073771faaeb2bdb" category="list-text">不支持将 Google Cloud Storage 作为备份目标。支持 Amazon S3、Azure Blob、StorageGRID、ONTAP S3 和 S3 兼容存储。</block>
+  <block id="1f1f66d7b7f7d91d2dfa944b8ad318e2" category="list-text">只有 ONTAP 卷和 Kubernetes 工作负载才支持 S3 兼容存储。</block>
+  <block id="3faea13f7b23bf7d48567f2d5880634d" category="cell">S3 兼容对象存储（仅限 ONTAP 卷和 Kubernetes 工作负载）</block>
+  <block id="9a7ce11371e36c55873cec43213ed9f9" category="admonition">在 NetApp Console 本地部署中，您只能还原到本地 ONTAP 系统。不支持 Cloud Volumes ONTAP、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes 系统，并且您无法从 Google Cloud Storage 进行还原。</block>
+  <block id="b48ecdf496ae98b229c33974ea94652c" category="doc">了解 NetApp Backup and Recovery 中的 Hyper-V 工作负载保护</block>
+  <block id="3a058f311b7ad11a00807643da70e939" category="summary">通过 NetApp Backup and Recovery 发现、管理和保护 Kubernetes 集群和应用程序，并了解架构、优势和可用任务。</block>
+  <block id="badef65b3b7b80675956a88dff1fca2d" category="summary">使用 NetApp Backup and Recovery 将 KVM 虚拟机和存储池从本地 ONTAP 系统备份和恢复到云提供商。</block>
+  <block id="7422a9af2ea13721bd23904eefb02f1f" category="list-text">不同的介质类型可帮助您在一种类型发生故障时进行恢复。</block>
+  <block id="98c942670243c2a192d0b205b74078e2" category="paragraph">所有 ONTAP 系统都已内置对备份和恢复的支持，因此您无需额外的硬件或媒体网关。内置支持使备份操作保持简单且经济高效。NetApp Console 简化了任何备份策略的实施，包括全方位的 3-2-1 备份变体，而无需多个资源管理器或专业人员。</block>
+  <block id="f4baca14ab9117888da5fa4ef73e27f3" category="list-text">将虚拟机还原到进行备份的同一位置或备用位置。</block>
+  <block id="f4da4d5b0c58b16029dface15138c261" category="list-text">*自带许可证（BYOL）*：向 NetApp 购买基于期限（一年、两年或三年）和基于容量（以 1-TiB 为增量）的许可证。在 NetApp Console 中输入提供的序列号以进行激活。该许可证涵盖您组织中的所有源系统。当达到期限或容量限制时，需要续订。</block>
+  <block id="1ba6a3aea08809468d62c22b3a304bc2" category="list-text">*基于期限的合同*：通过 AWS 和 Azure 市场提供，期限为六个月或按年递增。有两种年度合同可供选择：</block>
+  <block id="4bcd831efce4e5ad72f203f354e75850" category="list-text">S3 兼容存储（仅限 ONTAP Volumes 工作负载）</block>
+  <block id="203fd085328fcbe938b1dcdb1840eba1" category="paragraph">备份副本存储在 NetApp Console 在您的云帐户中创建的对象存储中。Console 将对象存储命名如下：<block ref="395f30b009fd80d4c1cba9bc07db445d" prefix=" " category="inline-code"></block>。请勿删除此对象存储。</block>
+  <block id="b95677226ca43cd39a8268c84a27ac84" category="admonition">NetApp Console 本地部署仅支持本地 ONTAP 系统（FAS、AFF 和 ONTAP Select）。不支持 Cloud Volumes ONTAP、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes 系统。</block>
+  <block id="11d9928954ca4759ae00b5f225944674" category="admonition">NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标。</block>
+  <block id="14afa29de0091b3612b9c0591ae6634b" category="admonition">如果已有 SnapCenter，请确认已满足先决条件，然后再从 SnapCenter 导入。请参阅 <block ref="29f325191bf25e28eb924274ef794dd1" category="inline-link-macro-rx"></block>。</block>
+  <block id="3c30c42a5a13e3da2fd431baafbbdfd1" category="paragraph">NetApp Console 本地部署不使用 Console 代理。如果您在 NetApp Console 本地部署中使用备份和恢复，请跳过此页面上的 Console 代理部分，改为满足下列要求。</block>
+  <block id="3b1c9cc94f204177cb36bb9c35092ba0" category="list-text">*凭据*：在 NetApp Console 本地部署中添加您的 AWS 帐户凭据（访问密钥 ID 和秘密访问密钥）。备份和恢复使用它们来创建和配置存储桶，并在浏览和还原期间读取备份。</block>
+  <block id="52c0089d4ae103a281d9ea4a8d13782a" category="list-text">*权限*：AWS 用户需要权限才能执行以下操作：</block>
+  <block id="591b1043dbebacc485dcc85e100a82c1" category="list-text">创建和配置 S3 存储桶：标记、加密、对象锁定、生命周期规则、存储桶策略、所有权控制和公共访问阻止</block>
+  <block id="26e2d0f7dedac537a05a2f4fae666754" category="list-text">列出、读取和删除备份存储桶中的对象</block>
+  <block id="f9400d48de33d96b46555cb1b7bd6d62" category="list-text">如果您使用自己的加密密钥，请描述 KMS 密钥</block>
+  <block id="8bc55e08c182b62feb0c1d35e7d29445" category="list-text">如果您使用 AWS PrivateLink，请描述 VPC 端点、VPC 和区域（EC2）</block>
+  <block id="fc63a12021a2bbb73a6da050cd1d2144" category="list-text">读取存储桶大小指标（CloudWatch）</block>
+  <block id="e48580f65ea04e96f711ec7329b77f98" category="list-text">*网络*：</block>
+  <block id="21fcede11bc676f961f58669aa2d6911" category="list-text">ONTAP 集群间 LIF 需要通过 HTTPS（端口 443）访问 S3 端点，或者访问 VPC 端点（如果您使用 AWS PrivateLink）。</block>
+  <block id="69c2a7f25ac294e379aea89c6e2aa513" category="list-text">NetApp Console 本地部署集群需要直接或通过代理对以下 AWS 端点进行 HTTPS 访问：<block ref="01c64a3307cafaaa8b42b42ab15811ad" prefix=" " category="inline-code"></block>、<block ref="b08555ed1dcd670ad888a10ef4d28e6a" prefix=" " category="inline-code"></block>、<block ref="2a95541fc3f2489a901ff63e577469f9" prefix=" " category="inline-code"></block>、<block ref="8eb9c7203aa307d52efc0355ec6cdfaa" prefix=" " category="inline-code"></block> 和 <block ref="794f1b79cfd5cd9113ffa864ca4824d6" prefix=" " category="inline-code"></block>。</block>
+  <block id="f2e92feb1d4b7caebf8b2c3379771f33" category="list-text">*代理*：如果您在 NetApp Console 本地部署中配置了代理，备份和恢复将通过该代理向 AWS 发送请求。从 ONTAP 到 S3 的备份和恢复数据传输从不使用代理，因此请确保 ONTAP 网络可以访问 Amazon S3。通过 VPC 端点流向 S3 的流量不使用代理。其他 AWS 请求（例如 VPC 端点查找和 KMS 请求）仍使用代理。</block>
+  <block id="a6800f32060aaf3ed589b9766bae0367" category="list-text">*AWS PrivateLink*：有关要求，请参阅<block ref="a9add63f8269701d766cf4e98ddd02f6" category="inline-xref-macro-rx"></block>。</block>
+  <block id="98554c22b194c1dbd8b2a616cc4b1d7f" category="paragraph">集群通过端口 443 启动从集群间 LIF 到 Amazon S3 存储的出站 HTTPS 连接，用于备份和还原操作。ONTAP 读取和写入对象存储的数据——对象存储从不启动连接，仅进行响应。</block>
+  <block id="422ebb10f43399f357017a256190b3a4" category="paragraph">在 NetApp Console 本地部署中，Backup and Recovery 会查找您在激活向导中选择的 VPC 端点的 DNS 名称，并配置 ONTAP 以向其发送备份数据。来自 NetApp Console 本地部署的存储桶操作使用相同的端点。适用以下要求：</block>
+  <block id="0b7a2db239776660fea00270d1e5aabb" category="list-text">该端点是存储桶所在区域的 S3 *接口* 端点，并且处于可用状态。</block>
+  <block id="a2123aa8af42b7c2731eb70be0883d49" category="list-text">从您的数据中心到 VPC 存在专用网络连接，例如站点到站点 VPN 或 AWS Direct Connect。ONTAP 集群间 LIF 和 NetApp Console 本地部署集群都需要此连接。</block>
+  <block id="0e849c497e087a27e2b47ec26fd8bc21" category="list-text">端点的安全组允许来自这些网络的入站HTTPS（端口443）。</block>
+  <block id="3a707642f2d983fd01576e44a940d182" category="list-text">ONTAP 和 NetApp Console 本地部署使用的 DNS 服务器将端点名称 <block ref="d03bcae888de568716051cfbfc14df8d" prefix="(" category="inline-code"></block>）解析为端点的专用 IP 地址。请勿使用主机文件条目覆盖该名称。</block>
+  <block id="e4b6365430a1c6cca28f67b4699dd232" category="list-text">Amazon S3 端点的 CA 证书安装在 ONTAP 集群上，因此 ONTAP 通过 HTTPS 连接到端点。</block>
+  <block id="08705f4f59fdee12998f8edf0c4f944a" category="paragraph">在激活向导中，选择集群间 LIF 的 IPspace，启用 *专用端点配置*，然后选择 VPC 端点。跳过有关 Console 代理安全组的步骤。</block>
+  <block id="bf174e8bd7e494142f3523992f9a82b3" category="paragraph">如果使用端口 443 (HTTPS) 与专用端点通信，则必须从 VPC S3 端点复制证书并将其添加到 ONTAP 集群，如以下四个步骤中所示。</block>
+  <block id="0b9d3251ca225dbd186a40fd813cd30f" category="paragraph">可选地，使用公共或专用连接连接到用于复制卷的辅助 ONTAP 系统。</block>
+  <block id="c32ec657b40122680fb3b9bede2c5550" category="list-text">*凭据*：在 NetApp Console 本地部署中添加一个有权访问您要备份到的订阅的 Azure 凭据。</block>
+  <block id="fbe684e077eefbe081f8b82362035006" category="list-text">*权限*：凭据需要权限来创建和读取存储帐户及其密钥。如果使用专用终结点，则还需要权限来创建专用终结点、专用 DNS 区域和虚拟网络链接，以及读取虚拟网络和子网。</block>
+  <block id="04b0586121d175da87c9d36884c8d67d" category="list-text">ONTAP 集群间 LIF 需要 HTTPS（端口 443）访问<block ref="170993a108aaad0b3a0b6d25e869767c" prefix=" " category="inline-code"></block>，如果使用私有端点，则通过私有端点访问。</block>
+  <block id="27317e0845b15d3e04bc9cc77dd572cf" category="list-text">NetApp Console 本地部署集群需要直接或通过您的代理对<block ref="91ff4b9f667fa25204de538ead3a0b93" prefix=" " category="inline-code"></block>、<block ref="fd2f556bb26a0ebe6e7a311ef485a6c4" prefix=" " category="inline-code"></block>和<block ref="170993a108aaad0b3a0b6d25e869767c" prefix=" " category="inline-code"></block>进行 HTTPS 访问。</block>
+  <block id="bf69a288c4c19d072f8d499d8016c9f4" category="list-text">*DataLock 和归档*：支持 DataLock 和 Azure 归档存储层，就像在 NetApp Console 中一样。</block>
+  <block id="5bef0c5855ed55f3ceb7ce3b96c514d3" category="list-text">*代理*：如果您在 NetApp Console 本地部署中配置了代理，备份和恢复将通过代理将其请求发送到 Azure。从 ONTAP 到 Azure Blob 存储的备份和还原数据传输从不使用代理，因此请确保 ONTAP 网络可以访问存储帐户。与 AWS PrivateLink 不同，到 Azure 专用端点的流量不会自动从代理中排除。某些还原操作（浏览、文件和文件夹还原以及勒索软件扫描）通过代理发送其 Azure 存储流量。仅当代理将存储帐户解析为其私有 IP 地址时，它们才会到达私有端点。</block>
+  <block id="49ba8f2003e69ccacb40356a6ee7f3ba" category="list-text">*Azure 专用终结点*：请参阅 <block ref="190950d8de68312b037f104d3c0d77e5" category="inline-xref-macro-rx"></block> 了解相关要求。</block>
+  <block id="cae47c5d7507b1ff4b0997fd3d27b746" category="list-text">节点和集群间 LIF 可以访问对象存储。</block>
+  <block id="38817973e3df875f792b8dea7a8be10a" category="paragraph">在 NetApp Console 本地部署中，当您在激活向导中选择子网时，备份和恢复：</block>
+  <block id="ca7202e19f354a8caee4f7d57d3955e4" category="list-text">在该子网中创建存储帐户的专用终结点</block>
+  <block id="1cc919687c4eb6b8bfa0114764ede9e5" category="list-text">创建或重用专用 DNS 区域<block ref="e04be574853033444300c087c27877da" prefix=" " category="inline-code"></block>并为存储帐户添加记录</block>
+  <block id="63932971bfb4be6012cfd6a6f7c9b13b" category="list-text">将专用 DNS 区域链接到虚拟网络</block>
+  <block id="d267f12eefc013e6eab1dbfaac9900b4" category="paragraph">然后，ONTAP 会通过其专用 IP 地址访问存储帐户。如果您已经自行管理专用端点，则可以跳过其创建。适用以下要求：</block>
+  <block id="868dc6ffa72aea18150638a2273b4dcf" category="list-text">从您的数据中心到虚拟网络存在专用网络连接（例如 VPN 或 Azure ExpressRoute），用于 ONTAP 集群间 LIF。</block>
+  <block id="59c61df130e36dbdd94b8edb27e4121b" category="list-text">ONTAP 使用的 DNS 服务器将<block ref="170993a108aaad0b3a0b6d25e869767c" prefix=" " category="inline-code"></block>解析为专用端点的 IP 地址，例如通过转发到 Azure 专用 DNS。</block>
+  <block id="d64279947fbbf875cae21ad8e4e31041" category="admonition">NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标。此页面上的步骤仅适用于 NetApp Console。</block>
+  <block id="9e7ec343e198dd4223bc3685b084e7c0" category="paragraph">要使用 NetApp Backup and Recovery “搜索和还原”功能，您需要控制台代理角色中的特定权限，以便其可以访问 Google Cloud BigQuery 服务。请查看以下权限，如果您需要修改策略，请按照以下步骤操作。</block>
+  <block id="945c323da710ae9b13a3c60ffd9df9bd" category="list-text">您需要为备份所在的对象存储空间提供 Google 订阅。</block>
+  <block id="7c9b862beb0f6b0e646d73860248f6e7" category="paragraph">ONTAP 集群必须符合以下网络要求：</block>
+  <block id="2fb1cebce7e05d624845cc53de7d1edb" category="paragraph">备份到 S3 兼容存储支持以下操作：</block>
+  <block id="f6e14e5fbce26d5dcc6c8183a2276a64" category="paragraph">备份到 S3 兼容存储不支持以下功能和配置：</block>
+  <block id="875fc6b801f2918dacfe4183a18cf01e" category="paragraph">备份到与 S3 兼容的存储时，请考虑以下几点：</block>
+  <block id="4639e33b35481fa64b4511543b3951b1" category="list-text">*连接详细信息*：您需要对象存储的端点（主机名或 IP 地址和端口），以及其访问密钥和机密密钥。您不需要云区域。</block>
+  <block id="d877f31e2885733d92710ae58b3887cb" category="list-text">*存储桶*：Backup and Recovery 在对象存储上创建存储桶。您不能使用现有存储桶。</block>
+  <block id="97a1dd61e6e50c2735be3d43f3291b0c" category="list-text">*网络和 DNS*：NetApp Console 本地部署集群和 ONTAP 集群间 LIF 都需要对端点进行 HTTPS 访问。其 DNS 必须解析端点的主机名。</block>
+  <block id="8410a7146efb838eb1528a238d34b7b5" category="list-text">*证书*：在备份到对象存储或从对象存储还原的每个 ONTAP 集群上，安装对端点证书（根证书和任何中间证书）进行签名的 CA 证书。然后，ONTAP 会通过 HTTPS 连接到端点。</block>
+  <block id="0562e0ffc6e5a539322b1330d1eec2a4" category="list-text">*代理*：Backup and Recovery 直接连接到兼容 S3 的存储。但是，浏览、文件和文件夹还原以及勒索软件扫描操作会通过在 NetApp Console 本地部署中配置的代理发送其流量。确保代理可以访问对象存储。</block>
+  <block id="ff2584998c42e8c086eb4425505e7ba4" category="list-text">*性能*：备份和恢复速度取决于对象存储。要获得与 Amazon S3 相当的性能，对象存储必须提供等效的延迟和 IOPS。</block>
+  <block id="96bd82ce7f2c84df2bfd0a321d6e6305" category="paragraph">ONTAP 集群必须满足以下网络要求：</block>
+  <block id="fc329a617a3994a05292fdb2957e6baa" category="paragraph">ONTAP 从对象存储读取数据并将数据写入对象存储。对象存储从不主动发起连接，只进行响应。</block>
+  <block id="34fb29d2c3700cf69b552c32d9c789d2" category="list-text">节点的集群间 LIF 可以访问对象存储（当 Console 代理安装在“暗”站点时不需要）。</block>
+  <block id="8843c5434d5b22360ff9a6454f2003c8" category="paragraph">在启用 Search &amp; Restore 之前，请确认您的环境满足这些要求：</block>
+  <block id="a3ef70715f5eefa78a028c0094b596c8" category="inline-xref">在 NetApp Console 本地部署中启用索引目录</block>
+  <block id="5547217492042cf6b74800c3313d60ec" category="list-text">在 NetApp Console 本地部署中，您必须提供 ONTAP NFS 卷来存储索引目录。有关要求和步骤，请参阅 <block ref="07f13d4e1ed12086d8b1ac961d94e66c" category="inline-xref-macro-rx"></block>。</block>
+  <block id="9052f56bbdf84bacb207d9a183c70bd8" category="paragraph">根据您的配置，可通过两种方式实现搜索和还原：</block>
+  <block id="26f71820d52e460c85ea1dfd4235cdeb" category="list-text">不到三分钟即可实现全局搜索效率</block>
+  <block id="ba47dc6ce0f0d734d6e15a3eee43faf4" category="list-text">基线索引的最长时间少于 7 天。实际时间将根据您的环境而有所不同。</block>
+  <block id="5bd1d01c7bc12b548d6a31ff0516f831" category="inline-xref">在 NetApp Console 本地部署中启用索引目录</block>
+  <block id="228aca90c59e464b092940c43c9d819d" category="admonition">这些步骤适用于带有 Console 代理的 NetApp Console。在 NetApp Console 本地部署中，请参阅 <block ref="5b4b6d8883643c19682b3d18bd92c233" category="inline-xref-macro-rx"></block>。</block>
+  <block id="1c6da3a3f5baff2756ec2ac56db8129c" category="paragraph">根据系统中卷的大小以及所有三个备份位置的备份文件数量，初始索引过程可能需要长达一个小时。之后，它会每小时透明地更新，并进行增量更改以保持最新状态。</block>
+  <block id="81a5d2125512443b0d76d33a5dd16f7f" category="paragraph">在 NetApp Console 本地部署中，索引目录存储在您提供的 ONTAP NFS 卷上。您无法将目录存储在 NetApp Console 本地部署集群的本地磁盘上。提供卷是一项一次性任务，并且这是索引正常工作所必需的。</block>
+  <block id="713eec2c2b34c2b22db1096b88ec84dc" category="paragraph">为第一个系统启用索引时，Backup and Recovery 会提示您选择 ONTAP 集群、storage VM、卷和 NFS 数据 LIF。NetApp Console 本地部署通过 NFS 挂载该卷，并将目录存储在其中。所有启用了索引的系统共享同一个卷。</block>
+  <block id="551705bacc367306569170afabb0a315" category="list-title">卷要求</block>
+  <block id="4190212de44cf4c6c6d023c0820f827b" category="list-text">选择一个新的空卷，并仅将其用于索引目录。请勿选择已包含其他文件的卷。挂载或卸载此类卷会在大约 30 分钟后失败。如果失败，请重试。</block>
+  <block id="aeddc21400f51671fcbd1eef1560edaf" category="list-text">卷必须联机且具有读/写功能，具有接合路径，且至少具有 20 GB 的可用空间。快照预留不计入 20 GB。卷不能是存储 VM 根卷。</block>
+  <block id="f84f6b687e436c911791b99c7a6f4606" category="list-text">此 Storage VM 必须具有已启动且可从 NetApp Console 本地部署群集访问的 NFS 数据 LIF。</block>
+  <block id="9fb4d9babd12ec50168b42b68939e392" category="list-text">卷必须允许从 NetApp Console 本地部署群集进行 NFS 访问。支持 NFS 4.0、4.1 和 4.2 版本。</block>
+  <block id="db5d93ebdf201f77b6588b5fa8a3729c" category="list-text">据估计，100 GB 可容纳约 10 亿个索引文件。索引设置会在卷已使用 80% 时发出警告。要添加空间，请在 ONTAP 中扩展卷。</block>
+  <block id="e047ffd7aa869ee1c6803b5d3f42f8bc" category="paragraph-title">ONTAP 中的推荐卷设置</block>
+  <block id="401fb1ac8a36d8735892606a3bd6c7b0" category="paragraph">使用以下设置在 ONTAP System Manager 中创建卷（*存储 &gt; 卷 &gt; 添加*）：</block>
+  <block id="51ac4bf63a0c6a9cefa7ba69b4154ef1" category="cell">设置</block>
+  <block id="689202409e48743b914713f96d93947c" category="cell">值</block>
+  <block id="6f6cb72d544962fa333e2e34ce64f719" category="cell">大小</block>
+  <block id="9c3e7c9d262e00125f9ebf290755cdd9" category="cell">至少 25 GB，以便在扣除快照预留后仍有 20 GB 可用。或者，将快照预留设置为 0。</block>
+  <block id="05cc0e531c89a2617c0047161c8a7ddd" category="cell">读/写</block>
+  <block id="7420b76eb6276efbe1211f3a42108fa9" category="cell">空间保障</block>
+  <block id="c2410aebdf425dabcc65e546e506b03e" category="cell">无（精简配置）</block>
+  <block id="4994a8ffeba4ac3140beb89e8d41f174" category="cell">语言</block>
+  <block id="de33b8c14befe7999c181feb8bb9ed5e" category="cell"><block ref="073893668652e9d7dcdc99aec31706fa" prefix="" category="inline-code"></block></block>
+  <block id="a75d0e69bd02dcf9fa585e045bc16d84" category="cell">接合路径</block>
+  <block id="d5632af6e13829a6f07517f2a086fc49" category="cell">例如，<block ref="99fdc2764e2acb967537853854825682" prefix=" " category="inline-code"></block></block>
+  <block id="2cc9fef60411d02c15d46fa0b52befa1" category="cell">安全模式</block>
+  <block id="15395d0642f86c5992abbca5e56e2b29" category="cell">UNIX</block>
+  <block id="1802d1d4bd979db1f71fe799386f1375" category="cell">UNIX 权限</block>
+  <block id="ccb0989662211f61edae2e26d58ea92f" category="cell">755</block>
+  <block id="28308b75485c8d08cee01c044705be69" category="cell">UNIX 用户和组</block>
+  <block id="d89f3a35931c386956c1a402a8e09941" category="cell">10001</block>
+  <block id="0c4c7f0ab69bfd6dbcdd1a2a479e900d" category="cell">导出策略</block>
+  <block id="6ffbc5c11a6ba543fd579bc03c4fe095" category="cell">一条针对 NetApp Console 本地部署节点 IP 地址或其子网的规则，协议为 NFS，并且<block ref="36bcbb801f5052739af8220c6ea51434" prefix=" " category="inline-code"></block>具有只读、读/写和超级用户访问权限。将该策略分配给卷。</block>
+  <block id="85aacc24e11c509f233ce0e337737e47" category="cell">根卷导出策略</block>
+  <block id="c3b5dc8f14fc044c7f87cdaaa424c053" category="cell">storage VM 根卷的导出策略必须允许相同的客户端读取访问权限。</block>
+  <block id="bab6250742273a27f5d25aaccd67220c" category="admonition">要查找节点 IP 地址，请运行<block ref="f8c2123f5e655b932bb6d6abcd319d12" prefix=" " category="inline-code"></block>并使用<block ref="ed3c4cc766e82e656f4acaa4920ca8dd" prefix=" " category="inline-code"></block>列。</block>
+  <block id="2d3caff2807c7ffafb4df570a1b14d24" category="list-text">如果已为至少一个系统建立索引，请在 _Search &amp; Restore_ 下的 Restore Dashboard 中选择 *Indexing settings*。</block>
+  <block id="221815844132739a0484dd0e035d4463" category="list-text">出现提示时，为索引目录选择 ONTAP 集群、存储 VM、卷和 NFS 数据 LIF。</block>
+  <block id="af9f21a6695c823c50e9e91b9c946932" category="list-text">为系统选择*启用索引*。</block>
+  <block id="fcf0bf302e53bb6a2dbd6b90762990eb" category="paragraph">NetApp Console 本地部署挂载卷，大约需要七到九分钟。激活索引目录后，系统显示为“活动”。</block>
+  <block id="1548f8dbf13bb3cd56fed26b8b39a828" category="list-title">注意事项</block>
+  <block id="b87c2f2bf1997d9314f6df522ab0266e" category="list-text">挂载卷不会复制或迁移文件。现有目录数据不会移动到卷上，并且目录数据也不会从一个卷移动到另一个卷。要保留现有目录，请在启用索引之前将文件复制到卷上。复制的文件必须由用户 ID 10001（即运行目录的非 root 用户）所有。</block>
+  <block id="35c1f6135d1c7b4b0674b53679cfa4a8" category="list-text">如果您在 ONTAP 中增加卷的大小，在您卸载并再次挂载该卷之前，Backup and Recovery 不会显示新的大小。当 ONTAP 卷增长时，持久卷不会自行增长。</block>
+  <block id="a46e79d57c27a61d76cc50bd6a1182b5" category="list-text">您可以稍后卸载卷。卸载会关闭所有系统的索引。ONTAP 卷及其数据不会被删除。</block>
+  <block id="4e2b3e842eb9e8f4239c814cdf2a4e4d" category="admonition">不要禁用索引。禁用索引可能会损坏目录文件。</block>
+  <block id="027b24008c186bb9d2c694417438c334" category="section-title">卸载目录卷</block>
+  <block id="d349ea49305b22e4557f5071e608946c" category="paragraph">如果需要停止使用目录卷，可以将其卸载。</block>
+  <block id="5f5a0571f249e44b5237dab19acfb8c4" category="list-text">在_搜索和还原_下的还原仪表板上，选择*索引设置*。</block>
+  <block id="a23bb0b5fe2a7c3e5b0ec68610274ba6" category="list-text">在*索引目录存储*下，选择*卸载目录卷*。</block>
+  <block id="b91f23959690269fde0b9d1012a79be3" category="list-text">键入 <block ref="7469a286259799e5b37e5db9296f00b3" prefix=" " category="inline-code"></block> 以确认。</block>
+  <block id="3aebcc20b11c75da37cf207cbc7c2e3c" category="paragraph">卸载大约需要三到五分钟。所有系统的索引已关闭，目录不再使用该卷。不会从卷中复制回任何内容，并且不会删除 ONTAP 卷及其数据。要再次使用索引，请选择 *启用索引* 并选择一个卷。</block>
+  <block id="db30ee13025248918e8deeb8873e3827" category="paragraph">在挂载卷、启用索引或运行重新索引时，无法卸载卷。</block>
+  <block id="5d4fdb9c414ef0c6e2850e812741b1ca" category="summary">按发布日期查看 NetApp Backup and Recovery 的新功能、增强功能和修复。</block>
+  <block id="ec6d9e81bff17ab38a80d5f456223f4a" category="section-title">2026 年 12 月 01 日</block>
+  <block id="002e74123ace499e5181ca250c11455e" category="sidebar">Kubernetes 工作负载的已知限制</block>
 </blocks>

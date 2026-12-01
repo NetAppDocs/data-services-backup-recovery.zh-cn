@@ -55,8 +55,7 @@ FlexVol 卷没有这样的限制：您可以选择系统中的所有 FlexVol 卷
 [[backup-to-object-limitations-for-ontap-volumes]]
 == ONTAP卷的备份到对象限制
 
-* 在适用于 NetApp Console 本地部署的 Backup and Recovery 预览版本中，仅 ONTAP S3 和 StorageGRID 目标支持备份到对象存储。此预览版本不支持备份归档。
-* 备份数据时，NetApp Backup and Recovery 不会保留 NetApp 卷加密（NVE）。NVE 卷上的加密数据在传输到目标时会被解密，并且不会保留加密状态。
+* 备份数据时，NetApp Backup and Recovery 将不会保留 NetApp 卷加密（NVE）。这意味着在将数据传输到目标时，NVE 卷上的加密数据将被解密，并且不会保留加密。
 +
 有关这些加密类型的说明，请参阅https://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["配置NetApp卷加密概述"^]。
 
@@ -88,6 +87,20 @@ FlexVol 卷没有这样的限制：您可以选择系统中的所有 FlexVol 卷
 * 不支持 SM-BC 配置。
 * ONTAP 不支持从单个卷到多个对象存储的 SnapMirror 关系扇出；因此，NetApp Backup and Recovery 不支持此配置。
 * 目前，Amazon S3、Google Cloud Platform (GCP)、Azure 和 StorageGRID 上的对象存储支持 WORM/合规模式。这被称为 DataLock 功能，必须使用 NetApp Backup and Recovery 设置进行管理，而不是使用云提供商界面。
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+=== NetApp Console 本地部署中的对象存储限制
+
+在 NetApp Console 本地部署中，您可以将工作负载备份到 Amazon S3、Azure Blob 存储、StorageGRID、ONTAP S3 和兼容 S3 的对象存储。适用以下对象存储限制：
+
+* 不支持将 Google Cloud Storage 作为备份目标。
+* 仅 ONTAP 卷和 Kubernetes 工作负载支持 S3 兼容的对象存储。
+* DataLock 和归档不支持用于备份到 S3 兼容的对象存储。
+* 对于与 S3 兼容的对象存储，Backup and Recovery 会创建存储桶。您不能使用现有存储桶或设置存储桶级加密选项。
+* S3 兼容的对象存储不支持 MetroCluster 配置。
 
 
 

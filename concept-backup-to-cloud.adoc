@@ -18,7 +18,7 @@ NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保�
 
 工作负载是系统内资源的逻辑分组，作为一个单位管理，用于保护、治理、检测和恢复。在 Backup and Recovery 中，工作负载是您保护的单位。其含义取决于数据源：对于 Kubernetes，工作负载是一个应用程序，对于 VM 环境，它是一个虚拟机，对于数据库环境，它是一个数据库。
 
-所有 ONTAP 系统都内置了对备份和恢复的支持，因此无需额外的硬件或媒体网关。这使得备份操作简单且经济高效。NetApp Console 简化了任何备份策略的实施，包括全方位的 3-2-1 备份变体，无需多个资源管理员或专业人员。
+所有 ONTAP 系统都已内置对备份和恢复的支持，因此您无需额外的硬件或媒体网关。内置支持使备份操作保持简单且经济高效。NetApp Console 简化了任何备份策略的实施，包括全方位的 3-2-1 备份变体，而无需多个资源管理器或专业人员。
 
 
 
@@ -49,7 +49,7 @@ NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保�
 ** 使用NetApp Backup and Recovery保护您的 VMware VM 和数据存储。
 ** 将 VMware 工作负载备份到受支持的存储提供商。
 ** 将 VMware 数据从云端恢复到本地 vCenter。
-** 您可以将虚拟机恢复到与备份完全相同的位置或其他位置。
+** 将虚拟机还原到进行备份的同一位置或备用位置。
 ** 使用NetApp Backup and Recovery，无需SnapCenter Plug-in for VMware vSphere。
 ** 参考link:br-use-vmware-protect-overview.html["保护 VMware 工作负载"]。
 
@@ -153,9 +153,9 @@ NetApp Backup and Recovery提供免费试用，允许您在限定时间内无需
 
 您可以从三种授权选项中进行选择：
 
-* *自带许可证 (BYOL)*：从NetApp购买基于期限（1 年、2 年或 3 年）和容量（以 1-TiB 为增量）的许可证。在NetApp Console中输入提供的序列号进行激活。该许可证涵盖您组织中的所有源系统。当期限或容量达到限制时，需要续约。
+* *自带许可证（BYOL）*：向 NetApp 购买基于期限（一年、两年或三年）和基于容量（以 1-TiB 为增量）的许可证。在 NetApp Console 中输入提供的序列号以进行激活。该许可证涵盖您组织中的所有源系统。当达到期限或容量限制时，需要续订。
 * *随用随付（PAYGO）*：通过云提供商的市场订阅，并按每月计费的每 GiB 备份数据付费。无需预先付款。首次注册即可免费试用 30 天。有关详细信息，请参阅 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-paygo-subscription["使用NetApp Backup and Recovery按需付费订阅"]。
-* *基于期限的合同*：通过 AWS 和 Azure 市场提供，期限为 6 个月或按年递增。有两种年度合同可供选择：
+* *基于期限的合同*：通过 AWS 和 Azure 市场提供，期限为六个月或按年递增。有两种年度合同可供选择：
 +
 ** *云备份*：备份Cloud Volumes ONTAP和本地ONTAP数据。
 ** *CVO 专业版*：捆绑了Cloud Volumes ONTAP和NetApp Backup and Recovery， Cloud Volumes ONTAP卷可进行无限备份（备份容量不计入许可证）。
@@ -229,7 +229,7 @@ NOTE: 还支持从主存储到对象存储，而不仅仅是从二级存储到�
 [[where-backups-reside-in-object-store-locations]]
 === 备份在对象存储位置的位置
 
-备份副本存储在 NetApp Console 在您的云帐户中创建的对象存储中。每个集群或系统都有一个对象存储，Console 将对象存储命名如下： `netapp-backup-clusteruuid`。请勿删除此对象存储。
+备份副本存储在 NetApp Console 在您的云帐户中创建的对象存储中。Console 将对象存储命名如下： `netapp-backup-clusteruuid`。请勿删除此对象存储。
 
 * 在 AWS 中， NetApp Console可以实现以下功能： https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html["Amazon S3 阻止公共访问功能"^]在 S3 铲斗上。
 * 在 Azure 中，NetApp Console 使用具有 Blob 容器存储帐户的新资源组或现有资源组。Console https://docs.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent["阻止公众访问您的 Blob 数据"]（默认情况下）。

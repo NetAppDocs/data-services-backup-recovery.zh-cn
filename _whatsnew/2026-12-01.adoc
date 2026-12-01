@@ -1,0 +1,36 @@
+= NetApp Console 本地部署 GA 版本支持
+:allow-uri-read: 
+
+
+
+
+[[netapp-console-local-deployment-ga-release-support]]
+=== NetApp Console 本地部署 GA 版本支持
+
+在此版本中，NetApp Backup and Recovery 现在支持所有工作负载的 NetApp Console 本地部署 GA 版本。NetApp Console 本地部署是 NetApp Console 的独立部署，您可以将其安装在自己的基础架构上。GA 版本带来了以下新功能：
+
+* *Amazon S3 作为备份目标*：您现在可以将本地 ONTAP 卷（包括 FlexGroup 卷）备份到 Amazon S3 并从这些备份还原。您可以创建新存储桶或使用现有存储桶，并使用 DataLock 来保护备份免遭删除和修改。
+* *Azure Blob 存储作为备份目标*：您现在可以将本地 ONTAP 卷（包括 FlexGroup 卷）备份到 Azure Blob 存储并从这些备份还原。您可以创建新的存储帐户或使用现有的存储帐户。
+* *将兼容 S3 的对象存储作为备份目标*：除了 StorageGRID 和 ONTAP S3 之外，您现在还可以将本地 ONTAP 卷备份到第三方兼容 S3 的对象存储（例如 Wasabi 或 MinIO）。兼容 S3 的对象存储不支持 DataLock、归档和 MetroCluster 配置。
+* *将 StorageGRID 归档到 AWS 或 Azure*：您现在可以将较旧的 StorageGRID 备份分层到 Amazon S3（S3 Glacier 或 S3 Glacier Deep Archive）或 Azure Blob 存储，以实现低成本的长期保留。
+* *AWS PrivateLink 支持*：您现在可以通过 VPC 中的专用 S3 接口端点（而不是公共 S3 端点）将备份流量发送到 Amazon S3。
+* *Azure Private Link 支持*：NetApp Backup and Recovery 现在可以为您选择的子网中的存储帐户创建 Azure 专用终结点，以便备份流量保留在您的专用网络上。
+* *代理支持*：NetApp Backup and Recovery 现在可以通过您在 NetApp Console 本地部署中配置的代理发送云流量。支持需要或不需要登录的显式代理，以及使用您的 CA 证书检查 TLS 流量的显式代理。不支持透明代理。
+* *ONTAP NFS 卷上的索引目录*：您现在可以将 ONTAP Volumes Search & Restore 使用的索引目录存储在您选择的 ONTAP NFS 卷上，而不是 NetApp Console 本地部署集群的本地存储上。
+
+
+NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标。
+
+有关 NetApp Console 本地部署的详细信息，请参阅 https://docs.netapp.com/us-en/console-local/["NetApp Console 本地部署文档"^]。
+
+
+
+[[kubernetes-workloads-enhancement]]
+=== Kubernetes 工作负载增强
+
+在本版本中，NetApp Backup and Recovery 为 Kubernetes 工作负载引入了以下增强功能：
+
+* *对 air-gapped 资源的 GA 支持*：如果在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，则可以发现、保护和恢复 air-gapped Kubernetes 资源。此功能不再处于预览状态，现已在此版本中正式可用。
+
+
+要了解有关保护 Kubernetes 工作负载的详细信息，请参阅 https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["了解如何通过 NetApp Backup and Recovery 保护 Kubernetes 工作负载"^]。

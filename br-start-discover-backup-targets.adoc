@@ -25,6 +25,9 @@ summary: 在 NetApp Backup and Recovery 中发现异地备份目标、添加存�
 
 您可以自动发现这些目标或手动添加它们。
 
+
+NOTE: NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标。*GCP* 选项在 Console 本地部署中不可用。
+
 提供访问存储帐户的凭据。NetApp Backup and Recovery 使用这些凭据来发现和验证对备份目标存储桶的访问。
 
 .开始之前
@@ -119,7 +122,7 @@ summary: 在 NetApp Backup and Recovery 中发现异地备份目标、添加存�
 
 *** *版本控制*：选择此选项可为 S3 存储桶启用版本控制。版本控制使您能够在存储桶中保留对象的多个版本，这对于备份和恢复目的很有用。
 *** *标签*：选择 S3 存储桶的标签。标签是可用于组织和管理 S3 资源的键值对。
-*** *加密*：选择 S3 存储桶的加密类型。选项是 AWS S3 管理密钥或 AWS 密钥管理服务密钥。如果您选择 AWS Key Management Service 密钥，则必须提供密钥 ID。
+*** *加密*：选择 S3 存储桶的加密类型。选项可以是 AWS S3 托管密钥，也可以是 AWS Key Management Service 密钥。如果您选择 AWS Key Management Service 密钥，则必须提供密钥 ID。
 
 
 ** 对于 Azure：

@@ -33,7 +33,7 @@ NOTE: 要切换到NetApp Backup and Recovery工作负载，请参阅link:br-star
 * *私人连接* - 使用 VPN 或 ExpressRoute 并通过使用私人 IP 地址的 VNet 私人端点路由流量。
 
 
-或者，您也可以使用公共或私有连接连接到用于复制卷的辅助ONTAP系统。
+可选地，使用公共或专用连接连接到用于复制卷的辅助 ONTAP 系统。
 
 下图显示了*公共连接*方法以及您需要在组件之间准备的连接。您可以使用已在本地安装的控制台代理，或者已在 Azure VNet 中部署的控制台代理。
 
@@ -42,6 +42,26 @@ image:diagram_cloud_backup_onprem_azure_public.png["该图显示了NetApp Backup
 下图显示了*私有连接*方法以及您需要在组件之间准备的连接。您可以使用已在本地安装的控制台代理，或者已在 Azure VNet 中部署的控制台代理。
 
 image:diagram_cloud_backup_onprem_azure_private.png["该图显示了NetApp Backup and Recovery如何通过私有连接与集群上的卷以及备份文件所在的 Azure Blob 存储进行通信。"]
+
+
+
+[[requirements-for-netapp-console-local-deployment]]
+== NetApp Console 本地部署的要求
+
+NetApp Console 本地部署不使用 Console 代理。如果您在 NetApp Console 本地部署中使用备份和恢复，请跳过此页面上的 Console 代理部分，改为满足下列要求。
+
+* *凭据*：在 NetApp Console 本地部署中添加一个有权访问您要备份到的订阅的 Azure 凭据。
+* *权限*：凭据需要权限来创建和读取存储帐户及其密钥。如果使用专用终结点，则还需要权限来创建专用终结点、专用 DNS 区域和虚拟网络链接，以及读取虚拟网络和子网。
+* *网络*：
++
+** ONTAP 集群间 LIF 需要 HTTPS（端口 443）访问 `<storage-account>.blob.core.windows.net`，如果使用私有端点，则通过私有端点访问。
+** NetApp Console 本地部署集群需要直接或通过您的代理对 `management.azure.com`、 `login.microsoftonline.com`和 `<storage-account>.blob.core.windows.net`进行 HTTPS 访问。
+
+
+* *DataLock 和归档*：支持 DataLock 和 Azure 归档存储层，就像在 NetApp Console 中一样。
+* *代理*：如果您在 NetApp Console 本地部署中配置了代理，备份和恢复将通过代理将其请求发送到 Azure。从 ONTAP 到 Azure Blob 存储的备份和还原数据传输从不使用代理，因此请确保 ONTAP 网络可以访问存储帐户。与 AWS PrivateLink 不同，到 Azure 专用端点的流量不会自动从代理中排除。某些还原操作（浏览、文件和文件夹还原以及勒索软件扫描）通过代理发送其 Azure 存储流量。仅当代理将存储帐户解析为其私有 IP 地址时，它们才会到达私有端点。
+* *Azure 专用终结点*：请参阅 <<准备 Azure Blob 作为备份目标>> 了解相关要求。
+
 
 
 
@@ -256,7 +276,7 @@ ONTAP 从对象存储读取数据并向其写入数据。对象存储从不发�
 +
 当您设置NetApp Backup and Recovery时，系统会提示您输入要使用的 IP 空间。您应该选择与每个 LIF 关联的 IP 空间。这可能是“默认” IP 空间或您创建的自定义 IP 空间。
 
-* 节点和集群间 LIF 能够访问对象存储。
+* 节点和集群间 LIF 可以访问对象存储。
 * 已为卷所在的存储虚拟机配置 DNS 服务器。了解如何 https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["为 SVM 配置 DNS 服务"^]。
 * 如果使用的 IPspace 与默认 IPspace 不同，则可能需要创建静态路由才能访问对象存储。
 * 如有必要，请更新防火墙规则，以允许NetApp Backup and Recovery服务通过端口 443 从ONTAP连接到对象存储，并通过端口 53（TCP/UDP）从存储虚拟机到 DNS 服务器的名称解析流量。
@@ -297,6 +317,23 @@ ONTAP 从对象存储读取数据并向其写入数据。对象存储从不发�
 NetApp Backup and Recovery 支持 _Azure 访问策略_ 作为权限模型。当前不支持 _Azure 基于角色的访问控制_（Azure RBAC）权限模型。
 
 . 如果希望通过公共 Internet 从本地数据中心到 VNet 进行更安全的连接，可以选择在激活向导中配置 Azure 专用终结点。在这种情况下，您需要了解此连接的 VNet 和子网。 https://docs.microsoft.com/en-us/azure/private-link/private-endpoint-overview["请参阅有关使用私有端点的详细信息"^]
++
+[NOTE]
+====
+在 NetApp Console 本地部署中，当您在激活向导中选择子网时，备份和恢复：
+
+** 在该子网中创建存储帐户的专用终结点
+** 创建或重用专用 DNS 区域 `privatelink.blob.core.windows.net`并为存储帐户添加记录
+** 将专用 DNS 区域链接到虚拟网络
+
+
+然后，ONTAP 会通过其专用 IP 地址访问存储帐户。如果您已经自行管理专用端点，则可以跳过其创建。适用以下要求：
+
+** 从您的数据中心到虚拟网络存在专用网络连接（例如 VPN 或 Azure ExpressRoute），用于 ONTAP 集群间 LIF。
+** ONTAP 使用的 DNS 服务器将 `<storage-account>.blob.core.windows.net`解析为专用端点的 IP 地址，例如通过转发到 Azure 专用 DNS。
+
+
+====
 
 
 

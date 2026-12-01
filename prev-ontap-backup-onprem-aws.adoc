@@ -48,6 +48,33 @@ NOTE: 如果使用专用 VPC 端点进行备份或还原数据传输，则会优
 
 
 
+[[requirements-for-netapp-console-local-deployment]]
+== NetApp Console 本地部署的要求
+
+NetApp Console 本地部署不使用 Console 代理。如果您在 NetApp Console 本地部署中使用备份和恢复，请跳过此页面上的 Console 代理部分，改为满足下列要求。
+
+* *凭据*：在 NetApp Console 本地部署中添加您的 AWS 帐户凭据（访问密钥 ID 和秘密访问密钥）。备份和恢复使用它们来创建和配置存储桶，并在浏览和还原期间读取备份。
+* *权限*：AWS 用户需要权限才能执行以下操作：
++
+** 创建和配置 S3 存储桶：标记、加密、对象锁定、生命周期规则、存储桶策略、所有权控制和公共访问阻止
+** 列出、读取和删除备份存储桶中的对象
+** 如果您使用自己的加密密钥，请描述 KMS 密钥
+** 如果您使用 AWS PrivateLink，请描述 VPC 端点、VPC 和区域（EC2）
+** 读取存储桶大小指标（CloudWatch）
+
+
+* *网络*：
++
+** ONTAP 集群间 LIF 需要通过 HTTPS（端口 443）访问 S3 端点，或者访问 VPC 端点（如果您使用 AWS PrivateLink）。
+** NetApp Console 本地部署集群需要直接或通过代理对以下 AWS 端点进行 HTTPS 访问： `s3.<region>.amazonaws.com`、 `*.s3.<region>.amazonaws.com`、 `ec2.<region>.amazonaws.com`、 `kms.<region>.amazonaws.com` 和  `monitoring.<region>.amazonaws.com`。
+
+
+* *代理*：如果您在 NetApp Console 本地部署中配置了代理，备份和恢复将通过该代理向 AWS 发送请求。从 ONTAP 到 S3 的备份和恢复数据传输从不使用代理，因此请确保 ONTAP 网络可以访问 Amazon S3。通过 VPC 端点流向 S3 的流量不使用代理。其他 AWS 请求（例如 VPC 端点查找和 KMS 请求）仍使用代理。
+* *AWS PrivateLink*：有关要求，请参阅<<使用 VPC 终端节点接口配置系统以进行私有连接>>。
+
+
+
+
 [[prepare-your-console-agent]]
 == 准备控制台代理
 
@@ -170,7 +197,7 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 * 集群需要从控制台代理到集群管理 LIF 的入站 HTTPS 连接。
 * 每个托管要备份的卷的ONTAP节点上都需要一个集群间 LIF。这些集群间 LIF 必须能够访问对象存储。
 +
-集群通过端口 443 启动从集群间 LIF 到 Amazon S3 存储的出站 HTTPS 连接，以执行备份和还原操作。ONTAP从对象存储读取和写入数据 - 对象存储从不启动，它只是响应。
+集群通过端口 443 启动从集群间 LIF 到 Amazon S3 存储的出站 HTTPS 连接，用于备份和还原操作。ONTAP 读取和写入对象存储的数据——对象存储从不启动连接，仅进行响应。
 
 * 集群间 LIF 必须与ONTAP用于连接对象存储的 _IPspace_ 相关联。 https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["了解有关 IP 空间的更多信息"^] 。
 +
@@ -367,6 +394,20 @@ NOTE: 客户管理的密钥加密仅支持 Amazon FSx for NetApp ONTAP。Cloud V
 
 如果希望通过 Internet 从本地数据中心到 VPC 进行更安全的连接，可以在备份激活向导中选择 AWS PrivateLink 连接。如果计划使用 VPN 或 AWS Direct Connect 通过使用专用 IP 地址的 VPC 端点接口连接本地系统，则需要此功能。
 
+[NOTE]
+====
+在 NetApp Console 本地部署中，Backup and Recovery 会查找您在激活向导中选择的 VPC 端点的 DNS 名称，并配置 ONTAP 以向其发送备份数据。来自 NetApp Console 本地部署的存储桶操作使用相同的端点。适用以下要求：
+
+* 该端点是存储桶所在区域的 S3 *接口* 端点，并且处于可用状态。
+* 从您的数据中心到 VPC 存在专用网络连接，例如站点到站点 VPN 或 AWS Direct Connect。ONTAP 集群间 LIF 和 NetApp Console 本地部署集群都需要此连接。
+* 端点的安全组允许来自这些网络的入站HTTPS（端口443）。
+* ONTAP 和 NetApp Console 本地部署使用的 DNS 服务器将端点名称 (`*.vpce.amazonaws.com`）解析为端点的专用 IP 地址。请勿使用主机文件条目覆盖该名称。
+* Amazon S3 端点的 CA 证书安装在 ONTAP 集群上，因此 ONTAP 通过 HTTPS 连接到端点。
+
+
+在激活向导中，选择集群间 LIF 的 IPspace，启用 *专用端点配置*，然后选择 VPC 端点。跳过有关 Console 代理安全组的步骤。
+
+====
 .步骤
 . 使用 Amazon VPC 控制台或命令行创建接口终端节点配置。 https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html["请参阅有关使用 AWS PrivateLink for Amazon S3 的详细信息"^] 。
 . 修改与控制台代理关联的安全组配置。您必须将策略更改为“自定义”（从“完全访问”），并且您必须<<设置 S3 权限,从备份策略添加 S3 权限>>如前所示。
@@ -374,7 +415,7 @@ NOTE: 客户管理的密钥加密仅支持 Amazon FSx for NetApp ONTAP。Cloud V
 如果您使用端口 80 （HTTP） 与专用端点进行通信，则无需执行其他任何操作。您现在可以在集群上启用 NetApp Backup and Recovery。
 
 +
-如果您使用端口 443（HTTPS）与私有端点通信，则必须从 VPC S3 端点复制证书并将其添加到您的ONTAP集群，如接下来的 4 个步骤所示。
+如果使用端口 443 (HTTPS) 与专用端点通信，则必须从 VPC S3 端点复制证书并将其添加到 ONTAP 集群，如以下四个步骤中所示。
 
 . 从 AWS 控制台获取端点的 DNS 名称。
 . 从 VPC S3 端点获取证书。你可以通过以下方式做到这一点 https://docs.netapp.com/us-en/console-setup-admin/task-maintain-connectors.html#connect-to-the-linux-vm["登录到托管控制台代理的虚拟机"^]并运行以下命令。输入端点的 DNS 名称时，在开头添加“bucket”，替换“*”：

@@ -23,8 +23,22 @@ summary: 在使用 NetApp Backup and Recovery 保护虚拟机之前，请查看 
 
 NetApp Backup and Recovery 不支持 Hyper-V 工作负载的以下操作：
 
-* 在适用于 NetApp Console 本地部署的 Backup and Recovery 预览版本中，仅 ONTAP S3 和 StorageGRID 目标支持备份到对象存储。此预览版本不支持备份归档。
-* NetApp Backup and Recovery 当前不支持保护托管在 FlexGroup 卷上的 Hyper-V LUN。
+* NetApp Backup and Recovery 不支持保护托管在 FlexGroup 卷上的 Hyper-V LUN。
 * 无法使用来自多个 Hyper-V 主机的虚拟机创建资源组。
 * 无论 Hyper-V 中的“处理器兼容性”设置如何，您都不能在具有不同 CPU 供应商（Intel 到 AMD 或反之亦然）的系统之间还原 VM 或 VM 数据。此设置仅支持同一供应商的不同代之间的兼容性（例如，Intel 到 Intel 或 AMD 到 AMD）。
+* Hyper-V 工作负载不支持 S3 兼容对象存储。
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== NetApp Console 本地部署中的对象存储限制
+
+在 NetApp Console 本地部署中，您可以将工作负载备份到 Amazon S3、Azure Blob 存储、StorageGRID、ONTAP S3 和兼容 S3 的对象存储。适用以下对象存储限制：
+
+* 不支持将 Google Cloud Storage 作为备份目标。
+* 仅 ONTAP 卷和 Kubernetes 工作负载支持 S3 兼容的对象存储。
+* DataLock 和归档不支持用于备份到 S3 兼容的对象存储。
+* 对于与 S3 兼容的对象存储，Backup and Recovery 会创建存储桶。您不能使用现有存储桶或设置存储桶级加密选项。
+* S3 兼容的对象存储不支持 MetroCluster 配置。
 
