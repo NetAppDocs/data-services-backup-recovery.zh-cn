@@ -16,7 +16,7 @@ summary: 在使用 NetApp Backup and Recovery 之前，请查看 Oracle 数据�
 [role="lead"]
 查看 NetApp Backup and Recovery 中 Oracle 数据库工作负载的当前限制和不支持的操作。
 
-NetApp Backup and Recovery 预览版中的 Oracle 数据库工作负载不支持以下操作：
+在 NetApp Backup and Recovery 中，Oracle 数据库工作负载不支持以下操作：
 
 * 通过将数据库还原到特定时间点或 SCN 来执行不完整恢复后，如果您以后需要还原到该恢复之前的某个时间点，则还必须在还原目标设置中选择 *控制文件*。如果不还原控制文件，则无法将数据库还原到先前未完成恢复之前的某个时间点。
 * 脱机备份

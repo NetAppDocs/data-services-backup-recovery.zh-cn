@@ -190,7 +190,7 @@ sidebar:
           url: "/br-use-hyperv-restore.html"
         - title: 还原 Hyper-V 文件和文件夹
           url: "/br-use-hyper-v-restore-guest-files-and-folders.html"
-    - title: 保护 Oracle Database 工作负载（预览）
+    - title: 保护 Oracle Database 工作负载
       entries:
       - title: 保护 Oracle 数据库工作负载概述
         url: "/br-use-oracle-protect-overview.html"

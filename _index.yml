@@ -80,7 +80,7 @@ indexpage:
       url: "/br-use-hyperv-backup.html"
     - title: 恢复 Hyper-V 工作负载
       url: "/br-use-hyperv-restore.html"
-  - title: 保护 Oracle Database 工作负载（预览）
+  - title: 保护 Oracle Database 工作负载
     links:
     - title: 保护 Oracle 数据库工作负载概述
       url: "/br-use-oracle-protect-overview.html"

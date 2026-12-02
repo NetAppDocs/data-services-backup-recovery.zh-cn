@@ -69,7 +69,7 @@ NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保�
 ** 参考link:br-use-hyperv-protect-overview.html["保护 Hyper-V 工作负载"]。
 
 
-* *Oracle Database 工作负载（预览）*：
+* *Oracle Database 工作负载*：
 +
 ** 备份和恢复数据库和日志
 ** 使用保护组管理备份任务
@@ -189,7 +189,7 @@ NetApp Backup and Recovery可保护以下类型的工作负载：
 * VMware 虚拟机和数据存储区
 * KVM 工作负载
 * Hyper-V 工作负载
-* Oracle 数据库工作负载（预览版）
+* Oracle 数据库工作负载
 * Kubernetes 工作负载
 
 

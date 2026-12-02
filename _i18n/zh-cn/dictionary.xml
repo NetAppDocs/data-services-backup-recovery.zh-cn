@@ -1051,7 +1051,6 @@
   <block id="9f7ffee1eceee89970c1950415fb5571" category="list-text">从列表中选择一个恢复点，然后选择“操作”图标<block ref="2137b8853c2ddb346939b7d46bf562c2" category="inline-image-macro-rx" type="image"></block>&gt; *安装*。</block>
   <block id="ec199251d5b8b5f5f025a6ce61f48e7f" category="list-text">在出现的对话框中，执行以下操作：</block>
   <block id="7a17bc0c3eb12490e5fab852eef3c64c" category="list-text">从列表中选择应安装恢复点的主机。</block>
-  <block id="64c95544e53fc31ca48f74480a33bfe4" category="list-text">选择“备份和恢复”应使用哪个位置来安装恢复点。对于预览版本，不支持从对象存储挂载。</block>
   <block id="96a0bc8738e149cc2c970e821cab7d08" category="paragraph">显示备份和恢复应使用的安装路径。</block>
   <block id="da4155d1cceea0707c4abe61465647f3" category="list-text">选择*安装*。</block>
   <block id="87f1df33c9d0ca12a7396f2e8f264291" category="paragraph">恢复点安装在 Oracle 主机上。</block>
@@ -3126,7 +3125,6 @@
   <block id="e98d121a976b5b0869d0f6964c675ad8" category="paragraph-title">支持的工作负载</block>
   <block id="3f4a151090dc4fc248f982a6f4be9919" category="paragraph">NetApp Backup and Recovery可保护以下类型的工作负载：</block>
   <block id="23d6a9248d1083059233422499f3d2d5" category="list-text">存储在物理磁盘和 VMware 虚拟机磁盘 (VMDK) 上的 Microsoft SQL Server 实例和数据库，通过 VMFS 或 NFS 文件系统进行存储。</block>
-  <block id="6619e379e3694efd4480482eee432681" category="list-text">Oracle 数据库工作负载（预览版）</block>
   <block id="933247e0be7796a309cfa4c95bd34938" category="list-title">支持的系统</block>
   <block id="6480be056b2a8398cb100f9a310f6040" category="list-text">本地部署的ONTAP SAN（iSCSI 协议）和 NAS（使用 NFS 和 CIFS 协议）， ONTAP版本需为 9.8 或更高版本。</block>
   <block id="7a90fde5622dcca215688cd078d7dd01" category="list-text">适用于 Google Cloud Platform 的Cloud Volumes ONTAP 9.8 或更高版本（使用 NFS 和 CIFS 协议）</block>
@@ -3505,17 +3503,14 @@
   <block id="a5e9d16a9cc07839a654d90f3a7a4b97" category="list-text">如果选择还原到其他存储类，请选择与每个源存储类匹配的目标存储类。</block>
   <block id="36232457f4c28ae76f2c98b665ead40c" category="inline-link">使用 Trident Protect AppVault 对象管理存储桶</block>
   <block id="8cce25f9f8aead82fb847fec859b60d7" category="admonition">如果需要在 Kubernetes 集群上创建 AppVault 以便还原使用 Trident Protect 创建的备份或快照，请参阅<block ref="c0135beaf775585a3c544dba5d035e47" category="inline-link-rx"></block>。</block>
-  <block id="ecd47ecc902c53d5808953e54e89b94f" category="list-text">*Oracle Database 工作负载（预览）*：</block>
   <block id="0e8ecb4e7677fd2e4d2af938fc466bff" category="inline-link-macro">保护 Oracle Database 工作负载</block>
   <block id="95815b21a64646ca02a4d958d053cef7" category="list-text">请参见 <block ref="840bb935154607a5be4199a217b0bf56" category="inline-link-macro-rx"></block>。</block>
   <block id="ac48592f4b6ad81597a3d86209bce635" category="section-title">保护 Oracle Database 工作负载的要求</block>
   <block id="5254dbe16e57a413455e2c5f7d5e70a1" category="list-text">确保 TCP 端口 443 在 Kubernetes 集群、Trident Protect Connector 和 Trident Protect 代理之间的出站方向上未过滤。</block>
   <block id="e45770f83b5d2c438c00dea64c505ce7" category="sidebar">Oracle 数据库工作负载的已知限制</block>
-  <block id="c33d3729ba9e6e1c1dd6ccc4b6c7f949" category="sidebar">保护 Oracle Database 工作负载（预览）</block>
   <block id="1e6021824e75d382885d2bb2e945f719" category="sidebar">使用自定义资源恢复 Kubernetes 应用程序</block>
   <block id="6108d5ad430f0631e5c6e10714ba980c" category="doc">一般可用性 (GA) 中支持的 Microsoft Hyper-V 工作负载</block>
   <block id="c5db154b8366e71dcf87e4624b1a0112" category="paragraph">Microsoft Hyper-V 工作负载支持现已在 NetApp Backup and Recovery 中正式提供 (GA)。</block>
-  <block id="bd7b6aa0517dacb10ee10e479293ef82" category="sidebar">保护 Oracle Database 工作负载（预览）</block>
   <block id="dbeedec7ca35d125dd2a7ee8355c41f5" category="section-title">一般可用性 (GA) 中支持的 VMware 工作负载</block>
   <block id="1fe60033089958dd8dab2fc11925056d" category="section-title">超出许可证容量</block>
   <block id="5a9e2fbc6e8b2849a76465cd1a86c575" category="doc">一般可用性 (GA) 中支持的 KVM 工作负载</block>
@@ -4542,7 +4537,6 @@
   <block id="3ef0d14dd5ba3893ba5ae4cc69c94cc1" category="paragraph">查看 NetApp Backup and Recovery 中 KVM 工作负载的当前限制。</block>
   <block id="789a2f873b0793ecf5e90a772caa8f5a" category="list-text">如果 QEMU Guest Agent 未在受保护的虚拟机中运行，则备份可能会失败。要避免此问题，请确保在启动备份之前，<block ref="c17d9742912ea08e0cfecda90a08c954" prefix=" " category="inline-code"></block>守护程序正在虚拟机上运行。</block>
   <block id="b75d58390eb409a382b3ead59bb76e1b" category="paragraph">查看 NetApp Backup and Recovery 中 Oracle 数据库工作负载的当前限制和不支持的操作。</block>
-  <block id="ec144d60491c9b7494b24fab22346ba5" category="paragraph">NetApp Backup and Recovery 预览版中的 Oracle 数据库工作负载不支持以下操作：</block>
   <block id="1e59d3c74d22d3e5d64384e705814972" category="list-text">脱机备份</block>
   <block id="c728b6398b0adc1c246c74777c851609" category="doc">VMware 工作负载在 NetApp Backup and Recovery 中的已知限制</block>
   <block id="ec7b6aa75e20b6c1f98b90eaa91956dd" category="paragraph">不能将使用相同计划层（例如，按小时、按天或按周）的多个策略分配给资源。NetApp Backup and Recovery 不会从 SnapCenter 导入这些资源。</block>
@@ -5568,7 +5562,6 @@
   <block id="7ed9eebaad97e0f936b753873e6ff586" category="list-text">*针对 SAN VM 的跨区磁盘保护*：对于 CIFS 和 SAN 配置，您现在可以保护连接到保护组中每个 VM 的每个磁盘。这包括分布在多个 ONTAP 卷或 ONTAP 存储系统（跨区磁盘）上的文件，以及仅限于单个位置的文件。</block>
   <block id="82dd01a289cf98e9d962781faec1018b" category="paragraph">*自动归档日志管理*：在数据库还原和克隆操作期间，NetApp Backup and Recovery 会自动发现并装载所需的归档日志，然后在操作完成后将其卸载。支持主、辅助和对象存储日志源。</block>
   <block id="92337d8e70dfe880909b2051333e2fe4" category="paragraph">*许可变更*：使用磁盘到磁盘或磁盘到磁盘扇出架构的备份不再收费。收费仅适用于备份到对象存储，包括使用 3-2-1 或磁盘到对象存储架构的备份。</block>
-  <block id="7065e852c4b6888b4e74708a90ddb20d" category="list-text">Oracle Database 工作负载不需要许可证，因为它处于预览发布状态。</block>
   <block id="e28980c3ae4b3c703cc7a4f8d25ecda7" category="admonition">对于 CIFS 和 SAN 配置，Backup and Recovery 会自动保护连接到保护组中每个 VM 的每个磁盘。这包括分布在多个 ONTAP 卷或 ONTAP 存储系统（跨越磁盘）上的文件，以及限制在单个位置的文件（非跨越磁盘）。</block>
   <block id="c138f0fc5add74f3ad77a943271dcc42" category="section-title">查看有关可用的 Oracle Database 还原点的信息</block>
   <block id="b8294ceea04597d2d60f5b28b3b3f610" category="paragraph">查看可用的还原点，包括 SCN 编号和关联的数据库化身。</block>
@@ -6539,4 +6532,10 @@
   <block id="5843de4f6940da18327285ce4753bacd" category="paragraph">当您的 BYOL 许可证到期时，具体情况取决于您是否同时拥有 PAYGO 订阅：</block>
   <block id="a6ff3a7bdb0c46eb0d2ac6510c62b3fb" category="list-text">*使用 PAYGO 订阅*：继续保护对象存储，不会中断服务，您保护的容量按 PAYGO 费率收费。</block>
   <block id="e5ea4919b8d9fba04f0f1e3789bd742d" category="list-text">*没有 PAYGO 订阅*：服务中断。有关继续工作和停止工作的内容，请参阅以下列表。</block>
+  <block id="6efa7b3ad8bbc6a0362640d01cfb3814" category="section-title">正式发布（GA）中支持的 Oracle Database 工作负载</block>
+  <block id="ebd7b30fbab3e0b5517e4b9cd560d861" category="paragraph">Oracle Database 工作负载支持不再处于预览状态，现在在 NetApp Backup and Recovery 中正式可用（GA）。</block>
+  <block id="372b62f8e5c76687e01ce780e2ff643b" category="paragraph">在 NetApp Backup and Recovery 中，Oracle 数据库工作负载不支持以下操作：</block>
+  <block id="808660b0b4a334db2719398df8b4393e" category="list-text">选择 Backup and Recovery 应使用哪个位置来挂载恢复点。不支持从对象存储挂载。</block>
+  <block id="4f5a36592b79c5a274f1c98a0058ff9b" category="list-text">*Oracle Database 工作负载*：</block>
+  <block id="074fcb15db6c0ac8d8845d884bd99f2b" category="list-text">Oracle 数据库工作负载</block>
 </blocks>
