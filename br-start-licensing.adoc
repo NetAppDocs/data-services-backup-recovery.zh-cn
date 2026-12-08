@@ -20,7 +20,7 @@ summary: 通过从云提供商处购买按需付费或年度市场订阅，或�
 
 * 对于所有工作负载，仅向您收取对象存储保护费用（例如，使用 3-2-1 备份体系结构或磁盘到对象存储）。本地快照和到 ONTAP 辅助存储的复制是免费的。
 * 使用 ONTAP Volumes 工作负载时，可以在没有许可证的情况下发现和还原卷。但是，如果您需要将卷保护（备份）到对象存储，则需要购买许可证。
-* 如果使用带有 NetApp Console 本地部署的 Backup and Recovery，则只能购买自带许可证 (BYOL) 许可证。
+* 如果您将 Backup and Recovery 与 NetApp Console 本地部署结合使用，则只能购买自带许可证（BYOL）。
 * NetApp Backup and Recovery自带许可证 (BYOL) 是一种浮动许可证，您可以在与NetApp Console组织或帐户关联的所有系统中使用它。因此，如果您现有的 BYOL 许可证具有足够的备份容量，则无需购买另一个 BYOL 许可证。
 * 如果您将 BYOL 许可证与 NetApp Console 一起使用，请同时订阅 PAYGO 订阅。如果您备份的数据超出 BYOL 许可证所允许的数据量，或许可证期限已过期，则通过现收现付（PAYGO）订阅继续进行备份，不会中断服务。
 * 将本地 ONTAP 数据备份到 StorageGRID 时，您需要 BYOL 许可证，但无需支付云提供商存储空间费用。
@@ -65,7 +65,7 @@ link:concept-backup-to-cloud.html["了解有关使用NetApp Backup and Recovery 
 [[use-a-byol-license]]
 === 使用 BYOL 许可证
 
-来自 NetApp 的自带许可证提供 1 年、2 年或 3 年的期限。您只需为保护到对象存储的数据付费，其计算依据是正在备份到对象存储的源工作负载的逻辑已用容量（在应用任何存储效率_之前_）。对于 ONTAP 卷，此容量也称为前端 TB (FETB)。仅通过本地快照或复制到 ONTAP 二级存储进行保护的数据不会计入您的许可容量。
+NetApp 提供的自带许可证具有 1 年、2 年或 3 年的期限。您只需为保护到对象存储的数据付费，该费用根据备份到对象存储的源工作负载的逻辑已用容量（在应用任何效率_之前_）计算得出。对于 ONTAP 卷，此容量也称为前端 TB (FETB)。仅通过本地快照或复制到 ONTAP 辅助存储进行保护的数据不计入您的许可容量。
 
 BYOL NetApp Backup and Recovery 许可证是一个浮动许可证，其中总容量在与您的 NetApp Console 组织或帐户关联的所有系统之间共享。对于 ONTAP 卷，您可以通过对计划备份到对象存储的卷运行 CLI 命令 `volume show -fields logical-used-by-afs`来粗略估计所需的容量。
 

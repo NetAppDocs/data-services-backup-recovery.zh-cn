@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-backup-to-cloud.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: 了解 NetApp Backup and Recovery 如何通过受支持的目标、许可和成本来保护 ONTAP 工作负载，包括卷、数据库、虚拟机和 Kubernetes 应用程序。 
+summary: 了解 NetApp Backup and Recovery 如何保护 ONTAP 卷、数据库、虚拟机和 Kubernetes 应用程序，包括支持的目标、许可和成本。 
 ---
 = 了解NetApp Backup and Recovery
 :hardbreaks:
@@ -25,7 +25,7 @@ NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保�
 [[what-you-can-do-with-netapp-backup-and-recovery]]
 == NetApp Backup and Recovery
 
-使用NetApp Backup and Recovery实现以下目标：
+使用 NetApp Backup and Recovery 来保护和恢复这些工作负载：
 
 * * ONTAP卷工作负载*：
 +
@@ -185,7 +185,7 @@ link:br-start-licensing.html["了解如何设置许可证"]。
 == 支持的工作负载、系统和备份目标
 
 .支持的工作负载
-NetApp Backup and Recovery可保护以下类型的工作负载：
+NetApp Backup and Recovery 可保护以下类型的工作负载：
 
 * ONTAP卷
 * 存储在物理磁盘和 VMware 虚拟机磁盘 (VMDK) 上的 Microsoft SQL Server 实例和数据库，通过 VMFS 或 NFS 文件系统进行存储。
@@ -258,8 +258,8 @@ CAUTION: 如果直接从云提供商环境中管理或更改云备份文件，�
 [[terms-for-netapp-backup-and-recovery]]
 == NetApp 备份和恢复条款
 
-了解一些与保护相关的术语可能会对您有所帮助。
+了解这些术语有助于保护您的工作负载。
 
 * *保护*： NetApp Backup and Recovery中的保护意味着确保使用保护策略定期将快照和不可变备份发送到不同的安全域。
-* *工作负载*： NetApp Backup and Recovery中的工作负载可以包括ONTAP卷、Microsoft SQL Server 实例和数据库；VMware VM 和数据存储区；或 Kubernetes 集群和应用程序。
+* *工作负载*：NetApp Backup and Recovery 中的工作负载可以包括 ONTAP 卷；Microsoft SQL Server 实例和数据库；VMware 虚拟机和数据存储；或 Kubernetes 集群和应用程序。
 

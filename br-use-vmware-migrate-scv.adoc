@@ -1,0 +1,177 @@
+---
+sidebar: sidebar 
+permalink: br-use-vmware-migrate-scv.html 
+keywords: SnapCenter Plug-in for VMware, SCV, migrate, migration, vCenter, VMware, resource groups, protection groups, Backup and Recovery, local deployment 
+summary: 将 VMware 工作负载的保护从 SnapCenter Plug-in for VMware vSphere 迁移到 NetApp Console 或 NetApp Console 本地部署中的 NetApp Backup and Recovery。 
+---
+= 从适用于 VMware 的 SnapCenter 插件迁移到 NetApp Backup and Recovery
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+将 VMware 数据存储和虚拟机的保护从 SnapCenter Plug-in for VMware vSphere 迁移到 NetApp Backup and Recovery，以便您可以从 NetApp Console 或 NetApp Console 本地部署对其进行管理。
+
+*必需的 NetApp Console 角色* 备份和恢复超级管理员。了解 link:reference-roles.html["备份和恢复角色和权限"]。
+
+迁移分为两个部分。首先，导入 vCenter 和 SnapCenter Plug-in 元数据，这会将 vCenter 添加为未受管状态。然后，在 NetApp Backup and Recovery 中管理 vCenter，以迁移其资源。迁移完成后，查看已迁移的策略和保护组，然后恢复保护。
+
+此过程适用于 NetApp Console 和 NetApp Console 本地部署。步骤中指出了两者之间的差异。
+
+
+
+[[netapp-console-vs-console-local-deployment]]
+== NetApp Console 与 Console 本地部署
+
+这两种部署模式的导入和管理顺序相同，但有以下差异：
+
+[cols="25,37,38"]
+|===
+| 主题 | NetApp Console | NetApp Console 本地部署 
+
+
+| NetApp Backup and Recovery 运行的位置 | 在 Console 代理和单独的服务容器上。 | 在单个设备上。虚拟化服务在该设备上共同运行。 
+
+
+| Console 代理选择 | 您可以在导入页面上选择一个 Console 代理。*清单*页面显示*代理*列。 | 没有*代理*字段和*代理*列。您登录的设备直接连接到 SnapCenter 插件。 
+
+
+| 网络连接 | 控制台代理必须能够访问 SnapCenter 插件和 vCenter。 | NetApp Console 本地部署设备必须能够访问 SnapCenter 插件和 vCenter。 
+|===
+
+
+[[what-migrates]]
+== 迁移的内容
+
+当您管理导入的 vCenter 时，NetApp Backup and Recovery 会执行以下操作：
+
+* 为 SnapCenter 插件中的每个资源组创建保护组。
+* 创建 NetApp Backup and Recovery 策略（基于 SnapCenter 插件策略和计划）。例如，SnapCenter 插件中的主策略将成为本地快照策略。
+* 按原样迁移备份元数据。“备份”列表中显示的备份可能多于云中当前存在的备份。云保留将在以后删除多余的条目。只要备份存在于云位置，您就可以从云中恢复。
+* 将 SnapCenter 插件中的资源组置于维护模式。这会暂停快照创建和从插件进行备份传输。
+* 在挂起状态下创建新的策略和保护组。
+
+
+
+
+[[before-you-begin]]
+== 开始之前
+
+请在迁移之前查看要求和限制。
+
+* 将主存储系统和辅助存储系统（如果使用）添加到 NetApp Console 或 NetApp Console 本地部署中。这使得 NetApp Backup and Recovery 能够发现 vCenter 中的数据存储和虚拟机。如果在添加存储系统后立即导入，则导入可能会失败。请稍等几分钟，然后导入。请参阅 link:concept-start-prereq-snapcenter-import.html["从SnapCenter导入资源的先决条件"]。
+* 在 SnapCenter 插件虚拟设备上启用 SSH，并验证是否可以连接到它。
+* 准备好以下信息：
++
+** SnapCenter Plug-in for VMware vSphere 的 IP 地址和端口号。除非您的部署使用其他端口，否则默认端口为 8144。
+** 部署 OVA 时创建的用户名和密码
+** 插件 root 用户的 SSH 密码
+** vCenter FQDN 或 IP 地址、端口号、用户名和密码
+
+
+* 请确保要迁移的每个资源组都有策略。对于没有策略的资源组，迁移将被阻止。
+* 如果您使用 NetApp Console 本地部署，请确保 NetApp Console 本地部署设备可以通过网络访问 SnapCenter 插件和 vCenter。NetApp Console 本地部署不使用 Console 代理。
+* 迁移前无需升级 SnapCenter 插件。
+
+
+.限制
+* 您一次只能迁移一个 SnapCenter 插件。如果迁移已在进行中，NetApp Backup and Recovery 将显示一条消息。
+* NetApp Backup and Recovery 可发现 VMware vCenter，但无法发现 vVols 或 vVols 上的虚拟机。
+* 资源组中的文件夹和标签未迁移。
+* 前置脚本和后置脚本不会迁移。
+* 不支持迁移存储系统。
+* 您无法从 NetApp Backup and Recovery 迁移回去。若要返回 SnapCenter 插件，请在 NetApp Backup and Recovery 中取消对保护组的保护，然后在 SnapCenter 插件中恢复资源组。
+* 迁移后，按需操作仍可在 SnapCenter 插件中使用，但不支持这些操作。
+
+
+
+
+[[import-the-vcenter-and-snapcenter-plug-in-metadata]]
+== 导入 vCenter 和 SnapCenter 插件元数据
+
+导入 vCenter 和 SnapCenter 插件，以便 NetApp Backup and Recovery 可以将 vCenter 添加为非托管。
+
+.步骤
+. 从NetApp Console左侧导航中，选择 *保护* > *备份和恢复*。
+. 选择*设置*。
+. 选择 *Import from SnapCenter* > *Import from SnapCenter*。
+. 在*导入来源*字段中，选择*SnapCenter Plug-in for VMware (SCV)*。
+. 输入适用于 VMware 的 SnapCenter 插件主机凭据：
++
+** *IP 地址*：输入 SnapCenter Plug-in for VMware vSphere 的 IP 地址。
+** *端口号*：输入插件的端口号。
+** *用户名*和*密码*：输入您在 OVA 部署期间创建的用户名和密码。
+** *SSH 密码*：输入 root 用户的 SSH 密码。
+** *代理*：选择与插件一起使用的控制台代理。此字段仅适用于 NetApp Console。NetApp Console 本地部署不使用控制台代理。
+
+
+. 输入 VMware vCenter 凭据：
++
+** *现有凭据*：选择已添加的凭据的名称。
+** *添加新凭据*：输入凭据名称、vCenter IP 地址或主机名、vCenter 用户名和密码以及 vCenter 端口号。
+
+
+. 选择“*导入*”来验证您的条目并注册SnapCenter插件。
+
+
+.结果
+vCenter 会以“未管理”状态出现在*库存*页面上。NetApp Backup and Recovery 尚未接管保护。
+
+如果导入验证失败，NetApp Backup and Recovery 不会添加 vCenter，并且 vCenter 不会显示在*清单*页面上。验证输入的信息，然后再次运行导入。
+
+
+TIP: 如果您忘记了插件的管理员密码，可以从 SnapCenter 插件虚拟设备的维护控制台重置它。选择*应用程序配置* > *更改用户名和密码以登录 SCV UI*。
+
+
+
+[[manage-the-vcenter-in-netapp-backup-and-recovery]]
+== 在 NetApp Backup and Recovery 中管理 vCenter
+
+管理导入的 vCenter 以迁移其资源组、策略和快照。管理 vCenter 后，您将不再在 SnapCenter 插件中管理这些资源。NetApp Backup and Recovery 在一次操作中迁移整个 vCenter。
+
+.步骤
+. 从NetApp Backup and Recovery菜单中，选择 *Inventory*。
+. 选择状态为“未管理”的已导入 vCenter。
+. 选择“操作”图标image:../media/icon-action.png["操作选项"]> *查看详情*。
+. 在工作负载页面中，选择操作图标 image:../media/icon-action.png["操作选项"] > *管理* 以打开 *管理 vCenter* 页面。
++
+
+NOTE: 如果继续，SnapCenter 插件针对此 vCenter 的计划将停止，并且从现在开始，NetApp Backup and Recovery 将管理该 vCenter。
+
+. 选中*是否要继续迁移？*复选框，然后选择*管理*。
+
+
+.结果
+NetApp Backup and Recovery 为 vCenter 启动迁移作业。迁移完成后，*清单* 页面将显示状态为“托管”的 vCenter，并且迁移的资源将显示在清单中。迁移后，来自 SnapCenter 插件的定时备份将不再运行，并且 NetApp Backup and Recovery 将管理 vCenter。
+
+如果迁移失败，请将 vCenter 从 NetApp Backup and Recovery *清单* 页面中删除，然后再次 <<import-the-vcenter-and-snapcenter-plug-in-metadata,导入 vCenter 和 SnapCenter 插件元数据>>。
+
+
+NOTE: 如果由于缺少 SnapCenter 插件凭据而导致 *Manage* 操作失败，请再次导入 SnapCenter 插件，然后管理 vCenter。
+
+
+
+[[review-the-migrated-policies-and-protection-groups]]
+== 查看已迁移的策略和保护组
+
+迁移后，新策略和保护组不包含云位置，并且保护组已挂起。请查看并更新它们，以便 NetApp Backup and Recovery 可以保护您的虚拟机和数据存储。
+
+.步骤
+. 查看已迁移的策略。对于要备份到对象存储的每个策略，请编辑该策略并添加云位置。请参阅 link:br-use-policies-vmware-create.html["管理 VMware 备份策略"]。
+. 查看已迁移的保护组。请参阅 link:br-use-vmware-protection-groups.html["管理 VMware 保护组"]。
+. 恢复要由 NetApp Backup and Recovery 保护的每个保护组。请参阅 link:br-use-vmware-protection-groups.html#resume-a-protection-groups-backup-schedule["恢复保护组的备份计划"]。
+
+
+.结果
+保护组更改为“受保护”状态，并且 NetApp Backup and Recovery 运行计划的备份。
+
+
+
+[[clean-up-the-snapcenter-plug-in]]
+== 清理 SnapCenter 插件
+
+在验证您的备份和还原工作流在 NetApp Backup and Recovery 中正常工作后，请删除 SnapCenter 插件虚拟设备，以避免重复管理相同的资源。

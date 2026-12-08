@@ -136,6 +136,8 @@ sidebar:
         url: "/br-use-vmware-protect-overview.html"
       - title: 发现 VMware 工作负载
         url: "/br-use-vmware-discovery.html"
+      - title: 从 SnapCenter Plug-in for VMware 迁移
+        url: "/br-use-vmware-migrate-scv.html"
       - title: 管理 VMware 保护组
         url: "/br-use-vmware-protection-groups.html"
       - title: 管理 VMware 备份策略

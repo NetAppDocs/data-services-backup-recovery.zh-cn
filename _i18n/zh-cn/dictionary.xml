@@ -1213,7 +1213,6 @@
   <block id="2aceb93307f82c2d88347faa7eaa4e71" category="list-text">输入要恢复的资源的名称，或者筛选要恢复的资源所在的 vCenter、数据中心或数据存储。</block>
   <block id="a5315c2927cf2b05876fdd6713fbd713" category="summary">NetApp Backup and Recovery是一种数据服务，可为您的所有ONTAP工作负载（包括卷、数据库、虚拟机和 Kubernetes 工作负载）提供高效、安全且经济高效的数据保护。</block>
   <block id="1f603af7daec690416eee590da3bda4c" category="section-title">NetApp Backup and Recovery</block>
-  <block id="fa9b71fd6339baf1b1e8d4ce0528032e" category="paragraph">使用NetApp Backup and Recovery实现以下目标：</block>
   <block id="3b9135fa974c68d619894497e2801b13" category="list-text">* ONTAP卷工作负载*：</block>
   <block id="2565579856adf676ae32e330c247eaf5" category="list-text">创建本地快照，复制到二级存储，并将ONTAP卷从本地ONTAP或Cloud Volumes ONTAP系统备份到公共或私有云帐户中的对象存储。</block>
   <block id="316cc7c6ce94033b53fda593f26e3d57" category="list-text">创建块级、增量永久备份，并将其存储在另一个ONTAP集群和云中的对象存储中。</block>
@@ -1284,9 +1283,7 @@
   <block id="ee82f46e3a70a2e8b8d75fdf4c3764e6" category="inline-link">了解NetApp Console身份和访问</block>
   <block id="79e20fc04fa656330f79b6dd46d5a05f" category="paragraph">备份副本与控制台代理所在的NetApp Console组织相关联。<block ref="4e5c5e42e62ee9e4486cf5742c534765" category="inline-link-rx"></block> 。</block>
   <block id="dd14c0226727e5a59862ee6dc7593835" category="paragraph">如果同一个NetApp Console组织中有多个控制台代理，则每个控制台代理都会显示相同的备份列表。</block>
-  <block id="4631dd7356561dcd994558a79249bcaa" category="paragraph">了解一些与保护相关的术语可能会对您有所帮助。</block>
   <block id="3d64ce7622c605da7588f1fc1631218b" category="list-text">*保护*： NetApp Backup and Recovery中的保护意味着确保使用保护策略定期将快照和不可变备份发送到不同的安全域。</block>
-  <block id="d67d3b3386ed426c121867b5d4117a50" category="list-text">*工作负载*： NetApp Backup and Recovery中的工作负载可以包括ONTAP卷、Microsoft SQL Server 实例和数据库；VMware VM 和数据存储区；或 Kubernetes 集群和应用程序。</block>
   <block id="ccc193cf85b1791b2d154f384494e867" category="section-title">首先在NetApp Console中创建系统</block>
   <block id="622484b59c6c90c17c903e6613c0b420" category="inline-link-macro">NetApp Backup and Recovery前提条件</block>
   <block id="6fbfec2a1c46522c551758b61a539a68" category="paragraph">专门检查SnapCenter要求<block ref="d76c420ac2f37124b5dd6dc65b4770ce" category="inline-link-macro-rx"></block>。</block>
@@ -3121,7 +3118,6 @@
   <block id="6fa5c823869ff5f58a4f5dcaaa68d86d" category="list-text">第二种选择是购买年度合同。</block>
   <block id="0d3a443ca8a1a321c3c002699cfc04c3" category="section-title">支持的工作负载、系统和备份目标</block>
   <block id="e98d121a976b5b0869d0f6964c675ad8" category="paragraph-title">支持的工作负载</block>
-  <block id="3f4a151090dc4fc248f982a6f4be9919" category="paragraph">NetApp Backup and Recovery可保护以下类型的工作负载：</block>
   <block id="23d6a9248d1083059233422499f3d2d5" category="list-text">存储在物理磁盘和 VMware 虚拟机磁盘 (VMDK) 上的 Microsoft SQL Server 实例和数据库，通过 VMFS 或 NFS 文件系统进行存储。</block>
   <block id="933247e0be7796a309cfa4c95bd34938" category="list-title">支持的系统</block>
   <block id="6480be056b2a8398cb100f9a310f6040" category="list-text">本地部署的ONTAP SAN（iSCSI 协议）和 NAS（使用 NFS 和 CIFS 协议）， ONTAP版本需为 9.8 或更高版本。</block>
@@ -4298,7 +4294,6 @@
   <block id="5e62bf511aa053fcc08329f483488665" category="list-text">选择 *Storage* &gt; *Fleets*，然后打开 *Systems* 菜单。</block>
   <block id="3b173fe4c1bd68bf7dd8db9c524dc8a7" category="list-text">选择*添加*以添加系统，输入系统详细信息，然后通过选择*添加*保存新系统。</block>
   <block id="650a46b766c48de5003178d3c64c3e35" category="list-text">选择*备份卷*。</block>
-  <block id="4f423dab0b2a066d43aa7c2770125156" category="list-text">如果使用带有 NetApp Console 本地部署的 Backup and Recovery，则只能购买自带许可证 (BYOL) 许可证。</block>
   <block id="703de1576e07d34f2860aa3e1da40baf" category="list-text">如果使用的是 NetApp Console，请打开 Web 浏览器并转到<block ref="d6205946f936217747639e85e1340e8f" category="inline-link-rx"></block>。</block>
   <block id="5cb1f0001bf54c75c97113f354e00531" category="list-text">如果使用的是 NetApp Console 本地部署，请打开 Web 浏览器并转到本地 Console 部署的 Web UI 的 IP 地址。</block>
   <block id="7c55093665daac77f8dd76430cb75dfa" category="inline-link">在 NetApp Console 本地部署中配置警报的通知规则</block>
@@ -5981,7 +5976,6 @@
   <block id="35c6cbbf3998c37b5464b77726872855" category="list-text">如果您将 BYOL 许可证与 NetApp Console 一起使用，请同时订阅 PAYGO 订阅。如果您备份的数据超出 BYOL 许可证所允许的数据量，或许可证期限已过期，则通过现收现付（PAYGO）订阅继续进行备份，不会中断服务。</block>
   <block id="bc51bfda2e7610cae22ddbdc7886c11c" category="list-text">从云提供商市场购买年度合同。此选项仅适用于 NetApp Console。</block>
   <block id="38e3b6ba2e12f601ec1a6ae9f709aba8" category="list-text">从云提供商市场订阅现收现付 (PAYGO) 许可证。此选项仅适用于 NetApp Console。</block>
-  <block id="06a064ff4bdcfe862b3eb47c3d8c36dc" category="paragraph">来自 NetApp 的自带许可证提供 1 年、2 年或 3 年的期限。您只需为保护到对象存储的数据付费，其计算依据是正在备份到对象存储的源工作负载的逻辑已用容量（在应用任何存储效率_之前_）。对于 ONTAP 卷，此容量也称为前端 TB (FETB)。仅通过本地快照或复制到 ONTAP 二级存储进行保护的数据不会计入您的许可容量。</block>
   <block id="9f0c29444b852668fe049b40115cdc19" category="summary">通过 NetApp Console 或 Console 本地部署登录到 NetApp Backup and Recovery，然后发现和管理 VMware、KVM、Oracle 和 Kubernetes 等工作负载。</block>
   <block id="af5b92864ee19a6046f44a4dcbeff412" category="summary">为 NetApp Backup and Recovery 设置备份目标并配置 S3 权限。</block>
   <block id="5b0f91c8c1044fb8beeec5b242cbb8f4" category="doc">设置 NetApp Backup and Recovery 的备份目标</block>
@@ -6102,7 +6096,6 @@
   <block id="4286a8c7e4e9c0f8c4f56b1706244629" category="paragraph">此时将显示与您的搜索条件匹配的虚拟机列表。</block>
   <block id="2e226ededb48365979e733c6298d71d1" category="list-text">在列表中找到要还原的虚拟机，然后选择该虚拟机的选项菜单按钮。</block>
   <block id="38e72959cd8fc0a676d1af13c9d5ead7" category="list-text">选择要还原的快照的单选按钮。</block>
-  <block id="5ce7127fbeaed8688a6b51fc4b4a46a1" category="summary">了解 NetApp Backup and Recovery 如何通过受支持的目标、许可和成本来保护 ONTAP 工作负载，包括卷、数据库、虚拟机和 Kubernetes 应用程序。</block>
   <block id="4dc64963128ba9d5cbabb06f9097b4e0" category="paragraph">NetApp Backup and Recovery 通过本地快照、复制和对象存储备份保护您的 ONTAP 工作负载。了解它支持哪些工作负载和备份目标，以及许可和成本的运作方式。</block>
   <block id="3d1386809818477693c4ea4d06f9fda5" category="list-text">使用 3-2-1 备份体系结构保护数据库</block>
   <block id="dc873a4b7af5f586bee70a2c7f740079" category="paragraph">此图显示了组件之间的关系。</block>
@@ -6360,7 +6353,6 @@
   <block id="5ee6a785963193c89bfa43f16cf1e165" category="paragraph">有关 NetApp Console 本地部署的详细信息，请参阅<block ref="e835725378f44b4c4e32afb093ffbc5e" category="inline-link-rx"></block>。</block>
   <block id="7d044ca02faad5d4a4e7a3b6689c21d9" category="section-title">Kubernetes 工作负载增强</block>
   <block id="a2b9ddf2f00935d4a0fcd2a956396492" category="paragraph">在本版本中，NetApp Backup and Recovery 为 Kubernetes 工作负载引入了以下增强功能：</block>
-  <block id="e969e03f44a9ab7c8313029a3a6f165d" category="list-text">*对 air-gapped 资源的 GA 支持*：如果在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，则可以发现、保护和恢复 air-gapped Kubernetes 资源。此功能不再处于预览状态，现已在此版本中正式可用。</block>
   <block id="6aa3584ec49d8aec9b2d24e1be9590af" category="list-text">NetApp Backup and Recovery 不支持保护托管在 FlexGroup 卷上的 Hyper-V LUN。</block>
   <block id="c29ea94a61f6c135906c8c5e6bf86a8f" category="list-text">Hyper-V 工作负载不支持 S3 兼容对象存储。</block>
   <block id="78044c50998585c46d7f4ec86d8fc0b2" category="section-title">NetApp Console 本地部署中的对象存储限制</block>
@@ -6547,4 +6539,91 @@
   <block id="e3a0aa42940e13da105dce48d1f75d1f" category="list-text">如果您通过 <block ref="b4fbd4fcfb9366a7fca23eaabc01d1c7" category="inline-link-macro-rx"></block> 部署 Cloud Volumes ONTAP，则可以单独将该许可证用于订阅。您必须将独立许可证从 Professional 套餐转换为 Essentials 套餐，才能使用两个许可证。</block>
   <block id="77d4801aa37b322c28e9561c542fe147" category="inline-link-macro">NetApp Intelligent Services 列表</block>
   <block id="1fbefc370178367e468a62fb56283091" category="list-text">如果您使用<block ref="33a71e2a13168ffc03b0a673eeef17e3" category="inline-link-macro-rx"></block>，请通过该列表订阅，然后<block ref="66edb03f721d828b96c57a65a5d56212" category="inline-link-rx"></block>。使用此选项，您只能有一个与 AWS 凭据关联的许可证。</block>
+  <block id="b2657a761f8e49e76ff5e50e521838dc" category="list-text">*对 air-gapped 资源的 GA 支持*：如果您在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，则可以发现、保护和恢复 air-gapped Kubernetes 资源。此功能不再处于预览状态，现已正式可用于此版本。</block>
+  <block id="fc132b4eb7e61f639b07e53f357963e0" category="list-text">如果您将 Backup and Recovery 与 NetApp Console 本地部署结合使用，则只能购买自带许可证（BYOL）。</block>
+  <block id="19fa07f9625a000c1851f25f8a719ad6" category="paragraph">NetApp 提供的自带许可证具有 1 年、2 年或 3 年的期限。您只需为保护到对象存储的数据付费，该费用根据备份到对象存储的源工作负载的逻辑已用容量（在应用任何效率_之前_）计算得出。对于 ONTAP 卷，此容量也称为前端 TB (FETB)。仅通过本地快照或复制到 ONTAP 辅助存储进行保护的数据不计入您的许可容量。</block>
+  <block id="dd9bd7d1bfd3cb321312193fa6d3b851" category="summary">将 VMware 工作负载的保护从 SnapCenter Plug-in for VMware vSphere 迁移到 NetApp Console 或 NetApp Console 本地部署中的 NetApp Backup and Recovery。</block>
+  <block id="487b228ac1d70fac00a2e6c3d02746a8" category="doc">从适用于 VMware 的 SnapCenter 插件迁移到 NetApp Backup and Recovery</block>
+  <block id="a61e6d3e0a3ff69257789aa900047d1e" category="paragraph">将 VMware 数据存储和虚拟机的保护从 SnapCenter Plug-in for VMware vSphere 迁移到 NetApp Backup and Recovery，以便您可以从 NetApp Console 或 NetApp Console 本地部署对其进行管理。</block>
+  <block id="e40aa721c9146b6a597fa5e7c37851ea" category="paragraph">*必需的 NetApp Console 角色* 备份和恢复超级管理员。了解 <block ref="c66026e4383ae9f791b566ffeb2b3bc3" category="inline-link-macro-rx"></block>。</block>
+  <block id="1cc4343c30870187d7a4cc7fe459ce74" category="paragraph">迁移分为两个部分。首先，导入 vCenter 和 SnapCenter Plug-in 元数据，这会将 vCenter 添加为未受管状态。然后，在 NetApp Backup and Recovery 中管理 vCenter，以迁移其资源。迁移完成后，查看已迁移的策略和保护组，然后恢复保护。</block>
+  <block id="5c255fde3029e153295113fd491ab589" category="paragraph">此过程适用于 NetApp Console 和 NetApp Console 本地部署。步骤中指出了两者之间的差异。</block>
+  <block id="1e3c921a3f2e6e04f8933ac0760b8917" category="section-title">NetApp Console 与 Console 本地部署</block>
+  <block id="9c87ee42c59f56500c35918b3a10e909" category="paragraph">这两种部署模式的导入和管理顺序相同，但有以下差异：</block>
+  <block id="25812bf456959aa5f28dc570f341a3ba" category="cell">主题</block>
+  <block id="fae210aa9f9d8906ee39264d97001f11" category="cell">NetApp Console 本地部署</block>
+  <block id="d085ea18fc7f4098981b428c0cb3f758" category="cell">NetApp Backup and Recovery 运行的位置</block>
+  <block id="4a472ba864803a185d00aa432f0ba60f" category="cell">在 Console 代理和单独的服务容器上。</block>
+  <block id="329863ac0b63f1be12a33e09ca0a2791" category="cell">在单个设备上。虚拟化服务在该设备上共同运行。</block>
+  <block id="e3a859df2f9508e800b75bbc57669ef2" category="cell">Console 代理选择</block>
+  <block id="e657b4ee474964661307ed58da491d13" category="cell">您可以在导入页面上选择一个 Console 代理。*清单*页面显示*代理*列。</block>
+  <block id="23514f02a5957b5c95b8771464717ec7" category="cell">没有*代理*字段和*代理*列。您登录的设备直接连接到 SnapCenter 插件。</block>
+  <block id="66a0461d2d8cd670baf00d1c2bb16adb" category="cell">网络连接</block>
+  <block id="11821c7f3e90160f7430bbc9ab0e5fc3" category="cell">控制台代理必须能够访问 SnapCenter 插件和 vCenter。</block>
+  <block id="69d4391a5ebde1fd24ef5ee55ac7dc75" category="cell">NetApp Console 本地部署设备必须能够访问 SnapCenter 插件和 vCenter。</block>
+  <block id="21446ac2688672302d618d654c7ee5c8" category="section-title">迁移的内容</block>
+  <block id="a530be92a776a5bc14c7b934a6efaddb" category="paragraph">当您管理导入的 vCenter 时，NetApp Backup and Recovery 会执行以下操作：</block>
+  <block id="5cfc8544ec0cb28722ba8db3c201178c" category="list-text">为 SnapCenter 插件中的每个资源组创建保护组。</block>
+  <block id="04e4f51cc95606d2c2acfd64115c6f57" category="list-text">创建 NetApp Backup and Recovery 策略（基于 SnapCenter 插件策略和计划）。例如，SnapCenter 插件中的主策略将成为本地快照策略。</block>
+  <block id="254e3eda45e688f8306aa7bc9acaf0cb" category="list-text">按原样迁移备份元数据。“备份”列表中显示的备份可能多于云中当前存在的备份。云保留将在以后删除多余的条目。只要备份存在于云位置，您就可以从云中恢复。</block>
+  <block id="f9876ae7145596ac4d5a977b1d84ce76" category="list-text">将 SnapCenter 插件中的资源组置于维护模式。这会暂停快照创建和从插件进行备份传输。</block>
+  <block id="958dd0d5db63760e3b7043e75020d1ce" category="list-text">在挂起状态下创建新的策略和保护组。</block>
+  <block id="d445bcb5fa4c2e6d04002e42abed66e2" category="paragraph">请在迁移之前查看要求和限制。</block>
+  <block id="6b4891455c41cc75515b452b67fcd581" category="list-text">将主存储系统和辅助存储系统（如果使用）添加到 NetApp Console 或 NetApp Console 本地部署中。这使得 NetApp Backup and Recovery 能够发现 vCenter 中的数据存储和虚拟机。如果在添加存储系统后立即导入，则导入可能会失败。请稍等几分钟，然后导入。请参阅 <block ref="29f325191bf25e28eb924274ef794dd1" category="inline-link-macro-rx"></block>。</block>
+  <block id="afd74d1e62d3a21d3de0fbe898856403" category="list-text">在 SnapCenter 插件虚拟设备上启用 SSH，并验证是否可以连接到它。</block>
+  <block id="16925d4e823f06f499df6ad9bf92b1a8" category="list-text">准备好以下信息：</block>
+  <block id="11b117637e9333c9167807aad1fddb56" category="list-text">SnapCenter Plug-in for VMware vSphere 的 IP 地址和端口号。除非您的部署使用其他端口，否则默认端口为 8144。</block>
+  <block id="3dd91db38fa22fa9ceedae835c99c5d0" category="list-text">部署 OVA 时创建的用户名和密码</block>
+  <block id="27ce243a1a9da8383d3402200afce321" category="list-text">插件 root 用户的 SSH 密码</block>
+  <block id="d6ae36dae2eb4878874fd6a865c792af" category="list-text">vCenter FQDN 或 IP 地址、端口号、用户名和密码</block>
+  <block id="d8e9e1664c776f08ef358e9ffbd94a74" category="list-text">请确保要迁移的每个资源组都有策略。对于没有策略的资源组，迁移将被阻止。</block>
+  <block id="132202101d44377a7aebd0bce2fa3091" category="list-text">如果您使用 NetApp Console 本地部署，请确保 NetApp Console 本地部署设备可以通过网络访问 SnapCenter 插件和 vCenter。NetApp Console 本地部署不使用 Console 代理。</block>
+  <block id="f2cab6805d2777bf6e7fd1c2fa2e4815" category="list-text">迁移前无需升级 SnapCenter 插件。</block>
+  <block id="e646e16bee8b32e6ea29e30d01970a6c" category="list-title">限制</block>
+  <block id="d7d7800793f8b9ff0aea83a8fcedacb0" category="list-text">您一次只能迁移一个 SnapCenter 插件。如果迁移已在进行中，NetApp Backup and Recovery 将显示一条消息。</block>
+  <block id="7a506d448eec7c773ea444c55ce62dee" category="list-text">NetApp Backup and Recovery 可发现 VMware vCenter，但无法发现 vVols 或 vVols 上的虚拟机。</block>
+  <block id="c8d5b1a417ca12b56b12b92ddf81d74a" category="list-text">资源组中的文件夹和标签未迁移。</block>
+  <block id="0b945a10f83e5e1e6306231bac680f45" category="list-text">前置脚本和后置脚本不会迁移。</block>
+  <block id="e8a6f2b8898d9867a8e8244a753e9697" category="list-text">不支持迁移存储系统。</block>
+  <block id="f39230cd49d967165d2354f642d31f8a" category="list-text">您无法从 NetApp Backup and Recovery 迁移回去。若要返回 SnapCenter 插件，请在 NetApp Backup and Recovery 中取消对保护组的保护，然后在 SnapCenter 插件中恢复资源组。</block>
+  <block id="3cc56f74cd3a2e60b3752d25b12af03a" category="list-text">迁移后，按需操作仍可在 SnapCenter 插件中使用，但不支持这些操作。</block>
+  <block id="47f1aeaffc5f05fdb4cc09c2dc997276" category="section-title">导入 vCenter 和 SnapCenter 插件元数据</block>
+  <block id="5aef50305907671db77a3b23e448504a" category="paragraph">导入 vCenter 和 SnapCenter 插件，以便 NetApp Backup and Recovery 可以将 vCenter 添加为非托管。</block>
+  <block id="ca5608e1a22f66984643020958b6221e" category="list-text">选择 *Import from SnapCenter* &gt; *Import from SnapCenter*。</block>
+  <block id="98d7802b736628530456f07f6cc6c4ae" category="list-text">在*导入来源*字段中，选择*SnapCenter Plug-in for VMware (SCV)*。</block>
+  <block id="3ba063cb55cfe55f8c0a280d0e08b91e" category="list-text">输入适用于 VMware 的 SnapCenter 插件主机凭据：</block>
+  <block id="97c4fc0d1f7f348f55a853b632319473" category="list-text">*端口号*：输入插件的端口号。</block>
+  <block id="3d857fa7ac2a308c4b52f78b6d493264" category="list-text">*用户名*和*密码*：输入您在 OVA 部署期间创建的用户名和密码。</block>
+  <block id="b9a3075d9f7059b9c6a5605791fbd857" category="list-text">*SSH 密码*：输入 root 用户的 SSH 密码。</block>
+  <block id="bef454b8981ead9074dd1c57065b34c1" category="list-text">*代理*：选择与插件一起使用的控制台代理。此字段仅适用于 NetApp Console。NetApp Console 本地部署不使用控制台代理。</block>
+  <block id="f1c2c59fa77c303000270cf46513583e" category="list-text">输入 VMware vCenter 凭据：</block>
+  <block id="a4c139c4980d2f0a531d4c4dc4698006" category="list-text">*现有凭据*：选择已添加的凭据的名称。</block>
+  <block id="d94a1e4fbba5b48b3babc10108907192" category="list-text">*添加新凭据*：输入凭据名称、vCenter IP 地址或主机名、vCenter 用户名和密码以及 vCenter 端口号。</block>
+  <block id="8d89b9a002995e268661578d64c7166f" category="paragraph">vCenter 会以“未管理”状态出现在*库存*页面上。NetApp Backup and Recovery 尚未接管保护。</block>
+  <block id="cd41a8535c47861b0c36a1a6d2cf72b9" category="paragraph">如果导入验证失败，NetApp Backup and Recovery 不会添加 vCenter，并且 vCenter 不会显示在*清单*页面上。验证输入的信息，然后再次运行导入。</block>
+  <block id="d327b6ed9a287956629ca2107b5b9648" category="admonition">如果您忘记了插件的管理员密码，可以从 SnapCenter 插件虚拟设备的维护控制台重置它。选择*应用程序配置* &gt; *更改用户名和密码以登录 SCV UI*。</block>
+  <block id="71c58e6ea1893d8c7ba14b118b909452" category="section-title">在 NetApp Backup and Recovery 中管理 vCenter</block>
+  <block id="628c54a1efa8badd87d92bc2067b9997" category="paragraph">管理导入的 vCenter 以迁移其资源组、策略和快照。管理 vCenter 后，您将不再在 SnapCenter 插件中管理这些资源。NetApp Backup and Recovery 在一次操作中迁移整个 vCenter。</block>
+  <block id="3df92245ea9893d90d77ee5c861506ee" category="list-text">选择状态为“未管理”的已导入 vCenter。</block>
+  <block id="74e6b7e054434eec62f7dfb3b1eb5230" category="list-text">在工作负载页面中，选择操作图标 <block ref="2137b8853c2ddb346939b7d46bf562c2" category="inline-image-macro-rx" type="image"></block> &gt; *管理* 以打开 *管理 vCenter* 页面。</block>
+  <block id="6cae3e4721ba7d6166fa60485e002cd6" category="admonition">如果继续，SnapCenter 插件针对此 vCenter 的计划将停止，并且从现在开始，NetApp Backup and Recovery 将管理该 vCenter。</block>
+  <block id="23f5af8cd972bb4ac3286775efbc0bae" category="list-text">选中*是否要继续迁移？*复选框，然后选择*管理*。</block>
+  <block id="ab4d9baea2e11d02f6694b45211cb86f" category="paragraph">NetApp Backup and Recovery 为 vCenter 启动迁移作业。迁移完成后，*清单* 页面将显示状态为“托管”的 vCenter，并且迁移的资源将显示在清单中。迁移后，来自 SnapCenter 插件的定时备份将不再运行，并且 NetApp Backup and Recovery 将管理 vCenter。</block>
+  <block id="81dd7c1661397eb392ed0f7dc9834746" category="inline-xref">导入 vCenter 和 SnapCenter 插件元数据</block>
+  <block id="46f2ca85e65c03172fa01555249ac7a3" category="paragraph">如果迁移失败，请将 vCenter 从 NetApp Backup and Recovery *清单* 页面中删除，然后再次 <block ref="015aca96ec4adf227d80774b11cf2241" category="inline-xref-macro-rx"></block>。</block>
+  <block id="b80baefd11f66f52580eeddf07229ec9" category="admonition">如果由于缺少 SnapCenter 插件凭据而导致 *Manage* 操作失败，请再次导入 SnapCenter 插件，然后管理 vCenter。</block>
+  <block id="4e17d5d1e852892aa67f8ea2ed79d246" category="section-title">查看已迁移的策略和保护组</block>
+  <block id="a0ed2d984ee649537e5c7ce07bd10979" category="paragraph">迁移后，新策略和保护组不包含云位置，并且保护组已挂起。请查看并更新它们，以便 NetApp Backup and Recovery 可以保护您的虚拟机和数据存储。</block>
+  <block id="f45bad6b9416d8702fe0dfbe86a20ea5" category="list-text">查看已迁移的策略。对于要备份到对象存储的每个策略，请编辑该策略并添加云位置。请参阅 <block ref="7c936491df2c882e629896f82efc3cc0" category="inline-link-macro-rx"></block>。</block>
+  <block id="c8edd6a548521cf405a99846b7298d3f" category="list-text">查看已迁移的保护组。请参阅 <block ref="df0b81aabffcbd5876055a90a428c0c1" category="inline-link-macro-rx"></block>。</block>
+  <block id="5b690a153f302acaaea1a552ffddb0d9" category="list-text">恢复要由 NetApp Backup and Recovery 保护的每个保护组。请参阅 <block ref="c19be2332cbc7e480cbfb601ccf92ad9" category="inline-link-macro-rx"></block>。</block>
+  <block id="fc05c96cf096433f9e8e6f18cc9ea9f3" category="paragraph">保护组更改为“受保护”状态，并且 NetApp Backup and Recovery 运行计划的备份。</block>
+  <block id="a69f07b0e2a42167f660b8490f082289" category="section-title">清理 SnapCenter 插件</block>
+  <block id="45dae886921688d7b000caf8e292ec6d" category="paragraph">在验证您的备份和还原工作流在 NetApp Backup and Recovery 中正常工作后，请删除 SnapCenter 插件虚拟设备，以避免重复管理相同的资源。</block>
+  <block id="3f885cee22bc38cbd72b262005f9bba4" category="summary">了解 NetApp Backup and Recovery 如何保护 ONTAP 卷、数据库、虚拟机和 Kubernetes 应用程序，包括支持的目标、许可和成本。</block>
+  <block id="81afbb2688282cb667678360e230fe5a" category="paragraph">使用 NetApp Backup and Recovery 来保护和恢复这些工作负载：</block>
+  <block id="98c4f67449d74aa961c9b1f60e7a642b" category="paragraph">NetApp Backup and Recovery 可保护以下类型的工作负载：</block>
+  <block id="7e0a51f9100593bc943822d537f82125" category="paragraph">了解这些术语有助于保护您的工作负载。</block>
+  <block id="7e81f93dd4772044d9c444ab08c6e79a" category="list-text">*工作负载*：NetApp Backup and Recovery 中的工作负载可以包括 ONTAP 卷；Microsoft SQL Server 实例和数据库；VMware 虚拟机和数据存储；或 Kubernetes 集群和应用程序。</block>
+  <block id="22003a3c29c76943115ed25ac74d7c92" category="sidebar">从 SnapCenter Plug-in for VMware 迁移</block>
 </blocks>

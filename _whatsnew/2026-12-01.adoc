@@ -30,7 +30,7 @@ NetApp Console 本地部署不支持将 Google Cloud Storage 作为备份目标�
 
 在本版本中，NetApp Backup and Recovery 为 Kubernetes 工作负载引入了以下增强功能：
 
-* *对 air-gapped 资源的 GA 支持*：如果在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，则可以发现、保护和恢复 air-gapped Kubernetes 资源。此功能不再处于预览状态，现已在此版本中正式可用。
+* *对 air-gapped 资源的 GA 支持*：如果您在 NetApp Console 本地部署中运行 NetApp Backup and Recovery，则可以发现、保护和恢复 air-gapped Kubernetes 资源。此功能不再处于预览状态，现已正式可用于此版本。
 
 
 要了解有关保护 Kubernetes 工作负载的详细信息，请参阅 https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["了解如何通过 NetApp Backup and Recovery 保护 Kubernetes 工作负载"^]。
